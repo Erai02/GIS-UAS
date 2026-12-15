@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: webgis-klojen-uas-sig
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: WEBGIS_HOST
+        value: 0.0.0.0
+      - key: PGSSL
+        value: verify-full
+      - key: WEBGIS_DATA_ROOT
+        value: /app/public-data
+      - key: DATABASE_URL
+        sync: false
+      - key: WEBGIS_ADMIN_TOKEN
+        sync: false

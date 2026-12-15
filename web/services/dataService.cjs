@@ -2,7 +2,11 @@
 const { readFileSync, existsSync } = require('node:fs');
 const { join, resolve } = require('node:path');
 
-const ROOT = resolve(__dirname, '..', '..');
+const ROOT = process.env.WEBGIS_DATA_ROOT
+  ? resolve(process.env.WEBGIS_DATA_ROOT)
+  : (existsSync(join(__dirname, '..', 'public-data'))
+    ? join(__dirname, '..', 'public-data')
+    : resolve(__dirname, '..', '..'));
 
 const ALLOWED_FEEDBACK_CATEGORIES = new Set([
   'Lokasi sulit diakses',
@@ -117,9 +121,9 @@ class DataService {
         WHERE is_test_record = FALSE
       `),
       this.readPool.query(`
-        SELECT count(DISTINCT kode_narasumber)::int AS jumlah_narasumber_t12,
-               count(*)::int AS jumlah_penilaian_t12
-        FROM gis.validasi_narasumber_15_lokasi
+        SELECT COALESCE(MAX(jumlah_narasumber), 0)::int AS jumlah_narasumber_t12,
+               COALESCE(SUM(jumlah_narasumber), 0)::int AS jumlah_penilaian_t12
+        FROM gis.validasi_narasumber_publik
       `),
     ]);
 
@@ -605,7 +609,7 @@ class DataService {
              ROUND(public.ST_Y(k.geom)::numeric, 2)::float AS y_utm,
              public.ST_AsGeoJSON(public.ST_Transform(k.geom, 4326), 6) AS geom_json
       FROM gis.wp_kandidat_15_lokasi k
-      LEFT JOIN gis.validasi_narasumber_ringkasan v ON v.kode_lokasi = k.kode_lokasi
+      LEFT JOIN gis.validasi_narasumber_publik v ON v.kode_lokasi = k.kode_lokasi
       ${whereSql.replace(/\b(kelurahan|status_validasi|kode_lokasi|poi_terdekat|jalan_terdekat)\b/g, 'k.$1')}
       ORDER BY k.rank_kandidat ASC
     `, params);

@@ -17,6 +17,7 @@ pgpass.conf
 /evidence/
 /maps/
 /reports/
+/submission/
 *.dump
 *.backup
 *.gpkg

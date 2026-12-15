@@ -53,6 +53,26 @@
       .replace(/'/g, '&#39;');
   }
 
+  function formatStatusLabel(code) {
+    const raw = String(code ?? '').trim();
+    const map = {
+      kandidat_awal_menunggu_penilaian_narasumber_tahap12: 'Kandidat awal — Menunggu validasi narasumber',
+      tervalidasi_layak_narasumber: 'Tervalidasi layak oleh narasumber',
+      layak_dengan_catatan_narasumber: 'Layak dengan catatan narasumber',
+      perlu_peninjauan_ulang_lapangan: 'Perlu peninjauan ulang lapangan',
+      menunggu_tinjauan: 'Menunggu tinjauan',
+      ditinjau: 'Sedang ditinjau',
+      diterima: 'Diterima',
+      ditolak: 'Ditolak',
+    };
+    if (map[raw]) return map[raw];
+    const mTemp = raw.match(/^sementara_menunggu_konfirmasi_foto_manusia_(\d+)_dari_(\d+)$/);
+    if (mTemp) return `Evaluasi sementara — Menunggu konfirmasi foto manusia (${mTemp[1]}/${mTemp[2]} disahkan)`;
+    const mOk = raw.match(/^terverifikasi_manusia_(\d+)_dari_(\d+)$/);
+    if (mOk) return `Terverifikasi manusia (${mOk[1]}/${mOk[2]} disahkan)`;
+    return raw.replace(/_/g, ' ');
+  }
+
   function showToast(msg, isError = false) {
     const el = document.getElementById('global-toast');
     el.textContent = msg;
@@ -342,7 +362,7 @@
               ['POI Terdekat', p.poi_terdekat],
               ['Jalan Terdekat', p.jalan_terdekat],
               ['Sensitivitas', p.status_sensitivitas],
-              ['Status Validasi', p.status_validasi],
+              ['Status Validasi', formatStatusLabel(p.status_validasi)],
               ['Koordinat', `${p.lat}, ${p.lon}`],
             ], true));
           } else if (id === 'suitability') {
@@ -756,7 +776,7 @@
           <td>${esc(r.poi_terdekat)}</td>
           <td>${esc(r.jalan_terdekat)}</td>
           <td><code>${esc(r.lat)}, ${esc(r.lon)}</code></td>
-          <td><span class="pill pill-warn">Menunggu Tahap 12</span></td>
+          <td><span class="pill ${r.status_validasi === 'tervalidasi_layak_narasumber' ? 'pill-high' : 'pill-warn'}">${esc(formatStatusLabel(r.status_validasi))}</span></td>
           <td>
             <div class="btn-row">
               <button class="btn btn-sm btn-primary" data-focus-knd="${esc(r.kode_lokasi)}" data-lat="${esc(r.lat)}" data-lon="${esc(r.lon)}">Lihat Peta</button>
@@ -909,7 +929,7 @@
       const wpE = ev.weighted_product?.wp_entropy?.metrics || {};
       const wpMc = ev.weighted_product?.mcnemar_ahp_vs_entropy || {};
       document.getElementById('an-eval-summary').innerHTML = `
-        <p class="disclaimer-inline">${esc(ev.note_pemisahan)} Status saat ini: <strong>${esc(ev.status_evaluasi)}</strong>.</p>
+        <p class="disclaimer-inline">${esc(ev.note_pemisahan)} Status saat ini: <strong>${esc(formatStatusLabel(ev.status_evaluasi))}</strong>.</p>
         <div class="table-wrap" style="margin-top:0.65rem;">
           <table class="data-table compact">
             <thead>
@@ -1009,7 +1029,7 @@
       const data = await resp.json();
       if (!resp.ok) throw new Error(data.error || 'Gagal menyimpan masukan.');
       out.className = 'status-box';
-      out.innerHTML = `<strong>Tersimpan (ID #${esc(data.record.id)})</strong> — Kelurahan ${esc(data.record.kelurahan)}, status <code>${esc(data.record.status_moderasi)}</code>.<br>${esc(data.message)}`;
+      out.innerHTML = `<strong>Tersimpan (ID #${esc(data.record.id)})</strong> — Kelurahan ${esc(data.record.kelurahan)}, status <strong>${esc(formatStatusLabel(data.record.status_moderasi))}</strong>.<br>${esc(data.message)}`;
       document.getElementById('feedback-form').reset();
       loadFeedbackSummary();
       loadHomeStats();

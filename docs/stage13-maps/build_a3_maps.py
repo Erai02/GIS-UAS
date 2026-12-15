@@ -24,6 +24,7 @@ os.environ.setdefault('GDAL_PAM_ENABLED', 'NO')
 
 from qgis.core import (
     QgsApplication,
+    QgsCategorizedSymbolRenderer,
     QgsFillSymbol,
     QgsLayoutExporter,
     QgsLayoutItemLabel,
@@ -40,6 +41,7 @@ from qgis.core import (
     QgsLayoutSize,
     QgsLegendStyle,
     QgsLineSymbol,
+    QgsMapLayerLegendUtils,
     QgsMarkerSymbol,
     QgsPalettedRasterRenderer,
     QgsPalLayerSettings,
@@ -47,6 +49,7 @@ from qgis.core import (
     QgsProject,
     QgsRasterLayer,
     QgsRectangle,
+    QgsRendererCategory,
     QgsTextBufferSettings,
     QgsTextFormat,
     QgsUnitTypes,
@@ -99,6 +102,28 @@ def add_carto_vec(path: Path, layer_name: str, name: str) -> QgsVectorLayer:
 
 # 1. Context & Boundaries
 lay_tcc = add_carto_ras(ROOT / 'data/processed/sentinel/tcc_klojen_10m.tif', 'Citra Sentinel-2B True Color (Konteks)')
+lay_kota = add_carto_vec(ROOT / 'data/processed/boundary-kota-malang.gpkg', 'kecamatan_kota_malang', 'Kecamatan di Kota Malang (BIG 2026)')
+sym_other = QgsFillSymbol.createSimple({'color': '#e2e8f0', 'outline_color': '#64748b', 'outline_width': '0.3'})
+sym_klojen_hi = QgsFillSymbol.createSimple({'color': '#ef4444', 'outline_color': '#7f1d1d', 'outline_width': '0.6'})
+lay_kota.setRenderer(QgsCategorizedSymbolRenderer('is_klojen', [
+    QgsRendererCategory(0, sym_other, 'Kecamatan Lain (Kota Malang)'),
+    QgsRendererCategory(1, sym_klojen_hi, 'Kecamatan Klojen (Lokasi Kajian)'),
+]))
+kota_lbl = QgsPalLayerSettings()
+kota_lbl.fieldName = 'NAMOBJ'
+kota_fmt = QgsTextFormat()
+kota_fmt.setFont(QFont('Arial', 6, QFont.Bold))
+kota_fmt.setSize(6.2)
+kota_fmt.setColor(QColor('#0f172a'))
+kbuf = QgsTextBufferSettings()
+kbuf.setEnabled(True)
+kbuf.setSize(0.7)
+kbuf.setColor(QColor('#ffffff'))
+kota_fmt.setBuffer(kbuf)
+kota_lbl.setFormat(kota_fmt)
+lay_kota.setLabeling(QgsVectorLayerSimpleLabeling(kota_lbl))
+lay_kota.setLabelsEnabled(True)
+
 lay_kec = add_carto_vec(ROOT / 'data/processed/boundary-klojen.gpkg', 'kecamatan', 'Batas Kecamatan Klojen')
 lay_kec.renderer().setSymbol(QgsFillSymbol.createSimple({
     'color': '0,0,0,0', 'outline_color': '#0f172a', 'outline_width': '0.95', 'outline_style': 'solid',
@@ -179,7 +204,7 @@ lay_lc.setRenderer(QgsPalettedRasterRenderer(lay_lc.dataProvider(), 1, [
     QgsPalettedRasterRenderer.Class(3, QColor('#eab308'), 'Lahan Terbuka (4,59 ha · 0,5%)'),
 ]))
 
-# Extent for Kecamatan Klojen main map (fits cleanly inside Sentinel-2 TCC context frame)
+# Extent for Kecamatan Klojen main map and Kota Malang 5-kecamatan inset
 klojen_ext = lay_kec.extent()
 main_extent = QgsRectangle(
     klojen_ext.xMinimum() - 120.0,
@@ -187,11 +212,12 @@ main_extent = QgsRectangle(
     klojen_ext.xMaximum() + 120.0,
     klojen_ext.yMaximum() + 120.0,
 )
+kota_ext = lay_kota.extent()
 inset_extent = QgsRectangle(
-    klojen_ext.xMinimum() - 600.0,
-    klojen_ext.yMinimum() - 500.0,
-    klojen_ext.xMaximum() + 600.0,
-    klojen_ext.yMaximum() + 500.0,
+    kota_ext.xMinimum() - 600.0,
+    kota_ext.yMinimum() - 600.0,
+    kota_ext.xMaximum() + 600.0,
+    kota_ext.yMaximum() + 600.0,
 )
 
 
@@ -305,11 +331,11 @@ def build_a3_layout(spec: dict) -> dict:
     # Right Sidebar (x=208.5..286.5 -> width 78 mm, y=35..409 -> height 374 mm)
     sx, sw = 208.5, 78.0
 
-    # Box 1: North Arrow + Scale Bar (y=35..66, h=31)
-    add_box(layout, sx, 35.0, sw, 31.0, fill='#f8fafc', stroke='#cbd5e1', sw=0.35)
-    add_north_arrow(layout, sx + 11.5, 52.5)
+    # Box 1: North Arrow + Scale Bar (y=35..63, h=28)
+    add_box(layout, sx, 35.0, sw, 28.0, fill='#f8fafc', stroke='#cbd5e1', sw=0.35)
+    add_north_arrow(layout, sx + 11.5, 51.0)
     scale_num = int(round(m_item.scale() / 100.0) * 100)
-    add_label(layout, f'SKALA 1 : {scale_num:,}'.replace(',', '.'), sx + 22.0, 38.0, 54.0, 6.5, size=9.2, bold=True, halign=Qt.AlignHCenter)
+    add_label(layout, f'SKALA 1 : {scale_num:,}'.replace(',', '.'), sx + 22.0, 37.5, 54.0, 6.0, size=9.2, bold=True, halign=Qt.AlignHCenter)
     sbar = QgsLayoutItemScaleBar(layout)
     sbar.setLinkedMap(m_item)
     sbar.setStyle('Single Box')
@@ -320,13 +346,13 @@ def build_a3_layout(spec: dict) -> dict:
     sbar.setUnitLabel('m')
     sbar.setHeight(2.6)
     sbar.setFont(QFont('Arial', 8))
-    sbar.attemptMove(QgsLayoutPoint(sx + 21.0, 46.5, QgsUnitTypes.LayoutMillimeters))
+    sbar.attemptMove(QgsLayoutPoint(sx + 21.0, 45.0, QgsUnitTypes.LayoutMillimeters))
     layout.addLayoutItem(sbar)
 
-    # Box 2: Legend (y=69..188, h=119)
-    add_box(layout, sx, 69.0, sw, 119.0, fill='#ffffff', stroke='#cbd5e1', sw=0.35)
-    add_box(layout, sx, 69.0, sw, 7.5, fill='#e2e8f0', stroke='#cbd5e1', sw=0.3)
-    add_label(layout, 'LEGENDA', sx + 2.0, 69.8, sw - 4.0, 6.0, size=9.0, bold=True)
+    # Box 2: Legend (y=66..162, h=96) — clean, tight, ZERO "Band 1" technical clutter
+    add_box(layout, sx, 66.0, sw, 96.0, fill='#ffffff', stroke='#cbd5e1', sw=0.35)
+    add_box(layout, sx, 66.0, sw, 7.2, fill='#e2e8f0', stroke='#cbd5e1', sw=0.3)
+    add_label(layout, 'LEGENDA', sx + 2.0, 66.8, sw - 4.0, 5.8, size=8.8, bold=True)
 
     leg = QgsLayoutItemLegend(layout)
     leg.setLinkedMap(m_item)
@@ -334,53 +360,62 @@ def build_a3_layout(spec: dict) -> dict:
     root_node = leg.model().rootGroup()
     root_node.clear()
     for lyr in spec['legend_layers']:
-        root_node.addLayer(lyr)
+        lnode = root_node.addLayer(lyr)
+        # Filter out technical "Band 1: ..." / "(Gray)" subnodes on paletted rasters
+        if isinstance(lyr, QgsRasterLayer):
+            leg.model().refreshLayerLegend(lnode)
+            nodes = leg.model().layerLegendNodes(lnode)
+            keep_idx = [
+                idx for idx, nd in enumerate(nodes)
+                if not str(nd.data(Qt.DisplayRole) or '').strip().lower().startswith('band ')
+            ]
+            if keep_idx and len(keep_idx) < len(nodes):
+                QgsMapLayerLegendUtils.setLegendNodeOrder(lnode, keep_idx)
+                leg.model().refreshLayerLegend(lnode)
     leg.setTitle('')
-    leg.setSymbolWidth(5.5)
-    leg.setSymbolHeight(3.4)
+    leg.setSymbolWidth(5.4)
+    leg.setSymbolHeight(3.2)
     leg.setStyleFont(QgsLegendStyle.Subgroup, QFont('Arial', 8, QFont.Bold))
     leg.setStyleFont(QgsLegendStyle.SymbolLabel, QFont('Arial', 8))
     leg.setWrapString('\n')
-    leg.setBoxSpace(1.5)
-    leg.attemptMove(QgsLayoutPoint(sx + 1.5, 78.0, QgsUnitTypes.LayoutMillimeters))
-    leg.attemptResize(QgsLayoutSize(sw - 3.0, 108.0, QgsUnitTypes.LayoutMillimeters))
+    leg.setBoxSpace(1.2)
+    leg.attemptMove(QgsLayoutPoint(sx + 1.5, 74.2, QgsUnitTypes.LayoutMillimeters))
+    leg.attemptResize(QgsLayoutSize(sw - 3.0, 86.0, QgsUnitTypes.LayoutMillimeters))
     layout.addLayoutItem(leg)
 
-    # Box 3: Inset Location Map (y=191..256, h=65)
-    add_box(layout, sx, 191.0, sw, 65.0, fill='#ffffff', stroke='#cbd5e1', sw=0.35)
-    add_box(layout, sx, 191.0, sw, 7.5, fill='#e2e8f0', stroke='#cbd5e1', sw=0.3)
-    add_label(layout, 'INSET LOKASI (KEC. KLOJEN)', sx + 2.0, 191.8, sw - 4.0, 6.0, size=8.5, bold=True)
+    # Box 3: Inset Location Map — Kecamatan Klojen dalam Kota Malang (y=165..238, h=73)
+    add_box(layout, sx, 165.0, sw, 73.0, fill='#ffffff', stroke='#cbd5e1', sw=0.35)
+    add_box(layout, sx, 165.0, sw, 7.2, fill='#e2e8f0', stroke='#cbd5e1', sw=0.3)
+    add_label(layout, 'INSET: KEC. KLOJEN DALAM KOTA MALANG', sx + 2.0, 165.8, sw - 4.0, 5.8, size=8.0, bold=True)
 
     inset = QgsLayoutItemMap(layout)
-    inset.attemptMove(QgsLayoutPoint(sx + 2.5, 200.5, QgsUnitTypes.LayoutMillimeters))
-    inset.attemptResize(QgsLayoutSize(sw - 5.0, 53.0, QgsUnitTypes.LayoutMillimeters))
+    inset.attemptMove(QgsLayoutPoint(sx + 2.5, 174.0, QgsUnitTypes.LayoutMillimeters))
+    inset.attemptResize(QgsLayoutSize(sw - 5.0, 56.5, QgsUnitTypes.LayoutMillimeters))
     inset.setCrs(p.crs())
-    inset.setLayers([lay_kec, lay_tcc])
+    inset.setLayers([lay_kota])
     inset.setKeepLayerSet(True)
     inset.zoomToExtent(inset_extent)
+    inset.setBackgroundColor(QColor('#f8fafc'))
     inset.setFrameEnabled(True)
     inset.setFrameStrokeWidth(QgsLayoutMeasurement(0.3, QgsUnitTypes.LayoutMillimeters))
-    ov = QgsLayoutItemMapOverview('Area Kajian', inset)
-    ov.setLinkedMap(m_item)
-    ov.setFrameSymbol(QgsFillSymbol.createSimple({'color': '220,38,38,40', 'outline_color': '#dc2626', 'outline_width': '0.5'}))
-    inset.overviews().addOverview(ov)
     layout.addLayoutItem(inset)
+    add_label(layout, 'Merah: Kec. Klojen · Abu: 4 Kec. lain (Sumber: BIG 2026)', sx + 2.0, 231.5, sw - 4.0, 5.5, size=6.6, color='#475569', halign=Qt.AlignHCenter)
 
-    # Box 4: Method & Actual Statistics (y=259..335, h=76)
-    add_box(layout, sx, 259.0, sw, 76.0, fill='#f8fafc', stroke='#cbd5e1', sw=0.35)
-    add_box(layout, sx, 259.0, sw, 7.5, fill='#e2e8f0', stroke='#cbd5e1', sw=0.3)
-    add_label(layout, 'METODE & STATISTIK AKTUAL', sx + 2.0, 259.8, sw - 4.0, 6.0, size=8.5, bold=True)
-    add_label(layout, spec['stats_text'], sx + 1.5, 268.0, sw - 3.0, 66.0, size=7.4, bold=False)
+    # Box 4: Method & Actual Statistics (y=241..333, h=92, font 8.0 pt legible for A3 print)
+    add_box(layout, sx, 241.0, sw, 92.0, fill='#f8fafc', stroke='#cbd5e1', sw=0.35)
+    add_box(layout, sx, 241.0, sw, 7.2, fill='#e2e8f0', stroke='#cbd5e1', sw=0.3)
+    add_label(layout, 'METODE & STATISTIK AKTUAL', sx + 2.0, 241.8, sw - 4.0, 5.8, size=8.5, bold=True)
+    add_label(layout, spec['stats_text'], sx + 1.5, 249.5, sw - 3.0, 82.0, size=8.0, bold=False)
 
-    # Box 5: Projection, Sources & Team Identity (y=338..409, h=71)
-    add_box(layout, sx, 338.0, sw, 71.0, fill='#ffffff', stroke='#cbd5e1', sw=0.35)
-    add_box(layout, sx, 338.0, sw, 7.5, fill='#e2e8f0', stroke='#cbd5e1', sw=0.3)
-    add_label(layout, 'SUMBER DATA & IDENTITAS', sx + 2.0, 338.8, sw - 4.0, 6.0, size=8.5, bold=True)
+    # Box 5: Projection, Sources & Team Identity (y=336..409, h=73, font 7.3 pt crisp above bottom margin)
+    add_box(layout, sx, 336.0, sw, 73.0, fill='#ffffff', stroke='#cbd5e1', sw=0.35)
+    add_box(layout, sx, 336.0, sw, 7.2, fill='#e2e8f0', stroke='#cbd5e1', sw=0.3)
+    add_label(layout, 'SUMBER DATA & IDENTITAS', sx + 2.0, 336.8, sw - 4.0, 5.8, size=8.5, bold=True)
     meta_text = (
         'Sistem Koordinat: WGS 84 / UTM Zone 49S (EPSG:32749)\n'
         'Grid Analisis: 10 × 10 m (87.421 piksel = 874,21 ha)\n'
         'Sumber Data:\n'
-        '• Batas Administrasi: BIG (2026)\n'
+        '• Batas Administrasi Kec. & Kota Malang: BIG (2026)\n'
         '• Jaringan Jalan, Simpang & POI: OpenStreetMap (2026)\n'
         '• Kepadatan Penduduk: BPS/Disdukcapil Malang (2026)\n'
         '• Citra Satelit: Copernicus Sentinel-2B L2A (11 Okt 2026)\n'
@@ -388,9 +423,9 @@ def build_a3_layout(spec: dict) -> dict:
         'Tim Peneliti (Objek #3 UAS SIG 2026):\n'
         'Erai Bagusalim · Firman Fadilah Noor\n'
         'Hafiz Fiqul Ahmad · Farah Aufa Huwaidah\n'
-        'Dibuat dengan QGIS 3.44 LTR & Python/PostGIS (15 Des 2026).'
+        'Dibuat dengan QGIS 3.44 LTR & Python/PostGIS (16 Des 2026).'
     )
-    add_label(layout, meta_text, sx + 1.5, 346.8, sw - 3.0, 61.5, size=7.0, bold=False)
+    add_label(layout, meta_text, sx + 1.5, 344.5, sw - 3.0, 63.5, size=7.3, bold=False)
 
     mgr.addLayout(layout)
 
@@ -457,8 +492,8 @@ specs = [
             'sebelum re-normalisasi (10 skenario) dengan ambang kelas\n'
             'baseline WP-AHP dikunci tetap.\n'
             'Ringkasan Stabilitas (87.421 sel valid):\n'
-            '• Zona Stabil (0/10 berubah) : 78.190 sel (781,90 ha · 89,44%)\n'
-            '• Zona Sensitif (≥1/10 ubah) : 9.231 sel (92,31 ha · 10,56%)\n'
+            '• Zona Stabil (0/10 berubah) : 78.191 sel (781,91 ha · 89,44%)\n'
+            '• Zona Sensitif (≥1/10 ubah) : 9.230 sel (92,30 ha · 10,56%)\n'
             '• Zona Tinggi Stabil Penuh   : 34.954 sel (349,54 ha)\n'
             '• Frekuensi maksimum teramati: 5 dari 10 skenario.\n'
             'Peringkat Sensitivitas Rata-rata Kriteria:\n'

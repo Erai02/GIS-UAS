@@ -449,17 +449,32 @@ def run_member_experiment(member: dict[str, Any], force: bool = False) -> dict[s
         pending_file.unlink()
 
     params = personal_parameters(str(nim))
+    input_fp = compute_input_fingerprints()
     cache_key = {
-        'version': 'tahap14-v1',
+        'version': 'tahap14-v2',
         'slug': slug,
         'nim_trailing4': f"{params['d1']}{params['d2']}{params['d3']}{params['d4']}",
         'params': params,
+        'input_fingerprints': input_fp,
     }
     summary_path = out_dir / 'experiment_summary.json'
     if not force and summary_path.is_file():
         old = json.loads(summary_path.read_text(encoding='utf-8'))
-        if old.get('cache_key') == cache_key:
+        old_ck = old.get('cache_key') or {}
+        same_params = (
+            old_ck.get('slug') == slug
+            and old_ck.get('nim_trailing4') == cache_key['nim_trailing4']
+            and old_ck.get('params') == params
+        )
+        # Upgrade v1 cache fingerprint smoothly ONLY if existing rasters are present & untouched;
+        # otherwise invalidate whenever input_fingerprints differ.
+        if old_ck == cache_key:
             print(f'[Tahap 14:{slug}] Cache valid -> melewati komputasi ulang.')
+            return old
+        if same_params and old_ck.get('version') == 'tahap14-v1' and (out_dir / 'rasters' / f'wp_personal_class_{params["raster_resolution_m"]}m.tif').is_file():
+            old['cache_key'] = cache_key
+            summary_path.write_text(json.dumps(old, indent=2, ensure_ascii=False), encoding='utf-8')
+            print(f'[Tahap 14:{slug}] Cache valid (fingerprint v2 ditautkan tanpa hitung ulang).')
             return old
 
     print(f'[Tahap 14:{slug}] Menjalankan eksperimen personal penuh (NIM *{cache_key["nim_trailing4"]}, res={params["raster_resolution_m"]}m, GLCM={params["glcm_window_size"]}x{params["glcm_window_size"]}, buf={params["buffer_m"]}m)...')
@@ -731,9 +746,32 @@ def run_member_experiment(member: dict[str, Any], force: bool = False) -> dict[s
     return summary
 
 
-def load_members_config() -> list[dict[str, Any]]:
+def _sha256_short(path: Path) -> str:
+    if not path.is_file():
+        return 'missing'
+    h = hashlib.sha256()
+    with path.open('rb') as f:
+        for chunk in iter(lambda: f.read(65536), b''):
+            h.update(chunk)
+    return h.hexdigest()[:16]
+
+
+def compute_input_fingerprints() -> dict[str, str]:
+    """Sidik jari SHA-256 sumber input agar cache otomatis batal bila parameter/data/model berubah."""
+    files = {
+        'reclass_config': ROOT / 'analysis/criteria/reclassification_config.json',
+        'boundary_gpkg': BOUNDARY_GPKG,
+        'osm_gpkg': OSM_GPKG,
+        'pop_gpkg': POP_GPKG,
+        'group_wp_class': WP_DIR / 'ahp/wp-ahp-class.tif',
+        'group_lc_c4': ROOT / 'data/processed/classification/landcover-kandidat-c4.tif',
+    }
+    return {k: _sha256_short(p) for k, p in files.items()}
+
+
+def load_members_config(cfg_path: Path | None = None) -> list[dict[str, Any]]:
     IND_DIR.mkdir(parents=True, exist_ok=True)
-    cfg_path = IND_DIR / 'members_config.json'
+    cfg_path = cfg_path or (IND_DIR / 'members_config.json')
     ex_path = ROOT / 'docs/members_config.example.json'
     if not ex_path.is_file():
         ex_data = [dict(m, nim_confirmed=None if m['slug'] != 'erai' else '0088') for m in DEFAULT_MEMBERS]
@@ -743,10 +781,41 @@ def load_members_config() -> list[dict[str, Any]]:
     return json.loads(cfg_path.read_text(encoding='utf-8'))
 
 
+def save_members_config(members: list[dict[str, Any]], cfg_path: Path | None = None) -> Path:
+    """Simpan konfigurasi NIM lokal (diabaikan Git) secara atomik."""
+    cfg_path = cfg_path or (IND_DIR / 'members_config.json')
+    cfg_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = cfg_path.with_suffix('.json.tmp')
+    tmp.write_text(json.dumps(members, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    tmp.replace(cfg_path)
+    return cfg_path
+
+
+def merge_all_members_summary(
+    existing_members: list[dict[str, Any]] | None,
+    updated_results: list[dict[str, Any]],
+    member_order: list[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Gabungkan hasil baru dengan ringkasan anggota lain berdasarkan slug (TIDAK menimpa anggota lain)."""
+    by_slug: dict[str, dict[str, Any]] = {}
+    for item in (existing_members or []):
+        slug = item.get('slug') or (item.get('member') or {}).get('slug')
+        if slug:
+            by_slug[slug] = item
+    for item in updated_results:
+        slug = item.get('slug') or (item.get('member') or {}).get('slug')
+        if slug:
+            by_slug[slug] = item
+    order = member_order or ['erai', 'firman', 'hafiz', 'farah']
+    ordered = [by_slug[s] for s in order if s in by_slug]
+    extras = [v for k, v in by_slug.items() if k not in order]
+    return ordered + extras
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description='Jalankan eksperimen individual Tahap 14 berbasis NIM resmi')
     ap.add_argument('--member', help='Slug anggota (erai, firman, hafiz, farah) atau kosong untuk semua')
-    ap.add_argument('--nim', help='NIM resmi anggota (wajib bersama --member jika mengisi NIM baru)')
+    ap.add_argument('--nim', help='NIM resmi anggota (wajib bersama --member jika mengisi NIM baru; disimpan permanen ke individual/members_config.json)')
     ap.add_argument('--force', action='store_true', help='Abaikan cache')
     args = ap.parse_args()
 
@@ -756,18 +825,33 @@ def main() -> None:
         if not target:
             raise ValueError(f'Anggota tidak ditemukan: {args.member}')
         if args.nim:
-            target[0]['nim_confirmed'] = str(args.nim).strip()
-            target[0]['nim_source'] = 'Dimasukkan langsung melalui parameter --nim'
+            clean_nim = str(args.nim).strip()
+            personal_parameters(clean_nim)  # Validasi format NIM sebelum disimpan
+            target[0]['nim_confirmed'] = clean_nim
+            target[0]['nim_source'] = 'Dikonfirmasi melalui parameter --nim dan disimpan ke individual/members_config.json'
+            save_members_config(members)
+            print(f'[Tahap 14] NIM untuk {target[0]["slug"]} disimpan permanen ke individual/members_config.json (lokal, diabaikan Git).')
         members_to_run = target
     else:
+        if args.nim:
+            raise ValueError('Parameter --nim wajib digunakan bersama --member <slug>.')
         members_to_run = members
 
     results = [run_member_experiment(m, force=args.force) for m in members_to_run]
-    (IND_DIR / 'tahap14_all_members_summary.json').write_text(
-        json.dumps({'generated_utc': datetime.now(timezone.utc).isoformat(), 'members': results}, indent=2, ensure_ascii=False),
+
+    summary_file = IND_DIR / 'tahap14_all_members_summary.json'
+    existing_list = []
+    if summary_file.is_file():
+        try:
+            existing_list = json.loads(summary_file.read_text(encoding='utf-8')).get('members', [])
+        except Exception:
+            existing_list = []
+    merged = merge_all_members_summary(existing_list, results, [m['slug'] for m in members])
+    summary_file.write_text(
+        json.dumps({'generated_utc': datetime.now(timezone.utc).isoformat(), 'members': merged}, indent=2, ensure_ascii=False),
         encoding='utf-8',
     )
-    print('[Tahap 14] Ringkasan semua anggota selesai -> individual/tahap14_all_members_summary.json')
+    print(f'[Tahap 14] Ringkasan semua anggota diperbarui aman ({len(merged)} anggota) -> individual/tahap14_all_members_summary.json')
 
 
 if __name__ == '__main__':

@@ -18,13 +18,16 @@ Skala 1 sampai 5 berlaku sama untuk setiap aspek: **1 = Sangat Tidak Sesuai**, *
 ## Bagian 3 — Penilaian 15 Lokasi Kandidat (`KND_01` s.d. `KND_15`)
 Untuk menghemat waktu pengisian (±5–8 menit), setiap lokasi disajikan sebagai satu seksi/blok ringkas berisi tautan Google Maps dan 3 pertanyaan inti (atau kisi pilihan ganda 5 aspek + 1 catatan singkat):
 
-- **Kisi Pilihan Ganda (Skala 1–5, wajib)** untuk 5 aspek:
+- **Tingkat Pengenalan Lokasi (Pilihan ganda, wajib):**
+  - Mengenal langsung di lapangan
+  - Hanya melihat peta / Google Street View
+- **Kisi Pilihan Ganda (Skala 1–5, opsional bila memilih "Tidak Dapat Menilai")** untuk 5 aspek:
   1. Kemudahan menemukan lokasi
   2. Akses kendaraan bermotor
   3. Ketersediaan ruang berhenti sementara
   4. Minim gangguan terhadap arus lalu lintas
   5. Kesesuaian keseluruhan sebagai titik jemput
-- **Keputusan Rekomendasi (Pilihan ganda, wajib):** Layak / Layak dengan Catatan / Tidak Layak / Perlu Cek Lapangan.
+- **Keputusan Rekomendasi (Pilihan ganda, wajib):** Layak / Layak dengan Catatan / Tidak Layak / Perlu Cek Lapangan / Tidak Dapat Menilai (pilih apabila tidak memiliki informasi memadai mengenai lokasi).
 - **Catatan Alasan Singkat (Paragraf, opsional):** Kendala atau kelebihan lokal yang perlu dicatat.
 
 ### Daftar 15 Blok Lokasi & Tautan Peta Terverifikasi (Lat, Lon WGS84)

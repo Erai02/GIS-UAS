@@ -13,12 +13,26 @@ function loadEnv() {
 
 function resolveSsl(env, isLocalHost) {
   const sslMode = String(env.PGSSL || env.PGSSLMODE || '').trim().toLowerCase();
-  if (['true', '1', 'require', 'verify-full', 'verify-ca'].includes(sslMode)) {
-    const rejectUnauthorized = sslMode === 'verify-full' || sslMode === 'verify-ca' || env.PGSSL_REJECT_UNAUTHORIZED === 'true';
-    return { rejectUnauthorized };
+  if (['false', '0', 'disable'].includes(sslMode)) {
+    return false;
   }
-  if (['false', '0', 'disable'].includes(sslMode)) return false;
-  return isLocalHost ? false : { rejectUnauthorized: false };
+  const caPath = String(env.PGSSLROOTCERT || '').trim();
+  const caInline = String(env.PGSSL_CA || '').trim();
+  const ca = caPath && existsSync(caPath)
+    ? readFileSync(caPath, 'utf8')
+    : (caInline ? caInline.replace(/\\n/g, '\n') : undefined);
+
+  const allowInsecureOptIn = String(env.PGSSL_REJECT_UNAUTHORIZED || '').trim().toLowerCase() === 'false';
+
+  if (['true', '1', 'require', 'verify-full', 'verify-ca'].includes(sslMode) || !isLocalHost) {
+    // Default produksi: verifikasi sertifikat aktif (rejectUnauthorized: true)
+    const rejectUnauthorized = !allowInsecureOptIn;
+    if (!rejectUnauthorized) {
+      console.warn('[db.cjs] PERINGATAN: PGSSL_REJECT_UNAUTHORIZED=false aktif; gunakan sertifikat CA (PGSSLROOTCERT/PGSSL_CA) untuk produksi.');
+    }
+    return ca ? { rejectUnauthorized, ca } : { rejectUnauthorized };
+  }
+  return false;
 }
 
 function config(env, { readOnly = true } = {}) {

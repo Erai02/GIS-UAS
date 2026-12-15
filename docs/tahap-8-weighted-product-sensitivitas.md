@@ -63,7 +63,7 @@ Perubahan $\delta = \pm 20\%$ diterapkan pada bobot awal sebelum normalisasi ($w
 4. **C4 (Kesesuaian tutupan lahan):** rerata **2,53%** (maks 2,94%).
 5. **C3 (Aksesibilitas jalan):** rerata **2,36%** (maks 2,50%) — paling stabil meski bobot AHP terbesar (`0,2973`), karena jalan bermotor merata padat di Klojen.
 
-- **Stabilitas agregat (`wp-sensitivity-change-frequency.tif`):** **89,44%** sel (`78.187` piksel) **tidak pernah berpindah kelas (0/10)** pada seluruh 10 skenario; **10,56%** (`9.234` piksel) berpindah pada ≥ 1 skenario.
+- **Stabilitas agregat (`wp-sensitivity-change-frequency.tif`):** **89,44%** sel (`78.191` piksel; `781,91 ha`) **tidak pernah berpindah kelas (0/10)** pada seluruh 10 skenario; **10,56%** (`9.230` piksel; `92,30 ha`) berpindah pada ≥ 1 skenario.
 - **Zona kelas Tinggi stabil:** **34.954 piksel (349,54 ha)** atau **91,84%** dari luas kelas Tinggi baseline tetap berada di kelas Tinggi pada seluruh 10 skenario. Stabilitas ini merupakan stabilitas model terhadap perturbasi bobot, bukan bukti akurasi lapangan.
 
 ## 5. Integrasi PostGIS, QGIS Tahap 8, dan kesiapan Tahap 9–12

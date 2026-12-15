@@ -18,6 +18,7 @@ from grid import extract_manual_three_cells, load_canonical_grid  # noqa: E402
 from weights import build_grid_contiguity, build_knn_weights  # noqa: E402
 from moran_global import compute_global_moran  # noqa: E402
 from manual_worksheets import compute_ahp_3x3_manual_worksheet  # noqa: E402
+from run_experiment import compute_input_fingerprints, merge_all_members_summary, save_members_config  # noqa: E402
 
 
 class TestTahap13And14(unittest.TestCase):
@@ -86,6 +87,36 @@ class TestTahap13And14(unittest.TestCase):
         mk = compute_global_moran(vals, wk.w_row, permutations=99, seed=42)
         self.assertGreater(mq['moran_i'], 0.4)
         self.assertGreater(mk['moran_i'], 0.4)
+
+    def test_members_config_persistence_and_safe_summary_merge(self):
+        with tempfile.TemporaryDirectory() as td:
+            cfg_p = Path(td) / 'members_config.json'
+            data = [
+                {'slug': 'erai', 'name': 'Erai Bagusalim', 'nim_confirmed': '0088'},
+                {'slug': 'firman', 'name': 'Firman Fadilah Noor', 'nim_confirmed': '1234'},
+            ]
+            save_members_config(data, cfg_p)
+            reloaded = json.loads(cfg_p.read_text(encoding='utf-8'))
+            self.assertEqual(reloaded[1]['nim_confirmed'], '1234')
+
+        existing = [
+            {'slug': 'erai', 'status': 'BERHASIL', 'v': 1},
+            {'slug': 'firman', 'status': 'MENUNGGU_NIM_RESMI'},
+            {'slug': 'hafiz', 'status': 'MENUNGGU_NIM_RESMI'},
+            {'slug': 'farah', 'status': 'MENUNGGU_NIM_RESMI'},
+        ]
+        # Updating ONLY one member must NEVER overwrite/drop other members
+        merged = merge_all_members_summary(existing, [{'slug': 'firman', 'status': 'BERHASIL', 'v': 2}])
+        self.assertEqual(len(merged), 4)
+        by_slug = {m['slug']: m for m in merged}
+        self.assertEqual(by_slug['erai']['status'], 'BERHASIL')
+        self.assertEqual(by_slug['firman']['status'], 'BERHASIL')
+        self.assertEqual(by_slug['hafiz']['status'], 'MENUNGGU_NIM_RESMI')
+        self.assertEqual(by_slug['farah']['status'], 'MENUNGGU_NIM_RESMI')
+
+        fp = compute_input_fingerprints()
+        self.assertIn('reclass_config', fp)
+        self.assertNotEqual(fp['group_wp_class'], 'missing')
 
 
 if __name__ == '__main__':

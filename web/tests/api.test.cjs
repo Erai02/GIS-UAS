@@ -109,11 +109,16 @@ test('Combined PostGIS attribute filters actually filter returned features', asy
   assert.ok(entKel.count > 0 && entKel.features.every((f) => f.properties.kelurahan === 'Sukoharjo'));
 });
 
-test('db.cjs config supports both DATABASE_URL with SSL and discrete host params', () => {
+test('db.cjs config enforces verified SSL in production by default and keeps local non-SSL', () => {
   const { config } = require('../db.cjs');
   const urlCfg = config({ DATABASE_URL: 'postgres://user:pass@db.example.com:5432/klojen', PGSSL: 'require' });
   assert.equal(urlCfg.connectionString, 'postgres://user:pass@db.example.com:5432/klojen');
-  assert.deepEqual(urlCfg.ssl, { rejectUnauthorized: false });
+  assert.deepEqual(urlCfg.ssl, { rejectUnauthorized: true });
+  const caCfg = config({ DATABASE_URL: 'postgres://user:pass@db.example.com:5432/klojen', PGSSL_CA: '-----BEGIN CERTIFICATE-----\nTEST\n-----END CERTIFICATE-----' });
+  assert.equal(caCfg.ssl.rejectUnauthorized, true);
+  assert.ok(caCfg.ssl.ca.includes('BEGIN CERTIFICATE'));
+  const optOutCfg = config({ DATABASE_URL: 'postgres://user:pass@db.example.com:5432/klojen', PGSSL_REJECT_UNAUTHORIZED: 'false' });
+  assert.deepEqual(optOutCfg.ssl, { rejectUnauthorized: false });
   const localCfg = config({ PGHOST: '127.0.0.1', PGPORT: '5432', PGDATABASE: 'uas_gis_klojen', PGUSER: 'klojen_app', PGPASSWORD: 'x' });
   assert.equal(localCfg.ssl, false);
 });

@@ -1,54 +1,54 @@
-# Panduan Deployment WebGIS Kecamatan Klojen (Lokal, LAN, dan Publik)
+# Panduan Deployment Publik WebGIS Kecamatan Klojen (Tahap 16)
 
-Dokumen ini membedakan secara tegas antara status akses **Lokal (`localhost`)** yang telah berfungsi dan terverifikasi, **Jaringan Lokal (LAN)** untuk demo kelas, serta langkah **Deployment Publik** apabila ketua kelompok menyiapkan layanan hosting berotorisasi.
+> **Status Deployment Publik Aktual:** **BELUM DIDEPLOY KE SERVER PUBLIK** (belum tersedia kredensial hosting cloud yang diotorisasi ketua kelompok). Aplikasi berjalan terverifikasi pada `http://127.0.0.1:3000` (lokal) dan seluruh paket produksi (`submission/webgis-public-deploy/`, `web/Dockerfile`, `web/render.yaml`, `web/.env.production.example`, serta dump PostGIS *allowlist* publik) telah disiapkan dan diaudit. **Tidak ada URL publik fiktif yang dicantumkan.**
 
-## 1. Status Akses Aktual Saat Ini
-| Mode Akses | Status | Alamat / Keterangan |
+---
+
+## 1. Pemisahan Konfigurasi Development vs Production (SSL Aman)
+
+| Aspek | Development (Lokal) | Production (Cloud Hosting) |
 |---|---|---|
-| **Lokal (Localhost)** | **BERHASIL & TERVERIFIKASI** | `http://127.0.0.1:3000` / `http://localhost:3000` (API 8/8 pass + Browser E2E pass) |
-| **Jaringan Lokal (LAN)** | **SIAP KONFIGURASI (Belum diuji lintas perangkat)** | Jalankan dengan `WEBGIS_HOST=0.0.0.0` pada jaringan Wi-Fi yang sama |
-| **Deployment Publik (Internet)** | **BELUM DIDEPLOY** | Memerlukan penyedia hosting Node.js + PostgreSQL/PostGIS yang diotorisasi ketua kelompok |
+| Koneksi DB | `PGHOST=127.0.0.1`, `PGPORT=5432`, `PGDATABASE=uas_gis_klojen`, `PGUSER=klojen_app` | `DATABASE_URL=postgres://<user>:<pass>@<host>:5432/<db>` |
+| Keamanan SSL (`web/db.cjs`) | `ssl: false` otomatis untuk `127.0.0.1`/`localhost` | **Default `rejectUnauthorized: true`** (`PGSSL=verify-full`), mendukung sertifikat CA via `PGSSLROOTCERT` (path file) atau `PGSSL_CA` (PEM inline). Tidak menggunakan `rejectUnauthorized: false` sebagai default produksi! |
+| Path Artefak Analisis | Fallback otomatis ke root workspace lokal | `WEBGIS_DATA_ROOT=./public-data` (tanpa ketergantungan path `D:\Project\GIS`) |
+| Dump Database | Backup penuh privat (untuk dosen/penelitian lokal) | **HANYA** dump *allowlist* publik (`webgis_public_*.dump` — ZERO survei individu, ZERO catatan bebas, `masukan_masyarakat` skema kosong) |
 
-## 2. Menjalankan pada Mode Lokal (Komputer Anggota Kelompok)
-1. Pastikan PostgreSQL 17 + PostGIS 3.7 berjalan:
-   ```powershell
-   .\.venv\Scripts\python.exe database\local_cluster.py status
-   # Jika belum aktif:
-   .\.venv\Scripts\python.exe database\local_cluster.py start
-   ```
-2. Pastikan file `.env` lokal tersedia (salin dari `.env.example` dan isi kredensial database lokal `uas_gis_klojen` / `klojen_app`).
-3. Jalankan server WebGIS:
-   ```powershell
-   .\RUN_WEBGIS.bat
-   ```
-   atau melalui npm:
-   ```powershell
-   cd web
-   npm start
-   ```
-4. Buka `http://localhost:3000` di browser.
+---
 
-## 3. Mode Demonstrasi Jaringan Lokal (LAN)
-Untuk mendemonstrasikan dari laptop lain atau ponsel di jaringan Wi-Fi yang sama:
-```powershell
-$env:WEBGIS_HOST='0.0.0.0'
-$env:WEBGIS_PORT='3000'
-.\RUN_WEBGIS.bat
-```
-Cek IP lokal dengan `ipconfig`, lalu akses `http://<IP_LOKAL_LAPTOP>:3000`. Jangan membuka port PostgreSQL `5432` ke jaringan publik/LAN.
+## 2. Langkah Deployment ke Cloud Hosting (Render / Railway / VPS + Neon / Supabase PostGIS)
 
-## 4. Langkah Deployment Publik (Node.js + PostgreSQL/PostGIS)
-Karena aplikasi memerlukan **Express.js backend** dan **PostgreSQL dengan ekstensi PostGIS**, layanan hosting statis murni (seperti GitHub Pages) **tidak cukup**. Opsi arsitektur yang kompatibel:
-1. **Managed PostgreSQL + PostGIS** (misalnya Neon, Supabase, atau VPS PostgreSQL 17 + PostGIS 3):
-   - Aktifkan ekstensi `CREATE EXTENSION IF NOT EXISTS postgis;`
-   - Restore **hanya layer publik & hasil analisis** (bukan `survei_staging` / `survei_validasi_t41` yang mengandung data survei privat) atau buat role khusus read-only + `INSERT` pada `gis.masukan_masyarakat`.
-   - Aktifkan koneksi TLS (`ssl: { rejectUnauthorized: true }`) bila host database berada di luar localhost.
-2. **Hosting Node.js Backend** (misalnya Render, Railway, Fly.io, atau VPS dengan Nginx + HTTPS/Certbot):
-   - Root direktori runtime: `web/` (tetapi pastikan folder artefak publik `data/processed/{weights,wp,spatial_stats,evaluation}` dan `evidence/tahap{7,8,9,10}` ikut terbawa dalam image/deploy — **JANGAN** menyertakan `data/raw/survey/`, foto, `.env`, atau `database/backup/`).
-   - Setel environment variables pada platform hosting: `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`, `WEBGIS_HOST=0.0.0.0`, `PORT`, serta `WEBGIS_ADMIN_TOKEN` (minimal 32 karakter acak) apabila ingin mengaktifkan moderasi admin.
-   - Sesuaikan guard `PGHOST === '127.0.0.1'` pada `web/db.cjs` agar menerima host database produksi yang terkonfigurasi dengan `ssl: true`.
-3. **Verifikasi Pasca-Deployment:**
-   - Cek `GET https://<domain>/api/health` -> pastikan `database_connected: true`.
-   - Uji `GET https://<domain>/api/statistics`, filter peta, kueri radius, dan `POST /api/feedback`.
-   - Pastikan `GET https://<domain>/.env` mengembalikan `404`.
-   - Catat URL publik final untuk disertakan pada lembar pengumpulan UAS.
+### Langkah 1 — Siapkan Database PostgreSQL + PostGIS Publik
+1. Buat instance PostgreSQL (versi ≥ 15) pada penyedia yang mendukung ekstensi **PostGIS** (misalnya Supabase, Neon, Railway, atau VPS Ubuntu).
+2. Aktifkan ekstensi PostGIS dan buat schema `gis`:
+   ```sql
+   CREATE EXTENSION IF NOT EXISTS postgis;
+   CREATE SCHEMA IF NOT EXISTS gis;
+   ```
+3. Impor **HANYA** dump publik yang sudah diaudit dari `submission/webgis-public-deploy/database/webgis_public_*.dump`:
+   ```bash
+   pg_restore --no-owner --no-acl -d "$DATABASE_URL" webgis_public_*.dump
+   ```
+4. Verifikasi tidak ada tabel privat yang masuk:
+   ```sql
+   SELECT table_name FROM information_schema.tables WHERE table_schema = 'gis' ORDER BY table_name;
+   ```
+   Pastikan tabel `survei_*`, `titik_survei`, `validasi_narasumber_15_lokasi`, dan `validasi_narasumber_ringkasan` **TIDAK ADA**, dan `SELECT COUNT(*) FROM gis.masukan_masyarakat;` bernilai `0`.
+
+### Langkah 2 — Deploy Aplikasi Node.js (Docker / Render / Railway)
+1. Gunakan paket mandiri `submission/webgis-public-deploy/` (sudah memuat `public-data/` berisi JSON manifest & grafik yang diizinkan, `Dockerfile`, `render.yaml`, dan `package-lock.json` — tanpa `.env`, tanpa `node_modules`, tanpa data privat).
+2. Atur *Environment Variables* pada platform hosting (lihat `web/.env.production.example`):
+   - `NODE_ENV=production`
+   - `WEBGIS_HOST=0.0.0.0`
+   - `PORT=3000` (atau port otomatis dari platform)
+   - `DATABASE_URL=<connection string PostGIS publik>`
+   - `PGSSL=verify-full` (tambahkan `PGSSLROOTCERT` / `PGSSL_CA` bila provider menggunakan CA khusus)
+   - `WEBGIS_DATA_ROOT=./public-data`
+   - `WEBGIS_ADMIN_TOKEN=<token acak rahasia minimal 32 karakter>` (opsional untuk moderasi masukan)
+3. Jalankan build & start: `npm ci --omit=dev && npm start` (atau bangun langsung via `Dockerfile`).
+
+### Langkah 3 — Daftar Verifikasi Setelah Live HTTPS
+Setelah URL HTTPS publik aktif, verifikasi:
+- `GET https://<domain>/api/health` -> `ok: true`, `database_connected: true`, `postgis_version` tampil.
+- `GET https://<domain>/api/statistics` -> statistik aktual tampil tanpa PII.
+- `GET https://<domain>/.env` -> wajib `404` (tidak pernah disajikan).
+- Buka halaman utama -> Beranda, Peta Interaktif (Esri tiles, Fit Klojen, filter AHP/Entropy/Sensitivitas/LISA, Kueri Radius), Lokasi Rekomendasi (15 kandidat), Analisis Penelitian, dan Formulir Masukan Masyarakat berfungsi tanpa galat konsol.

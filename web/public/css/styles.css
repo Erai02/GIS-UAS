@@ -94,20 +94,56 @@ html, body {
 }
 .hero-card {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 1.5rem;
+  grid-template-columns: 1.45fr 0.85fr;
+  align-items: center;
+  gap: 1.4rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 1.4rem;
+  padding: 1.35rem 1.45rem;
   box-shadow: var(--shadow);
   margin-bottom: 1.2rem;
 }
-.hero-content h1 { margin: 0.5rem 0 0.7rem; font-size: 1.55rem; line-height: 1.28; }
-.hero-desc { color: var(--muted); font-size: 0.94rem; margin-bottom: 1rem; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.85rem; }
-.hero-visual img { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; }
-.hero-caption { font-size: 0.78rem; color: var(--muted); margin-top: 0.4rem; text-align: center; }
+.hero-content { display: flex; flex-direction: column; gap: 0.75rem; }
+.hero-content h1 { margin: 0.15rem 0 0; font-size: 1.52rem; line-height: 1.26; }
+.hero-desc { color: var(--muted); font-size: 0.93rem; margin: 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 0.1rem 0; }
+.criteria-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.45rem;
+  margin: 0.15rem 0;
+}
+.crit-chip {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: 6px;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.78rem;
+  color: #334155;
+}
+.crit-chip strong { color: var(--primary); margin-right: 0.25rem; }
+.hero-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem;
+}
+.hero-visual img {
+  max-height: 360px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  display: block;
+}
+.hero-caption { font-size: 0.76rem; color: var(--muted); margin-top: 0.45rem; text-align: center; }
 
 .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .pill {
