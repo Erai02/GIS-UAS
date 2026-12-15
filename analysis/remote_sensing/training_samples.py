@@ -180,8 +180,12 @@ def build_training_samples(window_size: int = DEFAULT_WINDOW, force: bool = Fals
     if not SURVEY_ENRICHED.is_file():
         raise FileNotFoundError(f'survei-enriched.csv tidak ditemukan: {SURVEY_ENRICHED}')
 
+    native_hashes = ''.join(
+        sha256_file(p)
+        for p in sorted(NATIVE_DIR.glob('*.tif'))
+    )
     sig = hashlib.sha256(
-        (sha256_file(WC_UTM_PATH) + sha256_file(SURVEY_ENRICHED) + f'w={window_size};seed={SEED};block={BLOCK_SIZE_M}').encode('utf-8')
+        (sha256_file(WC_UTM_PATH) + sha256_file(SURVEY_ENRICHED) + native_hashes + f'w={window_size};seed={SEED};block={BLOCK_SIZE_M}').encode('utf-8')
     ).hexdigest()
     manifest_path = OUT_DIR / 'dataset_split_manifest.json'
     csv_path = OUT_DIR / 'training_samples.csv'

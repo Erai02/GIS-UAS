@@ -121,16 +121,30 @@ def validate_decisions(rows: list[dict[str, str]], valid_uuids: set[str]) -> tup
         if rec['konfirmasi_tutupan_lahan'] not in ALLOWED_LANDCOVER:
             errors.append(f'Baris {idx} ({u}): konfirmasi_tutupan_lahan tidak diizinkan ({rec["konfirmasi_tutupan_lahan"]!r})')
 
-        # Policy rule: confirmed decision MUST have evidence, reviewer name, and ISO date
-        if dec in ('Terverifikasi', 'Tidak sesuai'):
+        # Policy rule: any affirmative/rejective human confirmation MUST have evidence, reviewer, and ISO date
+        has_confirmed_claim = (
+            dec in ('Terverifikasi', 'Tidak sesuai')
+            or rec['status_foto_manusia'] in ('Terverifikasi', 'Tidak sesuai')
+            or rec['konfirmasi_identitas'] in ('Sesuai', 'Tidak sesuai', 'Koreksi disetujui')
+            or rec['konfirmasi_tanggal'] in ('Sesuai', 'Tidak sesuai')
+        )
+        if has_confirmed_claim:
             if not rec['bukti_pendukung']:
-                errors.append(f'Baris {idx} ({u}): keputusan {dec!r} wajib menyertakan bukti_pendukung')
+                errors.append(f'Baris {idx} ({u}): keputusan/konfirmasi terisi wajib menyertakan bukti_pendukung')
             if not rec['petugas']:
-                errors.append(f'Baris {idx} ({u}): keputusan {dec!r} wajib menyertakan nama petugas')
+                errors.append(f'Baris {idx} ({u}): keputusan/konfirmasi terisi wajib menyertakan nama petugas')
             try:
                 date.fromisoformat(rec['tanggal_verifikasi'])
             except ValueError:
                 errors.append(f'Baris {idx} ({u}): tanggal_verifikasi harus format YYYY-MM-DD ({rec["tanggal_verifikasi"]!r})')
+
+        # Consistency guard: photo verified cannot coexist with identity/date rejected unless overall decision flags it
+        if rec['status_foto_manusia'] == 'Terverifikasi' and (
+            rec['konfirmasi_identitas'] == 'Tidak sesuai' or rec['konfirmasi_tanggal'] == 'Tidak sesuai'
+        ) and dec not in ('Tidak sesuai', 'Perlu pemeriksaan'):
+            errors.append(
+                f'Baris {idx} ({u}): status_foto_manusia Terverifikasi bertentangan dengan konfirmasi identitas/tanggal Tidak sesuai; set keputusan_petugas ke Tidak sesuai atau Perlu pemeriksaan'
+            )
 
         rec['uuid'] = u
         accepted.append(rec)

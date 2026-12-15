@@ -805,32 +805,57 @@ def run_tahap4_1() -> dict[str, Any]:
         # 4. Field evidence & photo status (strictly separating OCR, AI, Human)
         human_dec = hm.get('keputusan_petugas', '')
         human_foto = hm.get('status_foto_manusia', '') or human_dec
-        if human_foto == 'Terverifikasi':
-            valid_bukti = 'terverifikasi_manusia'
-        elif human_foto == 'Tidak sesuai':
+        human_id_bad = hm.get('konfirmasi_identitas', '') == 'Tidak sesuai'
+        human_tgl_bad = hm.get('konfirmasi_tanggal', '') == 'Tidak sesuai'
+        ditolak_manusia = (
+            human_dec == 'Tidak sesuai'
+            or human_foto == 'Tidak sesuai'
+            or human_id_bad
+            or human_tgl_bad
+        )
+        if ditolak_manusia:
             valid_bukti = 'ditolak_manusia'
+            status_kandidat_manusia = 'ditolak_manusia'
+        elif human_foto == 'Terverifikasi' and not human_id_bad and not human_tgl_bad:
+            valid_bukti = 'terverifikasi_manusia'
+            status_kandidat_manusia = 'disahkan_manusia'
         elif valid_struktur and dalam_klojen:
             valid_bukti = 'menunggu_konfirmasi_manusia'
+            status_kandidat_manusia = 'kandidat_teknis_belum_diperiksa'
         else:
             valid_bukti = 'tidak_lengkap'
+            status_kandidat_manusia = 'tidak_lengkap'
 
-        # 5. Weighted Product evaluation eligibility
+        # 5. Weighted Product evaluation eligibility (explicitly exclude human-rejected rows)
         has_public_c = all(r[k] != '' for k in ('c1_m', 'c2_jiwa_km2', 'c3_m', 'c5_m')) and r['kesesuaian'] in ('rendah', 'sedang', 'tinggi')
-        layak_wp_ketat = (r['status'] == 'valid') and has_public_c
-        # Inclusive WP candidate: valid structure, inside Klojen, consistent identity, complete C1-C5, NOT touching kecamatan boundary
-        layak_wp_inklusif = valid_struktur and dalam_klojen and has_public_c and (valid_identitas in ('konsisten_otomatis', 'terverifikasi_manusia')) and (not gps_kec)
+        layak_wp_ketat = (r['status'] == 'valid') and has_public_c and (not ditolak_manusia)
+        # Inclusive WP candidate: valid structure, inside Klojen, consistent identity, complete C1-C5, NOT touching kecamatan boundary, NOT human-rejected
+        layak_wp_inklusif = (
+            valid_struktur and dalam_klojen and has_public_c
+            and (valid_identitas in ('konsisten_otomatis', 'terverifikasi_manusia'))
+            and (not gps_kec)
+            and (not ditolak_manusia)
+        )
 
-        # 6. Satellite image accuracy testing eligibility (independent, NEVER based on model predictions!)
+        # 6. Satellite image accuracy testing eligibility (independent, NEVER based on model predictions; exclude human-rejected)
         known_lc = r['tutupan'] in ('area terbangun atau permukaan kedap air', 'vegetasi', 'lahan terbuka')
         hom_val = hom['wc_homogeneity_gps']
-        layak_citra_ketat = valid_struktur and dalam_klojen and known_lc and (valid_identitas in ('konsisten_otomatis', 'terverifikasi_manusia')) and (acc <= 10.0)
+        layak_citra_ketat = (
+            valid_struktur and dalam_klojen and known_lc
+            and (valid_identitas in ('konsisten_otomatis', 'terverifikasi_manusia'))
+            and (acc <= 10.0)
+            and (not ditolak_manusia)
+        )
         layak_citra_homogen = (
             valid_struktur and dalam_klojen and known_lc
             and (valid_identitas in ('konsisten_otomatis', 'terverifikasi_manusia'))
             and (acc <= 20.0)
             and (acc <= 10.0 or (hom_val is not None and hom_val >= 0.75))
+            and (not ditolak_manusia)
         )
-        if layak_citra_ketat:
+        if ditolak_manusia:
+            status_uji_citra = 'ditolak_manusia'
+        elif layak_citra_ketat:
             status_uji_citra = 'kandidat_tier1_gps_le10m'
         elif layak_citra_homogen:
             status_uji_citra = 'kandidat_tier2_homogen_le20m'
@@ -877,6 +902,7 @@ def run_tahap4_1() -> dict[str, Any]:
             # 8 separated dimensions
             'valid_struktur': valid_struktur,
             'valid_bukti_lapangan': valid_bukti,
+            'status_kandidat_manusia': status_kandidat_manusia,
             'valid_identitas_surveyor': valid_identitas,
             'valid_atribut_administrasi': valid_admin,
             'layak_wp_ketat': layak_wp_ketat,

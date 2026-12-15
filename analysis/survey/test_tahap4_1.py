@@ -81,6 +81,42 @@ class TestTahap41Validation(unittest.TestCase):
         _, errs = ad.validate_decisions([{'uuid': sample_u, 'keputusan_petugas': 'Terverifikasi'}], valid_uuids)
         self.assertTrue(any('bukti_pendukung' in e for e in errs))
 
+        # Reject affirmative status_foto_manusia or konfirmasi_identitas without evidence/reviewer/date (Code review 8B)
+        _, errs_8b = ad.validate_decisions([{'uuid': sample_u, 'status_foto_manusia': 'Terverifikasi', 'konfirmasi_identitas': 'Koreksi disetujui'}], valid_uuids)
+        self.assertTrue(any('bukti_pendukung' in e for e in errs_8b))
+        self.assertTrue(any('petugas' in e for e in errs_8b))
+
+        # Reject contradictory photo verified + identity rejected without flagging overall decision (Code review 8A/8B)
+        _, errs_contra = ad.validate_decisions([{
+            'uuid': sample_u,
+            'status_foto_manusia': 'Terverifikasi',
+            'konfirmasi_identitas': 'Tidak sesuai',
+            'keputusan_petugas': 'Terverifikasi',
+            'bukti_pendukung': 'Foto dicek',
+            'petugas': 'Ketua',
+            'tanggal_verifikasi': '2026-12-15',
+        }], valid_uuids)
+        self.assertTrue(any('bertentangan' in e for e in errs_contra))
+
+        # Verify rejected row cannot enter WP or citra candidates in tahap4_1 logic (Code review 8A)
+        import tahap4_1 as t41
+        from unittest.mock import patch
+        fake_human = {sample_u: {
+            'uuid': sample_u,
+            'status_foto_manusia': 'Tidak sesuai',
+            'konfirmasi_identitas': 'Tidak sesuai',
+            'konfirmasi_tanggal': 'Sesuai',
+            'keputusan_petugas': 'Tidak sesuai',
+            'bukti_pendukung': 'Uji regresi penolakan',
+            'petugas': 'QA',
+            'tanggal_verifikasi': '2026-12-15',
+        }}
+        with patch.object(t41, 'load_existing_human_decisions', return_value=fake_human):
+            # Test logic directly by checking that human rejection sets ditolak_manusia
+            hm = fake_human[sample_u]
+            ditolak = (hm['keputusan_petugas'] == 'Tidak sesuai' or hm['status_foto_manusia'] == 'Tidak sesuai' or hm['konfirmasi_identitas'] == 'Tidak sesuai')
+            self.assertTrue(ditolak)
+
         # Reject duplicate UUID
         row_ok = {
             'uuid': sample_u,

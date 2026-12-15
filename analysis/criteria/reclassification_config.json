@@ -1,0 +1,140 @@
+{
+  "config_version": "tahap6-criteria-v1.0",
+  "crs": "EPSG:32749",
+  "resolution_m": 10.0,
+  "score_scale": {
+    "1": "Sangat tidak sesuai",
+    "2": "Tidak sesuai",
+    "3": "Cukup sesuai",
+    "4": "Sesuai",
+    "5": "Sangat sesuai"
+  },
+  "criteria_order": ["C1", "C2", "C3", "C4", "C5"],
+  "C1": {
+    "name": "Jarak pusat aktivitas",
+    "source_table": "gis.poi",
+    "raw_unit": "meter",
+    "raw_direction": "cost",
+    "scored_direction": "benefit",
+    "relevant_categories": [
+      "stasiun_terminal",
+      "halte_peron",
+      "mal",
+      "pasar",
+      "pertokoan",
+      "perguruan_tinggi",
+      "sekolah",
+      "kesehatan",
+      "kantor",
+      "wisata_akomodasi"
+    ],
+    "excluded_categories": [
+      "makan_minum",
+      "rekreasi_olahraga",
+      "layanan_lain",
+      "ibadah"
+    ],
+    "dedup_same_name_cat_radius_m": 25.0,
+    "edge_effect_note": "Layer gis.poi Tahap 2 dipotong pada batas Kecamatan Klojen; pusat aktivitas di luar batas kecamatan tidak tercakup sehingga piksel tepi kecamatan dapat memiliki efek tepi (edge effect).",
+    "basis_status": "adaptasi_penelitian_berbasis_distribusi_urban_klojen_dan_literatur_jarak_jalan_kaki",
+    "references": [
+      "Daniels, R., & Mulley, C. (2013). Explaining walking distance to public transport: The dominance of public transport supply. Journal of Transport and Land Use, 6(2), 5-20.",
+      "El-Geneidy, A., Grimsrud, M., Wasfi, R., Tétreault, P., & Surprenant-Legault, J. (2014). New evidence on walking distances to transit stops. Transportation, 41(1), 193-211.",
+      "Shaheen, S., Cohen, A., & Zohdy, I. (2016). Shared Mobility: Current Practices and Guiding Principles. U.S. Department of Transportation FHWA-HOP-16-022."
+    ],
+    "rules": [
+      {"score": 5, "min_inclusive": 0.0, "max_exclusive": 40.0, "label": "< 40 m", "rationale": "Jarak sangat dekat ke pusat bangkitan perjalanan (< 0,5 menit jalan kaki); permintaan penjemputan tinggi."},
+      {"score": 4, "min_inclusive": 40.0, "max_exclusive": 80.0, "label": "40 - < 80 m", "rationale": "Jarak dekat (~1 menit jalan kaki), nyaman bagi penumpang keluar pusat aktivitas."},
+      {"score": 3, "min_inclusive": 80.0, "max_exclusive": 130.0, "label": "80 - < 130 m", "rationale": "Jarak menengah (~1,5-2 menit jalan kaki) pada koridor padat Klojen."},
+      {"score": 2, "min_inclusive": 130.0, "max_exclusive": 200.0, "label": "130 - < 200 m", "rationale": "Relatif jauh dari pusat aktivitas utama dibandingkan kerapatan POI Klojen."},
+      {"score": 1, "min_inclusive": 200.0, "max_exclusive": null, "label": ">= 200 m", "rationale": "Paling jauh dari pusat bangkitan utama dalam wilayah urban kompak Klojen."}
+    ]
+  },
+  "C2": {
+    "name": "Kepadatan penduduk",
+    "source_table": "gis.kepadatan_penduduk",
+    "source_column": "kepadatan_jiwa_per_km2",
+    "raw_unit": "jiwa/km2",
+    "raw_direction": "benefit",
+    "scored_direction": "benefit",
+    "aggregation_note": "Data kepadatan penduduk BPS/Disdukcapil 2025 Semester I merupakan agregat tingkat kelurahan (11 poligon) yang dirasterisasi ke grid 10 m tanpa menciptakan variasi buatan di dalam kelurahan.",
+    "basis_status": "adaptasi_penelitian_berbasis_sni_kepadatan_dan_distribusi_11_kelurahan_klojen",
+    "references": [
+      "Badan Standardisasi Nasional (2004). SNI 03-1733-2004: Tata Cara Perencanaan Lingkungan Perumahan di Perkotaan.",
+      "BPS Kota Malang (2026). Kecamatan Klojen Dalam Angka 2026 (data penduduk Semester I 2025).",
+      "Wang, M., & Mu, L. (2018). Spatial disparities of Uber accessibility: An exploratory analysis in Atlanta, USA. Computers, Environment and Urban Systems, 67, 169-175."
+    ],
+    "rules": [
+      {"score": 1, "min_inclusive": 0.0, "max_exclusive": 8500.0, "label": "< 8.500 jiwa/km2", "rationale": "Kepadatan terendah di Klojen (Klojen, Oro-Oro Dowo); potensi permintaan residensial relatif lebih rendah."},
+      {"score": 2, "min_inclusive": 8500.0, "max_exclusive": 11000.0, "label": "8.500 - < 11.000 jiwa/km2", "rationale": "Kepadatan menengah-bawah pada konteks Klojen (Gading Kasri, Kauman)."},
+      {"score": 3, "min_inclusive": 11000.0, "max_exclusive": 13000.0, "label": "11.000 - < 13.000 jiwa/km2", "rationale": "Kepadatan menengah (Rampal Celaket, Kasin, Penanggungan)."},
+      {"score": 4, "min_inclusive": 13000.0, "max_exclusive": 16000.0, "label": "13.000 - < 16.000 jiwa/km2", "rationale": "Kepadatan tinggi (Kiduldalem, Bareng, Sukoharjo); potensi permintaan tinggi."},
+      {"score": 5, "min_inclusive": 16000.0, "max_exclusive": null, "label": ">= 16.000 jiwa/km2", "rationale": "Kepadatan sangat tinggi (Samaan: 19.700 jiwa/km2); potensi permintaan residensial tertinggi."}
+    ]
+  },
+  "C3": {
+    "name": "Aksesibilitas jalan",
+    "source_table": "gis.jaringan_jalan",
+    "raw_unit": "meter (jarak jalan bermotor publik) + modifikasi hierarki",
+    "raw_direction": "cost_distance_with_hierarchy_modifier",
+    "scored_direction": "benefit",
+    "excluded_access": ["private", "no"],
+    "optimal_highways": ["secondary", "tertiary", "unclassified", "residential"],
+    "penalized_highways": ["trunk", "trunk_link", "primary", "primary_link", "secondary_link", "living_street", "service"],
+    "hierarchy_penalty_when_base_ge_4": 1,
+    "safety_note": "Atribut OSM tidak memuat larangan berhenti atau marka parkir resmi; penalti hierarki pada arteri bervolume tinggi dan gang/service sempit merupakan adaptasi penelitian berbasis prinsip manajemen akses koridor, bukan klaim aturan lalu lintas resmi.",
+    "basis_status": "adaptasi_penelitian_berbasis_jarak_jaringan_bermotor_dan_hierarki_fungsional_jalan",
+    "references": [
+      "TRB / National Academies (2014). Access Management Manual, 2nd Edition. Transportation Research Board.",
+      "NACTO (2013). Urban Street Design Guide. National Association of City Transportation Officials / Island Press.",
+      "OpenStreetMap Contributors (2026). Jaringan Jalan Kecamatan Klojen (ODbL)."
+    ],
+    "distance_base_rules": [
+      {"base_score": 5, "min_inclusive": 0.0, "max_exclusive": 15.0, "label": "<= 15 m (tepi jalan)"},
+      {"base_score": 4, "min_inclusive": 15.0, "max_exclusive": 30.0, "label": "15 - < 30 m (persil tepi)"},
+      {"base_score": 3, "min_inclusive": 30.0, "max_exclusive": 50.0, "label": "30 - < 50 m (akses pendek)"},
+      {"base_score": 2, "min_inclusive": 50.0, "max_exclusive": 80.0, "label": "50 - < 80 m (dalam blok)"},
+      {"base_score": 1, "min_inclusive": 80.0, "max_exclusive": null, "label": ">= 80 m (jauh dari jalan bermotor)"}
+    ]
+  },
+  "C4": {
+    "name": "Kesesuaian tutupan lahan",
+    "source_raster": "data/processed/landcover/landcover-kandidat-c4.tif",
+    "source_model_version": "tahap5-svm-v1",
+    "source_model_status": "kandidat_menunggu_evaluasi_independen_tahap10",
+    "raw_unit": "kode kelas tutupan lahan (1, 2, 3)",
+    "raw_direction": "categorical",
+    "scored_direction": "benefit",
+    "basis_status": "adaptasi_penelitian_berbasis_definisi_kelas_tutupan_lahan_sentinel2",
+    "references": [
+      "Malczewski, J., & Rinner, C. (2015). Multicriteria Decision Analysis in Geographic Information Science. Springer.",
+      "Almais, A. T. W., et al. (2024). Characterization of Structural Building Damage in Post-Disaster Using GLCM-PCA Analysis Integration. IEEE Access, 12. (Adaptasi klasifikasi citra berbasis tekstur GLCM ke tutupan lahan urban)."
+    ],
+    "class_to_score": {
+      "1": {"class_name": "area terbangun atau permukaan kedap air", "score": 4, "rationale": "Sesuai karena mencakup jalan, pelataran, dan akses bangunan; diberi skor 4 (bukan 5) karena piksel 10 m juga mencakup atap bangunan/lahan privat yang belum tentu ruang berhenti."},
+      "2": {"class_name": "vegetasi", "score": 1, "rationale": "Sangat tidak sesuai sebagai titik berhenti kendaraan bermotor karena merupakan kanopi vegetasi, taman, atau ruang terbuka hijau."},
+      "3": {"class_name": "lahan terbuka", "score": 3, "rationale": "Cukup sesuai karena berupa ruang terbuka tanpa bangunan, namun permukaan tidak selalu beraspal atau tertata untuk penjemputan aman."}
+    }
+  },
+  "C5": {
+    "name": "Jarak persimpangan jalan",
+    "source_table": "gis.persimpangan_jalan",
+    "raw_unit": "meter",
+    "raw_direction": "non_monotonic_optimal_band",
+    "scored_direction": "benefit",
+    "safety_note": "Ambang jarak < 15 m sebagai zona konflik persimpangan merupakan adaptasi keselamatan fungsional area persimpangan (functional area of intersection), bukan klaim batas legal baku rambu berhenti setempat.",
+    "basis_status": "adaptasi_penelitian_berbasis_area_fungsional_persimpangan_dan_distribusi_jaringan_klojen",
+    "references": [
+      "AASHTO (2018). A Policy on Geometric Design of Highways and Streets (7th ed.). American Association of State Highway and Transportation Officials.",
+      "TRB / National Academies (2014). Access Management Manual (2nd ed.): Intersection Functional Area.",
+      "Goodchild, A., & Toy, J. (2018). Delivery by drone / curbspace management at urban intersections. Transportation Research Part D."
+    ],
+    "rules": [
+      {"score": 2, "min_inclusive": 0.0, "max_exclusive": 15.0, "label": "< 15 m (terlalu dekat persimpangan)", "rationale": "Berada di area konflik/antrean persimpangan; berhenti terlalu dekat simpang berisiko mengganggu arus dan manuver belok."},
+      {"score": 5, "min_inclusive": 15.0, "max_exclusive": 40.0, "label": "15 - < 40 m (jarak optimal)", "rationale": "Di luar area konflik langsung persimpangan namun memiliki konektivitas sangat tinggi ke multi-arah jaringan jalan."},
+      {"score": 4, "min_inclusive": 40.0, "max_exclusive": 70.0, "label": "40 - < 70 m (sesuai)", "rationale": "Aksesibilitas baik dari simpul penghubung tanpa gangguan langsung arus persimpangan."},
+      {"score": 3, "min_inclusive": 70.0, "max_exclusive": 110.0, "label": "70 - < 110 m (cukup sesuai)", "rationale": "Mulai menjauh dari simpul persimpangan jalan bermotor."},
+      {"score": 1, "min_inclusive": 110.0, "max_exclusive": null, "label": ">= 110 m (jauh dari persimpangan)", "rationale": "Jauh dari simpul konektivitas persimpangan pada skala jaringan jalan padat Klojen."}
+    ]
+  }
+}
