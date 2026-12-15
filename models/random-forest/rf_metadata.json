@@ -1,0 +1,288 @@
+{
+  "model_name": "RandomForestClassifier",
+  "version": "tahap5-rf-v1",
+  "generated_utc": "2026-12-15T14:15:59.711114+00:00",
+  "elapsed_seconds": 107.78,
+  "input_signature": "0d402e46931789eed1c0b5261bb4cea5739c85e8ed7f822fb01f434773795033",
+  "model_path": "models/random-forest/rf_model.joblib",
+  "model_sha256": "4e9b0126c1873da556c78c48b9921be2ce492f3622d98d7c600028e2ffa70aca",
+  "training_csv_sha256": "528ee3c97d0eb11c92668a6d80517ecfd5df9cf8346ba1333dceed9641e7e703",
+  "random_seed": 42,
+  "library_versions": {
+    "scikit_learn": "1.9.1",
+    "numpy": "2.4.6",
+    "joblib": "1.6.0"
+  },
+  "feature_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "NDVI",
+    "NDBI",
+    "NDWI",
+    "GLCM_contrast",
+    "GLCM_dissimilarity",
+    "GLCM_homogeneity",
+    "GLCM_asm",
+    "GLCM_energy",
+    "GLCM_correlation",
+    "GLCM_glcm_entropy"
+  ],
+  "class_order": [
+    1,
+    2,
+    3
+  ],
+  "class_names": {
+    "1": "area terbangun atau permukaan kedap air",
+    "2": "vegetasi",
+    "3": "lahan terbuka"
+  },
+  "best_params": {
+    "n_estimators": 200,
+    "max_depth": 20,
+    "min_samples_leaf": 3,
+    "max_features": "sqrt",
+    "class_weight": "balanced_subsample"
+  },
+  "cv_method": "5-fold StratifiedGroupKFold (500m spatial blocks)",
+  "dev_cv_metrics_spectral_plus_glcm": {
+    "overall_accuracy": 0.8784,
+    "cohen_kappa": 0.7749,
+    "macro_f1": 0.7454,
+    "weighted_f1": 0.8738,
+    "confusion_matrix_labels": [
+      1,
+      2,
+      3
+    ],
+    "confusion_matrix": [
+      [
+        909,
+        71,
+        20
+      ],
+      [
+        84,
+        907,
+        9
+      ],
+      [
+        61,
+        12,
+        40
+      ]
+    ],
+    "per_class": {
+      "1": {
+        "name": "area terbangun atau permukaan kedap air",
+        "support": 1000,
+        "precision_users_acc": 0.8624,
+        "recall_producers_acc": 0.909,
+        "f1": 0.8851
+      },
+      "2": {
+        "name": "vegetasi",
+        "support": 1000,
+        "precision_users_acc": 0.9162,
+        "recall_producers_acc": 0.907,
+        "f1": 0.9116
+      },
+      "3": {
+        "name": "lahan terbuka",
+        "support": 113,
+        "precision_users_acc": 0.5797,
+        "recall_producers_acc": 0.354,
+        "f1": 0.4396
+      }
+    }
+  },
+  "dev_cv_metrics_spectral_only": {
+    "overall_accuracy": 0.8713,
+    "cohen_kappa": 0.7619,
+    "macro_f1": 0.7265,
+    "weighted_f1": 0.8664,
+    "confusion_matrix_labels": [
+      1,
+      2,
+      3
+    ],
+    "confusion_matrix": [
+      [
+        904,
+        77,
+        19
+      ],
+      [
+        84,
+        901,
+        15
+      ],
+      [
+        65,
+        12,
+        36
+      ]
+    ],
+    "per_class": {
+      "1": {
+        "name": "area terbangun atau permukaan kedap air",
+        "support": 1000,
+        "precision_users_acc": 0.8585,
+        "recall_producers_acc": 0.904,
+        "f1": 0.8807
+      },
+      "2": {
+        "name": "vegetasi",
+        "support": 1000,
+        "precision_users_acc": 0.9101,
+        "recall_producers_acc": 0.901,
+        "f1": 0.9055
+      },
+      "3": {
+        "name": "lahan terbuka",
+        "support": 113,
+        "precision_users_acc": 0.5143,
+        "recall_producers_acc": 0.3186,
+        "f1": 0.3934
+      }
+    }
+  },
+  "glcm_delta": {
+    "delta_macro_f1": 0.0189,
+    "delta_oa": 0.0071,
+    "delta_kappa": 0.013
+  },
+  "feature_importances": [
+    {
+      "feature": "NDWI",
+      "importance": 0.191421
+    },
+    {
+      "feature": "B08",
+      "importance": 0.104344
+    },
+    {
+      "feature": "NDVI",
+      "importance": 0.101248
+    },
+    {
+      "feature": "B11",
+      "importance": 0.085146
+    },
+    {
+      "feature": "B12",
+      "importance": 0.080477
+    },
+    {
+      "feature": "B02",
+      "importance": 0.069721
+    },
+    {
+      "feature": "NDBI",
+      "importance": 0.069206
+    },
+    {
+      "feature": "B03",
+      "importance": 0.051891
+    },
+    {
+      "feature": "B04",
+      "importance": 0.045575
+    },
+    {
+      "feature": "GLCM_contrast",
+      "importance": 0.03858
+    },
+    {
+      "feature": "GLCM_glcm_entropy",
+      "importance": 0.032823
+    },
+    {
+      "feature": "GLCM_dissimilarity",
+      "importance": 0.032255
+    },
+    {
+      "feature": "GLCM_correlation",
+      "importance": 0.0268
+    },
+    {
+      "feature": "GLCM_homogeneity",
+      "importance": 0.02511
+    },
+    {
+      "feature": "GLCM_energy",
+      "importance": 0.022969
+    },
+    {
+      "feature": "GLCM_asm",
+      "importance": 0.022434
+    }
+  ],
+  "grid_candidates_evaluated": 48,
+  "top5_grid_results": [
+    {
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 20,
+        "min_samples_leaf": 3,
+        "max_features": "sqrt",
+        "class_weight": "balanced_subsample"
+      },
+      "macro_f1": 0.7454,
+      "oa": 0.8784,
+      "kappa": 0.7749
+    },
+    {
+      "params": {
+        "n_estimators": 200,
+        "max_depth": null,
+        "min_samples_leaf": 3,
+        "max_features": "sqrt",
+        "class_weight": "balanced_subsample"
+      },
+      "macro_f1": 0.7454,
+      "oa": 0.8784,
+      "kappa": 0.7749
+    },
+    {
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "max_features": "sqrt",
+        "class_weight": "balanced_subsample"
+      },
+      "macro_f1": 0.7451,
+      "oa": 0.877,
+      "kappa": 0.7727
+    },
+    {
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "max_features": "sqrt",
+        "class_weight": "balanced_subsample"
+      },
+      "macro_f1": 0.7428,
+      "oa": 0.8746,
+      "kappa": 0.7684
+    },
+    {
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 20,
+        "min_samples_leaf": 3,
+        "max_features": "sqrt",
+        "class_weight": "balanced_subsample"
+      },
+      "macro_f1": 0.7425,
+      "oa": 0.877,
+      "kappa": 0.7726
+    }
+  ]
+}

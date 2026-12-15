@@ -1,0 +1,212 @@
+{
+  "model_name": "SVC_RBF_Pipeline",
+  "version": "tahap5-svm-v1",
+  "generated_utc": "2026-12-15T14:16:25.418187+00:00",
+  "elapsed_seconds": 23.37,
+  "input_signature": "0d402e46931789eed1c0b5261bb4cea5739c85e8ed7f822fb01f434773795033",
+  "model_path": "models/svm/svm_pipeline.joblib",
+  "model_sha256": "96e700138e005d8170f92824bce5f236bb3ac9c89b5b08337f1bfe8cb3b5cdcd",
+  "training_csv_sha256": "528ee3c97d0eb11c92668a6d80517ecfd5df9cf8346ba1333dceed9641e7e703",
+  "scaler": "StandardScaler (dipelajari terpisah pada setiap fold latih via sklearn.pipeline.Pipeline)",
+  "kernel": "rbf",
+  "random_seed": 42,
+  "library_versions": {
+    "scikit_learn": "1.9.1",
+    "numpy": "2.4.6",
+    "joblib": "1.6.0"
+  },
+  "feature_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "NDVI",
+    "NDBI",
+    "NDWI",
+    "GLCM_contrast",
+    "GLCM_dissimilarity",
+    "GLCM_homogeneity",
+    "GLCM_asm",
+    "GLCM_energy",
+    "GLCM_correlation",
+    "GLCM_glcm_entropy"
+  ],
+  "class_order": [
+    1,
+    2,
+    3
+  ],
+  "class_names": {
+    "1": "area terbangun atau permukaan kedap air",
+    "2": "vegetasi",
+    "3": "lahan terbuka"
+  },
+  "best_params": {
+    "C": 10.0,
+    "gamma": "scale",
+    "class_weight": null
+  },
+  "cv_method": "5-fold StratifiedGroupKFold (500m spatial blocks)",
+  "dev_cv_metrics_spectral_plus_glcm": {
+    "overall_accuracy": 0.9072,
+    "cohen_kappa": 0.8275,
+    "macro_f1": 0.7676,
+    "weighted_f1": 0.901,
+    "confusion_matrix_labels": [
+      1,
+      2,
+      3
+    ],
+    "confusion_matrix": [
+      [
+        949,
+        42,
+        9
+      ],
+      [
+        61,
+        930,
+        9
+      ],
+      [
+        61,
+        14,
+        38
+      ]
+    ],
+    "per_class": {
+      "1": {
+        "name": "area terbangun atau permukaan kedap air",
+        "support": 1000,
+        "precision_users_acc": 0.8861,
+        "recall_producers_acc": 0.949,
+        "f1": 0.9165
+      },
+      "2": {
+        "name": "vegetasi",
+        "support": 1000,
+        "precision_users_acc": 0.9432,
+        "recall_producers_acc": 0.93,
+        "f1": 0.9366
+      },
+      "3": {
+        "name": "lahan terbuka",
+        "support": 113,
+        "precision_users_acc": 0.6786,
+        "recall_producers_acc": 0.3363,
+        "f1": 0.4497
+      }
+    }
+  },
+  "dev_cv_metrics_spectral_only": {
+    "overall_accuracy": 0.9134,
+    "cohen_kappa": 0.8377,
+    "macro_f1": 0.7573,
+    "weighted_f1": 0.9038,
+    "confusion_matrix_labels": [
+      1,
+      2,
+      3
+    ],
+    "confusion_matrix": [
+      [
+        961,
+        36,
+        3
+      ],
+      [
+        60,
+        939,
+        1
+      ],
+      [
+        64,
+        19,
+        30
+      ]
+    ],
+    "per_class": {
+      "1": {
+        "name": "area terbangun atau permukaan kedap air",
+        "support": 1000,
+        "precision_users_acc": 0.8857,
+        "recall_producers_acc": 0.961,
+        "f1": 0.9218
+      },
+      "2": {
+        "name": "vegetasi",
+        "support": 1000,
+        "precision_users_acc": 0.9447,
+        "recall_producers_acc": 0.939,
+        "f1": 0.9418
+      },
+      "3": {
+        "name": "lahan terbuka",
+        "support": 113,
+        "precision_users_acc": 0.8824,
+        "recall_producers_acc": 0.2655,
+        "f1": 0.4082
+      }
+    }
+  },
+  "glcm_delta": {
+    "delta_macro_f1": 0.0103,
+    "delta_oa": -0.0062,
+    "delta_kappa": -0.0102
+  },
+  "grid_candidates_evaluated": 32,
+  "top5_grid_results": [
+    {
+      "params": {
+        "C": 10.0,
+        "gamma": "scale",
+        "class_weight": null
+      },
+      "macro_f1": 0.7676,
+      "oa": 0.9072,
+      "kappa": 0.8275
+    },
+    {
+      "params": {
+        "C": 10.0,
+        "gamma": 0.05,
+        "class_weight": null
+      },
+      "macro_f1": 0.766,
+      "oa": 0.9082,
+      "kappa": 0.8292
+    },
+    {
+      "params": {
+        "C": 50.0,
+        "gamma": 0.02,
+        "class_weight": null
+      },
+      "macro_f1": 0.7656,
+      "oa": 0.9129,
+      "kappa": 0.838
+    },
+    {
+      "params": {
+        "C": 10.0,
+        "gamma": 0.02,
+        "class_weight": null
+      },
+      "macro_f1": 0.7642,
+      "oa": 0.911,
+      "kappa": 0.8342
+    },
+    {
+      "params": {
+        "C": 10.0,
+        "gamma": 0.1,
+        "class_weight": null
+      },
+      "macro_f1": 0.7614,
+      "oa": 0.9044,
+      "kappa": 0.8227
+    }
+  ]
+}

@@ -25,3 +25,7 @@ pgpass.conf
 *.jpeg
 *.heic
 *.png
+*.joblib
+*.tif
+*.tiff
+*.xlsx

@@ -2,7 +2,7 @@
 
 Proyek UAS Sistem Informasi Geografis, objek 3, Kecamatan Klojen, Kota Malang. Tim beranggotakan empat mahasiswa; tenggat 16 Desember 2026. Penelitian memadukan survei lapangan, data spasial publik, dan penilaian narasumber untuk menilai lokasi titik jemput. **Repositori ini sudah mendukung validasi data, tetapi belum menghasilkan peta rekomendasi akhir atau WebGIS operasional.**
 
-**Status per 15 Desember 2026:** Tahap 1–4 telah dijalankan. Dari 101 pengiriman Kobo, seluruhnya berada di Klojen; 49 lolos saringan teknis dan 52 perlu ditinjau. Empat narasumber AHP menghasilkan bobot kelompok yang masih berstatus kandidat. Untuk mengambil keputusan berdasarkan hasil terbaru, mulai dari [laporan Tahap 4](docs/tahap-4-validasi-data.md), bukan angka pada laporan tahap sebelumnya.
+**Status per 15 Desember 2026:** Tahap 1–4 (dikerjakan bersama Hermes Agent) serta **Tahap 4.1 & Tahap 5** (dilanjutkan oleh **Antigravity**) telah selesai dijalankan. Validasi survei kini dipisahkan menjadi 8 dimensi (101 pengiriman asli/lolos struktur; 95 kandidat WP inklusif berbasis BIG; 15/19 kandidat uji citra independen Tier 1/Tier 2; konfirmasi foto manusia masih 0/101 menunggu pengesahan mahasiswa). Klasifikasi tutupan lahan Sentinel-2B 11 Oktober 2026 (B02–B04, B08, B11–B12, NDVI/NDBI/NDWI, GLCM 5×5 B08) menghasilkan peta kandidat **SVM RBF** (`Macro-F1=0,7676`, `Kappa=0,8275`, `OA=0,9072`), terintegrasi ke PostGIS (`gis.tutupan_lahan`: 983 poligon, 874,21 ha) dan QGIS Tahap 5 (`maps/klojen-tahap5.qgz`, 17 grup, 36 layer). Mulai dari [laporan Tahap 4.1](docs/tahap-4.1-finalisasi-survei.md) dan [laporan Tahap 5](docs/tahap-5-sentinel-glcm-klasifikasi.md).
 
 ## Fitur yang sudah tersedia
 
@@ -12,6 +12,8 @@ Proyek UAS Sistem Informasi Geografis, objek 3, Kecamatan Klojen, Kota Malang. T
 | 2 · Data publik | Menelusuri sumber, tahun, lisensi dan CRS; memeriksa geometri, jumlah fitur dan cakupan wilayah; menggunakan GeoPackage, CSV kependudukan, dan jendela GeoTIFF Sentinel-2 tanpa mengubah data mentah. | [Inventaris dan keterbatasan data](docs/inventaris-tahap2.md) |
 | 3 · Database dan QGIS | Menjalankan klaster PostgreSQL privat, mengimpor layer publik ke PostGIS, memeriksa metadata, geometri dan indeks GiST; menjalankan tujuh kueri spasial hanya-baca; menguji akses Python, Node dan QGIS; mencadangkan dan menguji pemulihan skema. Proyek QGIS awal memuat 11 layer. | [Database dan verifikasi](docs/tahap-3-database.md) · [Kueri spasial](database/spatial_queries.sql) · [QGIS Tahap 3](docs/qgis-tahap3.md) |
 | 4 · Validasi penelitian | Memeriksa ekspor AHP dan Kobo asli, menelusuri foto berdasarkan UUID, menguji koordinat terhadap batas BIG, memperkaya titik dengan lima kriteria, memisahkan kandidat dari kasus review, dan menerbitkan keluaran lokal yang dapat dibuat ulang. | [Hasil dan bukti](docs/tahap-4-validasi-data.md) · [Panduan menjalankan pipeline](docs/panduan-impor-survei.md) |
+| 4.1 · Finalisasi survei | Memisahkan validitas survei menjadi 8 dimensi (dataset A–G), audit visual AI pada 101 foto & 4 anomali tanpa mengisi konfirmasi manusia otomatis, halaman `photo-review.html` interaktif, workbook `keputusan-manual-privat.xlsx`, script impor keputusan transaksional (`apply_decisions.py`), dan garis urutan kunjungan non-GPS-track. | [Dokumentasi Tahap 4.1](docs/tahap-4.1-finalisasi-survei.md) |
+| 5 · Sentinel-2, GLCM & Tutupan Lahan | Validasi Sentinel-2B 11 Okt 2026 + akuisisi B11/B12 COG, preprocessing & TCC/FCC, NDVI/NDBI/NDWI, GLCM 5×5 B08 (terverifikasi terhadap `scikit-image`), feature stack 16 fitur, sampling *weak reference* ESA WorldCover 2021 (eksklusi ≥60 m dari survei, 5-fold Spatial Block CV), pelatihan RF & SVM + ablasi GLCM, prediksi raster C4, polygonisasi ke PostGIS (`gis.tutupan_lahan`), QGIS Tahap 5 (17 grup, 36 layer), dan kesiapan evaluasi Tahap 10. | [Dokumentasi Tahap 5](docs/tahap-5-sentinel-glcm-klasifikasi.md) · [Panduan QGIS Tahap 5](docs/stage5-qgis/README.md) |
 
 ### Data dasar dan satuan
 
@@ -87,12 +89,15 @@ Jika klaster proyek berhenti, jalankan `database/local_cluster.py start` dengan 
 
 Untuk **memproses ulang Tahap 4**, tutup QGIS dan spreadsheet yang memakai keluaran. Jalankan `.\RUN_TAHAP4.bat` dari akar repo. Ini **menulis** keluaran lokal, memperbarui tabel survei dalam transaksi, membuat proyek QGIS, laporan dan backup. Gunakan `.\RUN_TAHAP4.bat --restore-test` sebagai pengganti perintah biasa jika ingin sekaligus membuat database uji pemulihan baru. Lembar keputusan manusia disiapkan terpisah dengan `.\.venv\Scripts\python.exe analysis/tahap4/siapkan_tinjauan.py`.
 
+Untuk **memproses ulang Tahap 4.1 & Tahap 5**, jalankan `.\RUN_TAHAP5.bat` (opsi `--force`, `--restore-test`, atau `--decisions <csv|xlsx>`). Untuk verifikasi read-only di HeidiSQL, jalankan [database/verify_tahap5.sql](database/verify_tahap5.sql).
+
 ## Peta direktori
 
 | Lokasi | Kegunaan |
 |---|---|
-| `analysis/ahp/`, `analysis/survey/`, `analysis/tahap4/` | Pemrosesan AHP/survei, orkestrasi, tes, grafik, laporan dan alat tinjauan. Folder analisis tahap berikutnya bukan bukti bahwa metodenya sudah dijalankan. |
-| `database/`, `web/`, `docs/` | Skema, skrip impor/verifikasi/cadangan; dependensi web dan klien DB; pedoman, laporan tahap dan skrip PyQGIS. |
+| `analysis/ahp/`, `analysis/survey/`, `analysis/tahap4/` | Pemrosesan AHP/survei Tahap 4 & 4.1, impor keputusan manual, orkestrasi, tes, grafik, laporan dan alat tinjauan. |
+| `analysis/remote_sensing/`, `analysis/tahap5/` | Preprocessing Sentinel-2, indeks spektral, GLCM 3×3/5×5/7×7, feature stack, training sampling, Random Forest, SVM, prediksi raster, kesiapan evaluasi Tahap 10, visualisasi, verifikasi dan orkestrasi Tahap 5. |
+| `database/`, `web/`, `docs/`, `models/` | Skema, impor/verifikasi/cadangan Tahap 3–5; dependensi web dan klien DB; pedoman, laporan tahap dan skrip PyQGIS Tahap 3–5; metadata model ML (`.joblib` dikecualikan Git). |
 | `data/raw/`, `data/processed/` | Input asli terpisah dari hasil turunan. Matriks dan bobot di `data/processed/ahp/run-…/`; ekspor survei dan lembar tinjauan di `data/processed/survey/`. Lokal, tidak untuk Git. |
 | `maps/`, `evidence/`, `reports/`, `individual/`, `database/backup/` | Proyek QGIS, grafik/bukti, laporan eksekusi, pekerjaan individu, dan dump privat. |
 
@@ -101,4 +106,5 @@ Untuk **memproses ulang Tahap 4**, tutup QGIS dan spreadsheet yang memakai kelua
 - **Privasi:** ikuti [aturan pengecualian Git](.gitignore). Jangan unggah `.env`, identitas, UUID per kiriman, koordinat individu, foto, track, dump, atau keluaran per titik. Periksa atribusi dan hak redistribusi menurut inventaris masing-masing sumber; tersedia untuk analisis tidak berarti bebas diterbitkan ulang.
 - **Akademik:** [PDF UAS](gis_smt7%20salinan.pdf) adalah sumber utama. [Ringkasan persyaratan](docs/persyaratan-uas.md) mencakup tugas kelompok, individu dan rubrik. Deklarasikan bantuan AI; perhitungan manual, jurnal, refleksi dan bukti lapangan tetap pekerjaan mahasiswa. [Catatan keputusan teknis](docs/keputusan-teknis-tahap4.md) membedakan kelonggaran yang dilaporkan dari persetujuan metodologi final.
 - **Prioritas tim:** periksa 52 kasus dan bukti foto seluruh kandidat, selesaikan kuota berdasarkan bukti asli, konfirmasikan penerimaan AHP, dan tambah keterwakilan kelas untuk uji citra. Jangan menurunkan ambang untuk mencapai kuota.
-- **Belum dikerjakan:** pelatihan dan klasifikasi Sentinel-2/GLCM, raster lima kriteria final, pembobotan Entropy, Weighted Product dan sensitivitas, Moran’s I/LISA/PCA, confusion matrix/McNemar final, WebGIS final, empat peta A3, dan artikel akhir. Semua itu adalah target berikutnya, bukan fitur yang sudah dapat dijalankan.
+- **Belum dikerjakan (Tahap 6+):** penetapan skor kesesuaian raster C1–C5 final, pembobotan Entropy, Weighted Product dan analisis sensitivitas, Moran’s I/LISA/PCA, evaluasi akurasi lapangan & uji McNemar final (Tahap 10), WebGIS final, validasi 15 lokasi rekomendasi, empat peta A3 final, tugas individu NIM, dan artikel akhir.
+- **Riwayat AI Coding Agent:** Tahap 1–4 dibangun bersama Hermes Agent; mulai Tahap 4.1 & Tahap 5 dilanjutkan menggunakan Antigravity tanpa mengubah hasil Hermes yang sudah valid. Seluruh bukti lapangan, konfirmasi foto manusia, perhitungan manual, jurnal, dan refleksi tetap merupakan kewajiban mahasiswa.
