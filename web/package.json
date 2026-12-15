@@ -1,0 +1,13 @@
+{
+  "name": "uas-sig-klojen-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dependensi WebGIS titik jemput Klojen; belum ada server proyek.",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "dotenv": "^17.0.0",
+    "express": "^5.1.0",
+    "leaflet": "^1.9.4",
+    "pg": "^8.16.0"
+  }
+}

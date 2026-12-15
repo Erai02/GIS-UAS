@@ -1,0 +1,74 @@
+{
+  "batas_kecamatan": {
+    "tahun_data": 2026,
+    "tanggal_unduh": "2026-12-15",
+    "tanggal_akuisisi": null,
+    "crs_asli": "EPSG:4326 horizontal, Z nol",
+    "resolusi_spasial": "vektor, bukan ukuran piksel",
+    "sumber_mentah": "data/raw/boundary"
+  },
+  "batas_kelurahan": {
+    "tahun_data": 2026,
+    "tanggal_unduh": "2026-12-15",
+    "tanggal_akuisisi": null,
+    "crs_asli": "EPSG:4326 horizontal, Z nol",
+    "resolusi_spasial": "vektor, bukan ukuran piksel",
+    "sumber_mentah": "data/raw/boundary"
+  },
+  "jaringan_jalan": {
+    "tahun_data": 2026,
+    "tanggal_unduh": "2026-12-15",
+    "tanggal_akuisisi": null,
+    "crs_asli": "EPSG:4326",
+    "resolusi_spasial": "vektor, bukan ukuran piksel",
+    "sumber_mentah": "data/raw/osm"
+  },
+  "persimpangan_jalan": {
+    "tahun_data": 2026,
+    "tanggal_unduh": "2026-12-15",
+    "tanggal_akuisisi": null,
+    "crs_asli": "EPSG:4326",
+    "resolusi_spasial": "vektor, bukan ukuran piksel",
+    "sumber_mentah": "data/raw/osm"
+  },
+  "poi": {
+    "tahun_data": 2026,
+    "tanggal_unduh": "2026-12-15",
+    "tanggal_akuisisi": null,
+    "crs_asli": "EPSG:4326",
+    "resolusi_spasial": "vektor, bukan ukuran piksel",
+    "sumber_mentah": "data/raw/osm"
+  },
+  "kepadatan_penduduk": {
+    "tahun_data": 2025,
+    "tanggal_unduh": "2026-12-15",
+    "tanggal_akuisisi": null,
+    "crs_asli": "BPS tabular tanpa CRS; batas BIG EPSG:4326 horizontal",
+    "resolusi_spasial": "wilayah kelurahan",
+    "sumber_mentah": "data/raw/population/BPS_Klojen_2026_20261215.pdf"
+  },
+  "titik_survei": {
+    "tahun_data": null,
+    "tanggal_unduh": null,
+    "tanggal_akuisisi": null,
+    "crs_asli": null,
+    "resolusi_spasial": null,
+    "sumber_mentah": null
+  },
+  "tutupan_lahan": {
+    "tahun_data": null,
+    "tanggal_unduh": null,
+    "tanggal_akuisisi": null,
+    "crs_asli": null,
+    "resolusi_spasial": null,
+    "sumber_mentah": null
+  },
+  "sentinel_2b_l2a": {
+    "tahun_data": 2026,
+    "tanggal_unduh": "2026-12-15",
+    "tanggal_akuisisi": "2026-10-11",
+    "crs_asli": "EPSG:32749",
+    "resolusi_spasial": "B02/B03/B04/B08 10 m; SCL 20 m",
+    "sumber_mentah": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A"
+  }
+}

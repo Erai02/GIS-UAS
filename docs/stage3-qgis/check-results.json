@@ -1,0 +1,113 @@
+{
+  "scene": "S2B_T49MFM_20261011T024748_L2A",
+  "epsg": 32749,
+  "vectors": [
+    {
+      "file": "D:\\Project\\GIS\\data\\processed\\boundary-klojen.gpkg",
+      "layer": "kecamatan",
+      "features": 1
+    },
+    {
+      "file": "D:\\Project\\GIS\\data\\processed\\boundary-klojen.gpkg",
+      "layer": "kelurahan",
+      "features": 11
+    },
+    {
+      "file": "D:\\Project\\GIS\\data\\processed\\osm-klojen.gpkg",
+      "layer": "jalan",
+      "features": 3163
+    },
+    {
+      "file": "D:\\Project\\GIS\\data\\processed\\osm-klojen.gpkg",
+      "layer": "simpang",
+      "features": 2246
+    },
+    {
+      "file": "D:\\Project\\GIS\\data\\processed\\osm-klojen.gpkg",
+      "layer": "poi",
+      "features": 1788
+    },
+    {
+      "file": "D:\\Project\\GIS\\data\\processed\\penduduk-klojen-2025.gpkg",
+      "layer": "penduduk_kelurahan",
+      "features": 11
+    }
+  ],
+  "rasters": [
+    {
+      "file": "D:\\Project\\GIS\\data\\processed\\sentinel-native-windows\\S2B_T49MFM_20261011T024748_L2A\\B02_window_10m.tif",
+      "shape_rows_cols": [
+        890,
+        722
+      ],
+      "pixel_m": 10,
+      "sha256": "8631aa59637c2ee1ce229bd265c4397f27f9462fe1749ed0e2424702b0fef861"
+    },
+    {
+      "file": "D:\\Project\\GIS\\data\\processed\\sentinel-native-windows\\S2B_T49MFM_20261011T024748_L2A\\B03_window_10m.tif",
+      "shape_rows_cols": [
+        890,
+        722
+      ],
+      "pixel_m": 10,
+      "sha256": "8898083e0e2e37dd45c236b4dfac7b883fe082a90d96cd2be1d6f43430d00bcd"
+    },
+    {
+      "file": "D:\\Project\\GIS\\data\\processed\\sentinel-native-windows\\S2B_T49MFM_20261011T024748_L2A\\B04_window_10m.tif",
+      "shape_rows_cols": [
+        890,
+        722
+      ],
+      "pixel_m": 10,
+      "sha256": "98f319c58a3e4c02ed7d4c6e338440086dfdfc92e1c585e5b9f893b81188faf7"
+    },
+    {
+      "file": "D:\\Project\\GIS\\data\\processed\\sentinel-native-windows\\S2B_T49MFM_20261011T024748_L2A\\B08_window_10m.tif",
+      "shape_rows_cols": [
+        890,
+        722
+      ],
+      "pixel_m": 10,
+      "sha256": "d654a966dad3df76bdd81957d0240e749a1b80310d5c5dfa2f5fef31a398ed85"
+    },
+    {
+      "file": "D:\\Project\\GIS\\data\\processed\\sentinel-native-windows\\S2B_T49MFM_20261011T024748_L2A\\SCL_window_20m.tif",
+      "shape_rows_cols": [
+        445,
+        361
+      ],
+      "pixel_m": 20,
+      "sha256": "b1b9126e1998d8d1f08b5264e9bdbf63ed2b6222d49b6cbc6859467e3ff53362"
+    }
+  ],
+  "bounds": [
+    675220,
+    9113660,
+    682440,
+    9122560
+  ],
+  "aligned": true,
+  "aoi_covered": true,
+  "local_swir_files": {
+    "B11": [],
+    "B12": []
+  },
+  "stac_item": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T49MFM_20261011T024748_L2A",
+  "remote_swir": {
+    "B11": {
+      "key": "swir16",
+      "gsd_m": 20,
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B11.tif",
+      "head": 200,
+      "bytes": 25545094
+    },
+    "B12": {
+      "key": "swir22",
+      "gsd_m": 20,
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B12.tif",
+      "head": 200,
+      "bytes": 25575955
+    }
+  },
+  "checked_utc": "2026-12-15T04:59:54.413966+00:00"
+}

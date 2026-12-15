@@ -1,0 +1,22 @@
+{
+  "mode": "offline",
+  "koneksi_db": false,
+  "baris": {
+    "batas_kecamatan": 1,
+    "batas_kelurahan": 11,
+    "jaringan_jalan": 3163,
+    "persimpangan_jalan": 2246,
+    "poi": 1788,
+    "kepadatan_penduduk": 11,
+    "titik_survei": 0,
+    "tutupan_lahan": 0
+  },
+  "jumlah_penduduk_jiwa": 100705,
+  "aset_sentinel": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "SCL"
+  ]
+}

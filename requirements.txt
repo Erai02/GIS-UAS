@@ -1,0 +1,19 @@
+# Python 3.11 x64; instal hanya dalam .venv
+numpy>=1.26,<3
+pandas>=2.2,<3
+scipy>=1.13,<2
+geopandas>=1.0,<2
+shapely>=2,<3
+pyproj>=3.6,<4
+rasterio>=1.4,<2
+scikit-image>=0.24,<1
+scikit-learn>=1.5,<2
+libpysal>=4.12,<5
+esda>=2.6,<3
+statsmodels>=0.14,<1
+matplotlib>=3.8,<4
+psycopg[binary]>=3.2,<4
+SQLAlchemy>=2,<3
+GeoAlchemy2>=0.15,<1
+python-dotenv>=1,<2
+openpyxl>=3.1,<4

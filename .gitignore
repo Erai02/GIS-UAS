@@ -1,0 +1,27 @@
+# Local-only configuration and runtimes
+.env
+.env.*
+!.env.example
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+*.pem
+*.key
+*.pgpass
+pgpass.conf
+# Research data, dumps, evidence, and unreviewed outputs are private by default.
+/data/
+/database/backup/
+/individual/
+/evidence/
+/maps/
+/reports/
+*.dump
+*.backup
+*.gpkg
+*.gpx
+*.jpg
+*.jpeg
+*.heic
+*.png
