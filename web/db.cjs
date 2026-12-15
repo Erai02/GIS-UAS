@@ -1,35 +1,68 @@
 'use strict';
 // Hanya untuk backend; jangan bundel modul ini ke browser.
-const { readFileSync } = require('node:fs');
+const { existsSync, readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { parse } = require('dotenv');
 const { Pool } = require('pg');
 
 function loadEnv() {
   const envFile = join(__dirname, '..', '.env');
-  const parsed = parse(readFileSync(envFile));
-  return { ...parsed, ...process.env };
+  const fileVars = existsSync(envFile) ? parse(readFileSync(envFile)) : {};
+  return { ...fileVars, ...process.env };
+}
+
+function resolveSsl(env, isLocalHost) {
+  const sslMode = String(env.PGSSL || env.PGSSLMODE || '').trim().toLowerCase();
+  if (['true', '1', 'require', 'verify-full', 'verify-ca'].includes(sslMode)) {
+    const rejectUnauthorized = sslMode === 'verify-full' || sslMode === 'verify-ca' || env.PGSSL_REJECT_UNAUTHORIZED === 'true';
+    return { rejectUnauthorized };
+  }
+  if (['false', '0', 'disable'].includes(sslMode)) return false;
+  return isLocalHost ? false : { rejectUnauthorized: false };
 }
 
 function config(env, { readOnly = true } = {}) {
-  if (env.PGHOST !== '127.0.0.1' || env.PGDATABASE !== 'uas_gis_klojen' ||
-      env.PGUSER !== 'klojen_app' || !/^\d{1,5}$/.test(String(env.PGPORT || '')) ||
-      Number(env.PGPORT) < 1 || Number(env.PGPORT) > 65535 || !env.PGPASSWORD) {
-    throw new Error('Konfigurasi .env lokal tidak sesuai.');
+  const options = readOnly
+    ? '-c default_transaction_read_only=on -c search_path=pg_catalog,public'
+    : '-c search_path=pg_catalog,public';
+
+  // Mode 1: Production / cloud DATABASE_URL (Render, Railway, Neon, Supabase, VPS)
+  if (env.DATABASE_URL && String(env.DATABASE_URL).trim().length > 0) {
+    const connStr = String(env.DATABASE_URL).trim();
+    const isLocal = /@(127\.0\.0\.1|localhost)(:|\/)/.test(connStr);
+    return {
+      connectionString: connStr,
+      ssl: resolveSsl(env, isLocal),
+      max: readOnly ? 6 : 3,
+      options,
+      statement_timeout: 15000,
+      connectionTimeoutMillis: 8000,
+    };
   }
+
+  // Mode 2: Discrete PGHOST / PGPORT / PGDATABASE / PGUSER / PGPASSWORD (lokal & remote)
+  const host = String(env.PGHOST || '').trim();
+  const port = Number(env.PGPORT || 5432);
+  const database = String(env.PGDATABASE || '').trim();
+  const user = String(env.PGUSER || '').trim();
+  const password = env.PGPASSWORD;
+
+  if (!host || !database || !user || !password || !Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error('Konfigurasi database tidak lengkap. Setel DATABASE_URL atau PGHOST/PGPORT/PGDATABASE/PGUSER/PGPASSWORD.');
+  }
+
+  const isLocal = host === '127.0.0.1' || host === 'localhost' || host === '::1';
   return {
-    host: env.PGHOST,
-    port: Number(env.PGPORT),
-    database: env.PGDATABASE,
-    user: env.PGUSER,
-    password: env.PGPASSWORD,
-    ssl: false,
+    host,
+    port,
+    database,
+    user,
+    password,
+    ssl: resolveSsl(env, isLocal),
     max: readOnly ? 6 : 3,
-    options: readOnly
-      ? '-c default_transaction_read_only=on -c search_path=pg_catalog,public'
-      : '-c search_path=pg_catalog,public',
+    options,
     statement_timeout: 15000,
-    connectionTimeoutMillis: 5000,
+    connectionTimeoutMillis: 8000,
   };
 }
 

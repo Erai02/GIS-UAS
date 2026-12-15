@@ -113,9 +113,9 @@ function createApiRouter(dataService, env) {
     res.json(await dataService.getAnalysisPca());
   }));
 
-  router.get('/analysis/evaluation', (req, res) => {
-    res.json(dataService.getAnalysisEvaluation());
-  });
+  router.get('/analysis/evaluation', wrap(async (req, res) => {
+    res.json(await dataService.getAnalysisEvaluation());
+  }));
 
   router.get('/analysis/figures/:stage/:file', (req, res) => {
     const p = dataService.resolveFigurePath(req.params.stage, req.params.file);

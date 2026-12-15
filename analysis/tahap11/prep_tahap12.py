@@ -201,7 +201,19 @@ def build_tahap12_instruments() -> dict[str, str]:
     xlsx_path = WP_DIR / 'validasi-15-lokasi-narasumber.xlsx'
     wb.save(xlsx_path)
 
-    # ---- 2. Local HTML viewer ----
+    # ---- 2. Local HTML viewer with embedded interactive Esri overview map ----
+    markers_js = [
+        {
+            'kode': str(r['kode_lokasi']),
+            'kel': str(r['kelurahan']),
+            'lat': round(float(r['lat']), 6),
+            'lon': round(float(r['lon']), 6),
+            'poi': str(r['poi_terdekat']),
+            'jln': str(r['jalan_terdekat']),
+            'url': r['google_maps_url'],
+        }
+        for _, r in df.iterrows()
+    ]
     rows_html = []
     for _, r in df.iterrows():
         rows_html.append(f"""
@@ -215,16 +227,19 @@ def build_tahap12_instruments() -> dict[str, str]:
           <td><a href="{html.escape(r['google_maps_url'])}" target="_blank" rel="noopener noreferrer">Buka Google Maps</a></td>
         </tr>""")
 
+    import json as _json
     html_doc = f"""<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pratinjau 15 Lokasi Kandidat Validasi Narasumber — Kecamatan Klojen</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   body {{ font-family: 'Segoe UI', sans-serif; margin: 24px; background: #f8fafc; color: #0f172a; }}
   h1 {{ font-size: 1.35rem; margin-bottom: 0.3rem; }}
-  .note {{ background: #fff7ed; border-left: 4px solid #f97316; padding: 10px 14px; margin: 12px 0 18px; font-size: 0.9rem; }}
+  .note {{ background: #fff7ed; border-left: 4px solid #f97316; padding: 10px 14px; margin: 12px 0 16px; font-size: 0.9rem; }}
+  #map {{ height: 380px; width: 100%; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 18px; }}
   table {{ width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,0.06); }}
   th, td {{ border: 1px solid #dce3ec; padding: 8px 10px; text-align: left; font-size: 0.86rem; }}
   th {{ background: #0f172a; color: #fff; }}
@@ -232,8 +247,9 @@ def build_tahap12_instruments() -> dict[str, str]:
 </style>
 </head>
 <body>
-  <h1>Daftar 15 Lokasi Kandidat Titik Jemput Transportasi Daring (Persiapan Tahap 12)</h1>
-  <div class="note"><strong>Status:</strong> Instrumen validasi narasumber belum diisi (0 penilaian). Nilai model WP-AHP bersifat indikatif; narasumber dimohon menilai secara objektif dan independen.</div>
+  <h1>Daftar 15 Lokasi Kandidat Titik Jemput Transportasi Daring (Tahap 12)</h1>
+  <div class="note"><strong>Status:</strong> Instrumen validasi narasumber belum diisi (0 penilaian). Nilai model WP-AHP bersifat indikatif; narasumber dimohon menilai secara objektif dan independen tanpa diarahkan memberi skor tinggi.</div>
+  <div id="map"></div>
   <table>
     <thead>
       <tr>
@@ -243,6 +259,25 @@ def build_tahap12_instruments() -> dict[str, str]:
     </thead>
     <tbody>{''.join(rows_html)}</tbody>
   </table>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const pts = {_json.dumps(markers_js, ensure_ascii=False)};
+    if (window.L) {{
+      const map = L.map('map').setView([-7.9755, 112.6275], 14);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{{z}}/{{y}}/{{x}}', {{
+        maxZoom: 19, attribution: 'Tiles &copy; Esri'
+      }}).addTo(map);
+      const grp = L.featureGroup();
+      pts.forEach(p => {{
+        const m = L.circleMarker([p.lat, p.lon], {{ radius: 8, fillColor: '#2563eb', color: '#fff', weight: 2, fillOpacity: 0.95 }})
+          .bindTooltip(p.kode, {{ permanent: false, direction: 'top' }})
+          .bindPopup(`<strong>${{p.kode}} — ${{p.kel}}</strong><br>POI: ${{p.poi}}<br>Jalan: ${{p.jln}}<br><a href="${{p.url}}" target="_blank">Google Maps</a>`);
+        m.addTo(grp);
+      }});
+      grp.addTo(map);
+      map.fitBounds(grp.getBounds(), {{ padding: [20, 20] }});
+    }}
+  </script>
 </body>
 </html>
 """

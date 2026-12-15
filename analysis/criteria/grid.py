@@ -139,26 +139,39 @@ def extract_manual_three_cells(
 ) -> list[dict[str, Any]]:
     """Extract 3 consecutive horizontal cells (row_1based, col_1based .. col_1based+2) for NIM manual calculation.
 
-    If `use_valid_bbox_origin=True`, offsets from the first valid Klojen bounding box row/col where
-    the 3-cell horizontal span lies inside Klojen, recording both 1-based worksheet coordinates and
-    exact 0-based raster indices so Python and QGIS Raster Calculator match 100%.
+    - When `use_valid_bbox_origin=False` (literal PDF grid mode), reads exact raster indices
+      `(r0 = row_1based - 1, c0 = col_1based - 1 .. c0 + 2)` WITHOUT silently shifting indices;
+      explicitly reports `in_valid_mask=False` and `nodata_reason` when cells fall outside Klojen polygon.
+    - When `use_valid_bbox_origin=True`, anchors at the first valid column of row `anchor_r + r0`
+      inside Klojen and explicitly marks `indexing_policy='alternatif_memerlukan_persetujuan_dosen'`
+      when the shifted coordinates differ from literal grid indices.
     """
     if grid is None:
         grid = load_canonical_grid()
     r0 = row_1based - 1
     c0 = col_1based - 1
+    shifted = False
     if use_valid_bbox_origin:
-        # Find top-left anchor row inside valid mask where 3 consecutive cells are valid
         valid_rows = np.where(grid.mask.any(axis=1))[0]
         anchor_r = int(valid_rows[0])
         target_r = anchor_r + r0
-        # Within target_r, anchor at first valid column
+        if target_r >= grid.height or not np.any(grid.mask[target_r]):
+            # Fallback to first row with at least 3 consecutive valid pixels if needed
+            for rr in valid_rows:
+                vc = np.where(grid.mask[rr])[0]
+                if len(vc) >= 3:
+                    target_r = int(rr)
+                    break
         row_valid_cols = np.where(grid.mask[target_r])[0]
         if len(row_valid_cols) == 0:
             raise ValueError(f'Tidak ada piksel valid pada baris raster {target_r}')
         anchor_c = int(row_valid_cols[0])
         r_idx = target_r
         c_start = anchor_c + c0
+        # Ensure 3 consecutive valid cells exist if anchor_c + c0 overshoots narrow northern tip
+        if c_start + 2 >= grid.width or not all(grid.mask[r_idx, c_start + k] for k in range(3) if c_start + k < grid.width):
+            c_start = int(row_valid_cols[0])
+        shifted = (r_idx != r0) or (c_start != c0)
     else:
         r_idx = r0
         c_start = c0
@@ -175,9 +188,19 @@ def extract_manual_three_cells(
             'manual_col_1based': col_1based + offset,
             'raster_row_0based': int(r_idx),
             'raster_col_0based': int(c_idx),
+            'raster_row_1based_actual': int(r_idx + 1),
+            'raster_col_1based_actual': int(c_idx + 1),
             'x_utm': round(east, 2),
             'y_utm': round(north, 2),
             'in_valid_mask': is_valid,
+            'indexing_policy': (
+                'alternatif_memerlukan_persetujuan_dosen' if shifted
+                else 'indeks_literal_grid_raster'
+            ),
+            'nodata_reason': None if is_valid else (
+                'Di luar dimensi raster' if not in_bounds
+                else 'Sel berada di area NoData (di luar poligon batas Kecamatan Klojen pada pojok bounding box)'
+            ),
         }
         if scored_rasters and is_valid:
             for k in ('C1', 'C2', 'C3', 'C4', 'C5'):

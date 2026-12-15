@@ -116,22 +116,30 @@ def style_lisa_raster(lay, opacity: float = 0.85):
 
 
 def style_pseudocolor(lay, stops: list[tuple[float, str, str]], opacity: float = 0.85):
+    stats = lay.dataProvider().bandStatistics(1)
+    vmin = float(stats.minimumValue) if stats.minimumValue == stats.minimumValue else float(stops[0][0])
+    vmax = float(stats.maximumValue) if stats.maximumValue == stats.maximumValue else float(stops[-1][0])
+    cmin = min(vmin, float(stops[0][0]))
+    cmax = max(vmax, float(stops[-1][0]))
+
     shader = QgsRasterShader()
-    ramp = QgsColorRampShader()
+    ramp = QgsColorRampShader(cmin, cmax)
     ramp.setColorRampType(QgsColorRampShader.Interpolated)
     items = [QgsColorRampShader.ColorRampItem(val, QColor(hex_c), lbl) for val, hex_c, lbl in stops]
     ramp.setColorRampItemList(items)
     shader.setRasterShaderFunction(ramp)
     rend = QgsSingleBandPseudoColorRenderer(lay.dataProvider(), 1, shader)
+    rend.setClassificationMin(cmin)
+    rend.setClassificationMax(cmax)
     rend.setOpacity(opacity)
     lay.setRenderer(rend)
 
 
-# 27. Global Moran's I & spatial lag
+# 27. Global Moran's I & spatial lag (gunakan min/max aktual terhitung agar legenda tidak bernilai nan)
 l_lag = add_ras("27. Global Moran's I dan spatial lag", STATS / 'moran-spatial-lag.tif', 'Spatial Lag Nilai V WP-AHP (W·z, Queen)', visible=False)
-style_pseudocolor(l_lag, [(-2.5, '#1d4ed8', 'Lag Rendah (-2,5)'), (0.0, '#f8fafc', 'Netral (0,0)'), (2.0, '#b91c1c', 'Lag Tinggi (+2,0)')])
+style_pseudocolor(l_lag, [(-3.55, '#1d4ed8', 'Lag Rendah (-3,55)'), (0.0, '#f8fafc', 'Netral (0,00)'), (2.10, '#b91c1c', 'Lag Tinggi (+2,10)')])
 l_loci = add_ras("27. Global Moran's I dan spatial lag", STATS / 'lisa-local-I.tif', "Local Moran's I (Nilai I_i)", visible=False)
-style_pseudocolor(l_loci, [(-1.0, '#2563eb', 'Negatif (-1)'), (0.0, '#f8fafc', '0'), (3.0, '#dc2626', 'Positif (+3)')])
+style_pseudocolor(l_loci, [(-0.93, '#2563eb', 'Negatif (-0,93)'), (0.0, '#f8fafc', 'Netral (0,00)'), (4.0, '#f97316', 'Positif (+4,00)'), (12.60, '#991b1b', 'Sangat Positif (+12,60)')])
 
 # 28. LISA (Default visible: LISA FDR)
 l_fdr = add_ras('28. LISA', STATS / 'lisa-cluster-fdr.tif', 'LISA Klaster Terkoreksi FDR (BH q < 0,05)', visible=True)
@@ -201,6 +209,23 @@ l_ev_diff.setRenderer(QgsCategorizedSymbolRenderer('selisih_kelas_ahp', [
 l_knd = add_vec('36. Kandidat lokasi rekomendasi', WP / 'prep_tahap12_kandidat_15_lokasi.gpkg', 'kandidat_15_lokasi', '15 Kandidat Lokasi Rekomendasi (KND_01–KND_15)', visible=True)
 l_knd.renderer().setSymbol(QgsMarkerSymbol.createSimple({'name': 'circle', 'color': '#2563eb', 'outline_color': '#ffffff', 'outline_width': '0.5', 'size': '3.8'}))
 
+# Repair any inherited pseudocolor renderers whose classificationMin/Max are NaN
+for lay in p.mapLayers().values():
+    r = lay.renderer() if hasattr(lay, 'renderer') else None
+    if isinstance(r, QgsSingleBandPseudoColorRenderer):
+        cmin, cmax = r.classificationMin(), r.classificationMax()
+        if cmin != cmin or cmax != cmax:
+            st = lay.dataProvider().bandStatistics(1)
+            fn = r.shader().rasterShaderFunction() if r.shader() else None
+            items = fn.colorRampItemList() if isinstance(fn, QgsColorRampShader) else []
+            lo = min([st.minimumValue] + [it.value for it in items]) if items else st.minimumValue
+            hi = max([st.maximumValue] + [it.value for it in items]) if items else st.maximumValue
+            if isinstance(fn, QgsColorRampShader):
+                fn.setMinimumValue(float(lo))
+                fn.setMaximumValue(float(hi))
+            r.setClassificationMin(float(lo))
+            r.setClassificationMax(float(hi))
+
 out_qgz = MAPS / 'klojen-tahap11.qgz'
 tmp_qgz = MAPS / f'.klojen-tahap11.{uuid4().hex}.qgz'
 if not p.write(str(tmp_qgz)):
@@ -217,6 +242,13 @@ layers_all = list(p2.mapLayers().values())
 invalid = [l.name() for l in layers_all if not l.isValid()]
 bad_crs = [l.name() for l in layers_all if l.crs().postgisSrid() != 32749]
 pwd_leak = [l.name() for l in layers_all if 'password=' in l.source().lower()]
+nan_renderers = []
+for l in layers_all:
+    r = l.renderer() if hasattr(l, 'renderer') else None
+    if isinstance(r, QgsSingleBandPseudoColorRenderer):
+        cmin, cmax = r.classificationMin(), r.classificationMax()
+        if cmin != cmin or cmax != cmax:
+            nan_renderers.append(l.name())
 
 qa = {
     'project': out_qgz.relative_to(ROOT).as_posix(),
@@ -228,7 +260,8 @@ qa = {
     'invalid_layers': invalid,
     'non_32749_layers': bad_crs,
     'password_leaks': pwd_leak,
-    'all_ok': (len(invalid) == 0 and len(bad_crs) == 0 and len(pwd_leak) == 0 and p2.crs().postgisSrid() == 32749),
+    'nan_pseudocolor_renderers': nan_renderers,
+    'all_ok': (len(invalid) == 0 and len(bad_crs) == 0 and len(pwd_leak) == 0 and len(nan_renderers) == 0 and p2.crs().postgisSrid() == 32749),
 }
 qa_path = STATS / 'qa-qgis-tahap11.json'
 qa_path.write_text(json.dumps(qa, indent=2, ensure_ascii=False), encoding='utf-8')

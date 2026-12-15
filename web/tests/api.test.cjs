@@ -87,6 +87,35 @@ test('Combined PostGIS attribute filters actually filter returned features', asy
     assert.equal(f.properties.kelurahan, 'Sukoharjo');
     assert.equal(f.properties.nama_kelas, 'Tinggi');
   }
+
+  // True sensitivity layer uses actual wp_sensitivitas_zona (frekuensi_ubah 0..10)
+  const sensAll = await (await fetch(`${baseUrl}/api/layers/sensitivity`)).json();
+  const sensStab = await (await fetch(`${baseUrl}/api/layers/sensitivity?sensitivitas=stabil`)).json();
+  const sensChg = await (await fetch(`${baseUrl}/api/layers/sensitivity?sensitivitas=sensitif`)).json();
+  assert.equal(sensAll.layer, 'wp_sensitivitas_zona');
+  assert.ok(sensStab.count > 0 && sensChg.count > 0);
+  assert.ok(sensStab.features.every((f) => f.properties.frekuensi_ubah === 0 && f.properties.status_stabilitas === 'Stabil'));
+  assert.ok(sensChg.features.every((f) => f.properties.frekuensi_ubah > 0 && f.properties.status_stabilitas === 'Sensitif'));
+
+  // AHP suitability intersected with actual sensitivity polygons
+  const ahpSens = await (await fetch(`${baseUrl}/api/layers/suitability?method=ahp&kelurahan=Sukoharjo&sensitivitas=sensitif`)).json();
+  assert.equal(ahpSens.sensitivity_filter_applied, 'Sensitif');
+  assert.ok(ahpSens.count > 0);
+
+  // Entropy kelurahan filter clips strictly to kelurahan & explains ignored sensitivity filter
+  const entKel = await (await fetch(`${baseUrl}/api/layers/suitability?method=entropy&kelurahan=Sukoharjo&sensitivitas=stabil`)).json();
+  assert.equal(entKel.sensitivity_filter_ignored, true);
+  assert.ok(entKel.sensitivity_filter_note.includes('WP-AHP'));
+  assert.ok(entKel.count > 0 && entKel.features.every((f) => f.properties.kelurahan === 'Sukoharjo'));
+});
+
+test('db.cjs config supports both DATABASE_URL with SSL and discrete host params', () => {
+  const { config } = require('../db.cjs');
+  const urlCfg = config({ DATABASE_URL: 'postgres://user:pass@db.example.com:5432/klojen', PGSSL: 'require' });
+  assert.equal(urlCfg.connectionString, 'postgres://user:pass@db.example.com:5432/klojen');
+  assert.deepEqual(urlCfg.ssl, { rejectUnauthorized: false });
+  const localCfg = config({ PGHOST: '127.0.0.1', PGPORT: '5432', PGDATABASE: 'uas_gis_klojen', PGUSER: 'klojen_app', PGPASSWORD: 'x' });
+  assert.equal(localCfg.ssl, false);
 });
 
 test('PostGIS radius query (ST_DWithin/ST_Distance) returns sorted distances in meters', async () => {

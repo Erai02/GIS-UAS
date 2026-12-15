@@ -78,21 +78,18 @@ class DataService {
     return {
       ok: true,
       status: 'healthy',
-      database_connected: r.db === 'uas_gis_klojen',
+      database_connected: Boolean(r && r.db),
       postgis_version: r.postgis_version,
       server_time: r.server_time,
     };
   }
 
   async getStatistics() {
-    const [dbStats, moranRow, fbCount] = await Promise.all([
+    // Public-safe queries: never depend on private survey tables (uses gis.webgis_stats_publik)
+    const [dbStats, pubSurveyRes, moranRow, fbCount, valRes] = await Promise.all([
       this.readPool.query(`
         SELECT
           (SELECT count(*)::int FROM gis.batas_kelurahan) AS jumlah_kelurahan,
-          (SELECT count(*)::int FROM gis.survei_staging) AS jumlah_pengiriman_survei,
-          (SELECT count(*)::int FROM gis.survei_validasi_t41 WHERE lower(coalesce(human_keputusan_petugas, '')) = 'terverifikasi') AS jumlah_survei_disahkan_manusia,
-          (SELECT count(*)::int FROM gis.survei_kandidat_wp_t41) AS kandidat_evaluasi_wp,
-          (SELECT count(*)::int FROM gis.survei_kandidat_uji_citra_t41) AS kandidat_evaluasi_citra,
           (SELECT count(*)::int FROM gis.wp_kandidat_15_lokasi) AS jumlah_kandidat_rekomendasi,
           (SELECT count(*)::int FROM gis.poi) AS jumlah_poi,
           (SELECT count(*)::int FROM gis.jaringan_jalan) AS jumlah_jalan,
@@ -100,7 +97,14 @@ class DataService {
           (SELECT ROUND(SUM(luas_m2)::numeric / 10000.0, 2)::float FROM gis.wp_hasil_ahp) AS luas_rasterisasi_ha,
           (SELECT ROUND(SUM(luas_m2)::numeric / 10000.0, 2)::float FROM gis.wp_hasil_ahp WHERE kode_kelas = 3) AS luas_kelas_tinggi_ha,
           (SELECT ROUND(SUM(luas_m2)::numeric / 10000.0, 2)::float FROM gis.wp_hasil_ahp WHERE kode_kelas = 2) AS luas_kelas_sedang_ha,
-          (SELECT ROUND(SUM(luas_m2)::numeric / 10000.0, 2)::float FROM gis.wp_hasil_ahp WHERE kode_kelas = 1) AS luas_kelas_rendah_ha
+          (SELECT ROUND(SUM(luas_m2)::numeric / 10000.0, 2)::float FROM gis.wp_hasil_ahp WHERE kode_kelas = 1) AS luas_kelas_rendah_ha,
+          (SELECT ROUND(SUM(luas_ha)::numeric, 2)::float FROM gis.wp_sensitivitas_zona WHERE status_stabilitas = 'Stabil') AS luas_stabil_poligon_ha,
+          (SELECT ROUND(SUM(luas_ha)::numeric, 2)::float FROM gis.wp_sensitivitas_zona WHERE status_stabilitas = 'Sensitif') AS luas_sensitif_poligon_ha
+      `),
+      this.readPool.query(`
+        SELECT jumlah_pengiriman, jumlah_disahkan, kandidat_wp, kandidat_citra, status_verifikasi
+        FROM gis.webgis_stats_publik
+        WHERE kunci = 'ringkasan_survei'
       `),
       this.readPool.query(`
         SELECT moran_i, z_score_rand, p_value_perm, signifikan
@@ -112,10 +116,23 @@ class DataService {
         FROM gis.masukan_masyarakat
         WHERE is_test_record = FALSE
       `),
+      this.readPool.query(`
+        SELECT count(DISTINCT kode_narasumber)::int AS jumlah_narasumber_t12,
+               count(*)::int AS jumlah_penilaian_t12
+        FROM gis.validasi_narasumber_15_lokasi
+      `),
     ]);
 
     const s = dbStats.rows[0];
+    const pub = pubSurveyRes.rows[0] || {
+      jumlah_pengiriman: 0,
+      jumlah_disahkan: 0,
+      kandidat_wp: 0,
+      kandidat_citra: 0,
+      status_verifikasi: 'Ringkasan survei belum tersedia.',
+    };
     const m = moranRow.rows[0] || {};
+    const val = valRes.rows[0] || { jumlah_narasumber_t12: 0, jumlah_penilaian_t12: 0 };
     const sens = this._getArtifact('sens', 'data/processed/wp/sensitivity/sensitivity_manifest.json');
     const comp = this._getArtifact('comp', 'data/processed/wp/comparison/wp_comparison_manifest.json');
     const lisa = this._getArtifact('lisa', 'data/processed/spatial_stats/lisa_summary.json');
@@ -132,19 +149,28 @@ class DataService {
       crs_tampilan: 'EPSG:4326',
       resolusi_grid_m: 10,
       jumlah_kelurahan: s.jumlah_kelurahan,
-      jumlah_pengiriman_survei: s.jumlah_pengiriman_survei,
-      jumlah_survei_disahkan_manusia: s.jumlah_survei_disahkan_manusia,
-      status_verifikasi_survei: 'Menunggu konfirmasi foto manusia (0/101 disahkan); analisis WP menggunakan data spasial publik.',
-      kandidat_evaluasi_wp: s.kandidat_evaluasi_wp,
-      kandidat_evaluasi_citra: s.kandidat_evaluasi_citra,
+      jumlah_pengiriman_survei: pub.jumlah_pengiriman,
+      jumlah_survei_disahkan_manusia: pub.jumlah_disahkan,
+      status_verifikasi_survei: pub.status_verifikasi,
+      kandidat_evaluasi_wp: pub.kandidat_wp,
+      kandidat_evaluasi_citra: pub.kandidat_citra,
       luas_rasterisasi_ha: s.luas_rasterisasi_ha,
       luas_kelas_tinggi_ha: s.luas_kelas_tinggi_ha,
       luas_kelas_sedang_ha: s.luas_kelas_sedang_ha,
       luas_kelas_rendah_ha: s.luas_kelas_rendah_ha,
       persentase_kelas_tinggi: pctTinggi,
       jumlah_kandidat_rekomendasi: s.jumlah_kandidat_rekomendasi,
+      validasi_narasumber_tahap12: {
+        jumlah_narasumber: val.jumlah_narasumber_t12,
+        jumlah_penilaian: val.jumlah_penilaian_t12,
+        status: val.jumlah_narasumber_t12 > 0
+          ? `Tersedia penilaian dari ${val.jumlah_narasumber_t12} narasumber`
+          : 'Menunggu jawaban narasumber Tahap 12 (0 penilaian)',
+      },
       stabilitas_sensitivitas_pct: sens?.aggregate_frequency?.never_changed_pct ?? null,
       zona_tinggi_stabil_ha: sens?.aggregate_frequency?.stable_high_area_ha ?? null,
+      luas_stabil_poligon_ha: s.luas_stabil_poligon_ha,
+      luas_sensitif_poligon_ha: s.luas_sensitif_poligon_ha,
       perbedaan_ahp_entropy_pct: comp?.changed_class_pct ?? null,
       global_moran_i: m.moran_i ? Number(m.moran_i.toFixed(6)) : null,
       global_moran_p_perm: m.p_value_perm ?? null,
@@ -315,9 +341,16 @@ class DataService {
       throw err;
     }
 
-    const params = [];
-    const where = [];
+    const sNorm = String(sensitivitas || '').trim().toLowerCase();
+    if (sNorm && !['stabil', 'sensitif'].includes(sNorm)) {
+      const err = new Error('Parameter sensitivitas harus stabil atau sensitif.');
+      err.statusCode = 400;
+      throw err;
+    }
+
     if (m === 'ahp') {
+      const params = [];
+      const where = [];
       if (kelurahan) {
         params.push(kelurahan);
         where.push(`z.kelurahan = $${params.length}`);
@@ -326,14 +359,50 @@ class DataService {
         params.push(kelas);
         where.push(`z.nama_kelas = $${params.length}`);
       }
-      if (sensitivitas) {
-        const sNorm = sensitivitas.toLowerCase();
-        if (sNorm === 'stabil') {
-          where.push(`z.status_sensitivitas ILIKE '%stabil%'`);
-        } else if (sNorm === 'sensitif') {
-          where.push(`z.status_sensitivitas NOT ILIKE '%stabil%'`);
-        }
+
+      // If stabil/sensitif filter requested, intersect WP-AHP zones with ACTUAL sensitivity frequency polygons
+      if (sNorm) {
+        const targetStatus = sNorm === 'stabil' ? 'Stabil' : 'Sensitif';
+        params.push(targetStatus);
+        const statusParam = `$${params.length}`;
+        const whereSql = where.length ? `AND ${where.join(' AND ')}` : '';
+        const { rows } = await this.readPool.query(`
+          WITH sens_union AS (
+            SELECT kode_kel, public.ST_UnaryUnion(public.ST_Collect(geom)) AS geom
+            FROM gis.wp_sensitivitas_zona
+            WHERE status_stabilitas = ${statusParam}
+            GROUP BY kode_kel
+          ),
+          clipped AS (
+            SELECT z.id, z.kode_kel, z.kelurahan, z.kode_kelas, z.nama_kelas, z.metode_bobot,
+                   z.versi_model,
+                   CASE WHEN ${statusParam} = 'Stabil'
+                        THEN 'Stabil (frekuensi perubahan = 0/10 skenario OAT ±20%)'
+                        ELSE 'Sensitif (frekuensi perubahan > 0/10 skenario OAT ±20%)' END AS status_sensitivitas,
+                   r.mean_wp_ahp_s, r.mean_wp_ahp_v,
+                   public.ST_Multi(public.ST_CollectionExtract(public.ST_Intersection(z.geom, su.geom), 3)) AS clipped_geom
+            FROM gis.wp_zona_kesesuaian z
+            JOIN sens_union su ON su.kode_kel = z.kode_kel AND public.ST_Intersects(z.geom, su.geom)
+            LEFT JOIN gis.wp_kelurahan_ringkasan r ON r.kode_kel = z.kode_kel
+            WHERE 1=1 ${whereSql}
+          )
+          SELECT id, kode_kel, kelurahan, kode_kelas, nama_kelas, metode_bobot, versi_model,
+                 status_sensitivitas,
+                 ROUND(public.ST_Area(clipped_geom)::numeric / 10000.0, 2)::float AS luas_ha,
+                 mean_wp_ahp_s, mean_wp_ahp_v,
+                 public.ST_AsGeoJSON(public.ST_Transform(public.ST_SimplifyPreserveTopology(clipped_geom, 2.0), 4326), 5) AS geom_json
+          FROM clipped
+          WHERE NOT public.ST_IsEmpty(clipped_geom) AND public.ST_Area(clipped_geom) >= 50.0
+          ORDER BY kode_kel, kode_kelas DESC
+        `, params);
+        return toFeatureCollection(rows, {
+          layer: 'wp_zona_kesesuaian',
+          method: 'WP-AHP',
+          sensitivity_filter_applied: targetStatus,
+          note: `Geometri dipotong menggunakan layer sensitivitas aktual (gis.wp_sensitivitas_zona: ${targetStatus}).`,
+        });
       }
+
       const whereSql = where.length ? `WHERE ${where.join(' AND ')}` : '';
       const { rows } = await this.readPool.query(`
         SELECT z.id, z.kode_kel, z.kelurahan, z.kode_kelas, z.nama_kelas, z.metode_bobot,
@@ -353,33 +422,100 @@ class DataService {
       });
     }
 
-    // Entropy polygons clipped/attributed to kelurahan if filter applied
+    // WP-Entropy: clip strictly to kelurahan geometry when kelurahan filter is set (never spill outside!)
+    const params = [];
+    const where = [];
     if (kelas) {
       params.push(kelas);
       where.push(`e.nama_kelas = $${params.length}`);
     }
+    const sensIgnoredNote = sNorm
+      ? 'Filter sensitivitas diabaikan untuk WP-Entropy karena analisis sensitivitas 10 skenario OAT ±20% dihitung khusus terhadap baseline WP-AHP.'
+      : null;
+
     if (kelurahan) {
       params.push(kelurahan);
-      where.push(`k.kelurahan = $${params.length}`);
+      const kelParam = `$${params.length}`;
+      const whereSql = where.length ? `AND ${where.join(' AND ')}` : '';
+      const { rows } = await this.readPool.query(`
+        WITH clipped AS (
+          SELECT e.id, k.kelurahan, e.kode_kelas, e.nama_kelas, e.metode_bobot,
+                 e.versi_analisis AS versi_model,
+                 'Sensitivitas tidak dihitung pada skenario Entropy (khusus baseline AHP)' AS status_sensitivitas,
+                 public.ST_Multi(public.ST_CollectionExtract(public.ST_Intersection(e.geom, k.geom), 3)) AS clipped_geom
+          FROM gis.wp_hasil_entropy e
+          JOIN gis.batas_kelurahan k ON k.kelurahan = ${kelParam} AND public.ST_Intersects(e.geom, k.geom)
+          WHERE 1=1 ${whereSql}
+        )
+        SELECT id, kelurahan, kode_kelas, nama_kelas, metode_bobot, versi_model, status_sensitivitas,
+               ROUND(public.ST_Area(clipped_geom)::numeric / 10000.0, 4)::float AS luas_ha,
+               public.ST_AsGeoJSON(public.ST_Transform(public.ST_SimplifyPreserveTopology(clipped_geom, 2.5), 4326), 5) AS geom_json
+        FROM clipped
+        WHERE NOT public.ST_IsEmpty(clipped_geom) AND public.ST_Area(clipped_geom) >= 50.0
+        ORDER BY luas_ha DESC
+        LIMIT 1500
+      `, params);
+      return toFeatureCollection(rows, {
+        layer: 'wp_hasil_entropy',
+        method: 'WP-Entropy',
+        sensitivity_filter_ignored: Boolean(sNorm),
+        sensitivity_filter_note: sensIgnoredNote,
+        note: `Geometri WP-Entropy dipotong tepat pada batas Kelurahan ${kelurahan} melalui ST_Intersection.`,
+      });
     }
+
     const whereSql = where.length ? `WHERE ${where.join(' AND ')}` : '';
     const { rows } = await this.readPool.query(`
-      SELECT e.id, COALESCE(k.kelurahan, 'Klojen') AS kelurahan, e.kode_kelas, e.nama_kelas,
+      SELECT e.id, 'Kecamatan Klojen' AS kelurahan, e.kode_kelas, e.nama_kelas,
              e.metode_bobot, e.versi_analisis AS versi_model,
-             'Perbandingan pembobotan Entropy' AS status_sensitivitas,
+             'Sensitivitas tidak dihitung pada skenario Entropy (khusus baseline AHP)' AS status_sensitivitas,
              ROUND(e.luas_m2::numeric / 10000.0, 4)::float AS luas_ha,
              public.ST_AsGeoJSON(public.ST_Transform(public.ST_SimplifyPreserveTopology(e.geom, 3.0), 4326), 5) AS geom_json
       FROM gis.wp_hasil_entropy e
-      LEFT JOIN gis.batas_kelurahan k ON public.ST_Intersects(k.geom, public.ST_PointOnSurface(e.geom))
       ${whereSql}
       ORDER BY e.luas_m2 DESC
       LIMIT 1500
     `, params);
-    return toFeatureCollection(rows, { layer: 'wp_hasil_entropy', method: 'WP-Entropy' });
+    return toFeatureCollection(rows, {
+      layer: 'wp_hasil_entropy',
+      method: 'WP-Entropy',
+      sensitivity_filter_ignored: Boolean(sNorm),
+      sensitivity_filter_note: sensIgnoredNote,
+    });
   }
 
-  async getSensitivityLayer({ kelurahan = '', sensitivitas = '' } = {}) {
-    return this.getSuitability({ method: 'ahp', kelurahan, sensitivitas });
+  async getSensitivityLayer({ kelurahan = '', sensitivitas = '', minFreq = null } = {}) {
+    // True sensitivity layer from actual wp-sensitivity-change-frequency.tif (0..10 OAT ±20%)
+    const params = [];
+    const where = [];
+    if (kelurahan) {
+      params.push(kelurahan);
+      where.push(`kelurahan = $${params.length}`);
+    }
+    const sNorm = String(sensitivitas || '').trim().toLowerCase();
+    if (sNorm === 'stabil') {
+      where.push(`frekuensi_ubah = 0`);
+    } else if (sNorm === 'sensitif') {
+      where.push(`frekuensi_ubah > 0`);
+    }
+    if (minFreq !== null && minFreq !== '' && Number.isFinite(Number(minFreq))) {
+      params.push(Number(minFreq));
+      where.push(`frekuensi_ubah >= $${params.length}`);
+    }
+    const whereSql = where.length ? `WHERE ${where.join(' AND ')}` : '';
+    const { rows } = await this.readPool.query(`
+      SELECT id, kode_kel, kelurahan, frekuensi_ubah, status_stabilitas, kategori_frekuensi,
+             ROUND(luas_ha::numeric, 3)::float AS luas_ha, versi_analisis,
+             public.ST_AsGeoJSON(public.ST_Transform(public.ST_SimplifyPreserveTopology(geom, 2.0), 4326), 5) AS geom_json
+      FROM gis.wp_sensitivitas_zona
+      ${whereSql}
+      ORDER BY frekuensi_ubah DESC, luas_ha DESC
+    `, params);
+    return toFeatureCollection(rows, {
+      layer: 'wp_sensitivitas_zona',
+      source_raster: 'wp-sensitivity-change-frequency.tif',
+      definition: 'Stabil: frekuensi_ubah = 0; Sensitif: frekuensi_ubah > 0 (dari 10 skenario OAT ±20% terhadap baseline WP-AHP).',
+    });
   }
 
   async getLisaLayer({ mode = 'fdr_bh', cluster = '', kelurahan = '' } = {}) {
@@ -454,20 +590,24 @@ class DataService {
     }
     const whereSql = where.length ? `WHERE ${where.join(' AND ')}` : '';
     const { rows } = await this.readPool.query(`
-      SELECT kode_lokasi, rank_kandidat, kelurahan,
-             c1_skor, c2_skor, c3_skor, c4_skor, c5_skor,
-             ROUND(wp_ahp_s::numeric, 6)::float AS wp_ahp_s,
-             wp_ahp_v, wp_ahp_class, sens_change_freq,
-             CASE WHEN sens_change_freq = 0 THEN 'Stabil (0/10 berubah)' ELSE sens_change_freq || '/10 skenario berubah' END AS status_sensitivitas,
-             poi_terdekat, jalan_terdekat, status_validasi,
-             ROUND(public.ST_X(public.ST_Transform(geom, 4326))::numeric, 6)::float AS lon,
-             ROUND(public.ST_Y(public.ST_Transform(geom, 4326))::numeric, 6)::float AS lat,
-             ROUND(public.ST_X(geom)::numeric, 2)::float AS x_utm,
-             ROUND(public.ST_Y(geom)::numeric, 2)::float AS y_utm,
-             public.ST_AsGeoJSON(public.ST_Transform(geom, 4326), 6) AS geom_json
-      FROM gis.wp_kandidat_15_lokasi
-      ${whereSql}
-      ORDER BY rank_kandidat ASC
+      SELECT k.kode_lokasi, k.rank_kandidat, k.kelurahan,
+             k.c1_skor, k.c2_skor, k.c3_skor, k.c4_skor, k.c5_skor,
+             ROUND(k.wp_ahp_s::numeric, 6)::float AS wp_ahp_s,
+             k.wp_ahp_v, k.wp_ahp_class, k.sens_change_freq,
+             CASE WHEN k.sens_change_freq = 0 THEN 'Stabil (0/10 berubah)' ELSE k.sens_change_freq || '/10 skenario berubah' END AS status_sensitivitas,
+             k.poi_terdekat, k.jalan_terdekat,
+             COALESCE(v.status_validasi_aktual, k.status_validasi) AS status_validasi,
+             COALESCE(v.jumlah_narasumber, 0)::int AS jumlah_narasumber,
+             v.mean_kesesuaian_total, v.persen_setuju_layak,
+             ROUND(public.ST_X(public.ST_Transform(k.geom, 4326))::numeric, 6)::float AS lon,
+             ROUND(public.ST_Y(public.ST_Transform(k.geom, 4326))::numeric, 6)::float AS lat,
+             ROUND(public.ST_X(k.geom)::numeric, 2)::float AS x_utm,
+             ROUND(public.ST_Y(k.geom)::numeric, 2)::float AS y_utm,
+             public.ST_AsGeoJSON(public.ST_Transform(k.geom, 4326), 6) AS geom_json
+      FROM gis.wp_kandidat_15_lokasi k
+      LEFT JOIN gis.validasi_narasumber_ringkasan v ON v.kode_lokasi = k.kode_lokasi
+      ${whereSql.replace(/\b(kelurahan|status_validasi|kode_lokasi|poi_terdekat|jalan_terdekat)\b/g, 'k.$1')}
+      ORDER BY k.rank_kandidat ASC
     `, params);
 
     return toFeatureCollection(rows, {
@@ -658,12 +798,22 @@ class DataService {
     return { ok: true, metadata: meta, kelurahan: kelRows };
   }
 
-  getAnalysisEvaluation() {
+  async getAnalysisEvaluation() {
     const lc = this._getArtifact('eval_lc', 'data/processed/evaluation/landcover_evaluation_summary.json');
     const wp = this._getArtifact('eval_wp', 'data/processed/evaluation/wp_evaluation_summary.json');
+    const { rows: [pub] } = await this.readPool.query(`
+      SELECT jumlah_pengiriman, jumlah_disahkan, status_verifikasi
+      FROM gis.webgis_stats_publik
+      WHERE kunci = 'ringkasan_survei'
+    `);
+    const disahkan = pub ? pub.jumlah_disahkan : 0;
+    const total = pub ? pub.jumlah_pengiriman : 101;
     return {
       ok: true,
-      status_evaluasi: 'sementara_menunggu_konfirmasi_foto_manusia_0_dari_101',
+      status_evaluasi: disahkan === total && total > 0
+        ? `terverifikasi_manusia_${disahkan}_dari_${total}`
+        : `sementara_menunggu_konfirmasi_foto_manusia_${disahkan}_dari_${total}`,
+      status_verifikasi_teks: pub?.status_verifikasi || '',
       note_pemisahan: 'Metrik Spatial Cross-Validation pengembangan (Tahap 5, ESA WorldCover weak labels) dipisahkan secara tegas dari hasil uji lapangan independen sementara (Tahap 10).',
       landcover: lc,
       weighted_product: wp,

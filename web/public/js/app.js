@@ -3,6 +3,7 @@
 (function () {
   const KLOJEN_CENTER = [-7.9755, 112.6275];
   const KLOJEN_ZOOM = 14;
+  const KLOJEN_BOUNDS = [[-7.9975, 112.6075], [-7.9495, 112.6445]];
   const DISCLAIMER = 'Rekomendasi model spasial, bukan penetapan resmi lokasi berhenti atau jaminan keselamatan lalu lintas.';
 
   const state = {
@@ -10,6 +11,7 @@
     kelurahanList: [],
     recommendations: [],
     map: null,
+    klojenBounds: null,
     fbMap: null,
     fbMarker: null,
     layers: {},
@@ -30,7 +32,17 @@
     radiusCircle: null,
     radiusMarker: null,
     analysisLoaded: false,
+    basemapErrorShown: false,
   };
+
+  function fitToKlojen() {
+    if (!state.map) return;
+    state.map.invalidateSize(true);
+    const sz = state.map.getSize();
+    if (sz.x < 50 || sz.y < 50) return;
+    const bounds = state.klojenBounds || L.latLngBounds(KLOJEN_BOUNDS);
+    state.map.fitBounds(bounds, { padding: [18, 18], maxZoom: 15, animate: false });
+  }
 
   function esc(val) {
     return String(val ?? '')
@@ -65,14 +77,23 @@
     document.getElementById('main-nav').classList.remove('open');
 
     if (viewId === 'peta') {
+      const firstInit = !state.map;
       initMainMap();
-      setTimeout(() => state.map && state.map.invalidateSize(), 120);
+      setTimeout(() => {
+        if (!state.map) return;
+        state.map.invalidateSize(true);
+        if (firstInit) fitToKlojen();
+      }, 150);
     } else if (viewId === 'analisis' && !state.analysisLoaded) {
       loadAnalysisDashboard();
     } else if (viewId === 'masukan') {
       initFeedbackMap();
       loadFeedbackSummary();
-      setTimeout(() => state.fbMap && state.fbMap.invalidateSize(), 120);
+      setTimeout(() => {
+        if (!state.fbMap) return;
+        state.fbMap.invalidateSize(true);
+        state.fbMap.fitBounds(L.latLngBounds(KLOJEN_BOUNDS), { padding: [12, 12], maxZoom: 15, animate: false });
+      }, 150);
     }
   }
 
@@ -149,6 +170,13 @@
     if (code === 1) return '#ef4444';
     if (code === 2) return '#22c55e';
     return '#eab308';
+  }
+  function sensColor(freq) {
+    const f = Number(freq);
+    if (!Number.isFinite(f) || f <= 0) return '#0f766e';
+    if (f <= 2) return '#facc15';
+    if (f <= 4) return '#f97316';
+    return '#b91c1c';
   }
   function popColor(d) {
     if (d >= 15000) return '#7f1d1d';
@@ -278,8 +306,7 @@
           if (id === 'kelurahan') return { color: '#1e293b', weight: 1.4, fillOpacity: 0.03 };
           if (id === 'suitability') return { color: '#334155', weight: 0.6, fillColor: wpColor(p.nama_kelas), fillOpacity: 0.58 };
           if (id === 'sensitivity') {
-            const stabil = String(p.status_sensitivitas || '').toLowerCase().includes('stabil');
-            return { color: '#334155', weight: 0.6, fillColor: stabil ? '#0f766e' : '#f97316', fillOpacity: 0.58 };
+            return { color: '#334155', weight: 0.45, fillColor: sensColor(p.frekuensi_ubah), fillOpacity: 0.66 };
           }
           if (id === 'lisa') return { color: '#475569', weight: 0.4, fillColor: lisaColor(p.nama_klaster), fillOpacity: 0.66 };
           if (id === 'pca') return { color: '#0f172a', weight: 1.3, fillColor: pcaColor(p.cluster_pc1_id), fillOpacity: 0.52 };
@@ -318,13 +345,21 @@
               ['Status Validasi', p.status_validasi],
               ['Koordinat', `${p.lat}, ${p.lon}`],
             ], true));
-          } else if (id === 'suitability' || id === 'sensitivity') {
+          } else if (id === 'suitability') {
             lyr.bindPopup(popupHtml(`Zona ${p.nama_kelas} — ${p.kelurahan}`, [
               ['Metode Bobot', p.metode_bobot],
               ['Luas Zona', `${p.luas_ha} ha`],
               ['Status Sensitivitas', p.status_sensitivitas],
               ['Rata-rata S (Kelurahan)', p.mean_wp_ahp_s ? Number(p.mean_wp_ahp_s).toFixed(4) : 'Tidak disimpan pada poligon'],
               ['Rata-rata V (Kelurahan)', p.mean_wp_ahp_v ? Number(p.mean_wp_ahp_v).toExponential(4) : 'Tidak disimpan pada poligon'],
+            ], true));
+          } else if (id === 'sensitivity') {
+            lyr.bindPopup(popupHtml(`Sensitivitas: ${p.status_stabilitas} (${p.frekuensi_ubah}/10)`, [
+              ['Kelurahan', p.kelurahan],
+              ['Frekuensi Berubah', `${p.frekuensi_ubah} dari 10 skenario OAT ±20%`],
+              ['Kategori', p.kategori_frekuensi],
+              ['Luas Poligon', `${p.luas_ha} ha`],
+              ['Sumber Raster', 'wp-sensitivity-change-frequency.tif'],
             ], true));
           } else if (id === 'lisa') {
             lyr.bindPopup(popupHtml(`LISA: ${p.nama_klaster}`, [
@@ -445,9 +480,11 @@
       rows.push('<div class="legend-row"><span class="swatch" style="background:#f97316"></span>PCA-1 (PC1 Rendah)</div>');
     }
     if (state.activeLayers.has('sensitivity')) {
-      rows.push('<div class="legend-row"><strong>Sensitivitas OAT ±20%</strong></div>');
-      rows.push('<div class="legend-row"><span class="swatch" style="background:#0f766e"></span>Stabil (0/10 berubah)</div>');
-      rows.push('<div class="legend-row"><span class="swatch" style="background:#f97316"></span>Sensitif</div>');
+      rows.push('<div class="legend-row"><strong>Sensitivitas OAT ±20% (0–10)</strong></div>');
+      rows.push('<div class="legend-row"><span class="swatch" style="background:#0f766e"></span>0 · Stabil penuh</div>');
+      rows.push('<div class="legend-row"><span class="swatch" style="background:#facc15"></span>1–2 · Sensitif ringan</div>');
+      rows.push('<div class="legend-row"><span class="swatch" style="background:#f97316"></span>3–4 · Sensitif sedang</div>');
+      rows.push('<div class="legend-row"><span class="swatch" style="background:#b91c1c"></span>5–10 · Sensitif tinggi</div>');
     }
     if (state.activeLayers.has('boundary')) {
       rows.push('<div class="legend-row"><span class="swatch" style="background:transparent;border:2px dashed #eab308"></span>Batas Kecamatan Klojen</div>');
@@ -455,9 +492,24 @@
     document.getElementById('legend-body').innerHTML = rows.join('') || '<div class="hint">Aktifkan layer pada panel kiri.</div>';
   }
 
+  function attachTileFallback(tileLayer, fallbackLayer, mapRef) {
+    let errCount = 0;
+    tileLayer.on('tileerror', () => {
+      errCount += 1;
+      if (errCount === 4 && fallbackLayer && !mapRef.hasLayer(fallbackLayer)) {
+        mapRef.removeLayer(tileLayer);
+        fallbackLayer.addTo(mapRef);
+        if (!state.basemapErrorShown) {
+          state.basemapErrorShown = true;
+          showToast('Basemap utama mengalami kendala koneksi; beralih otomatis ke basemap cadangan.');
+        }
+      }
+    });
+  }
+
   function initMainMap() {
     if (state.map) return;
-    state.map = L.map('main-map', { zoomControl: true }).setView(KLOJEN_CENTER, KLOJEN_ZOOM);
+    state.map = L.map('main-map', { zoomControl: true, minZoom: 12, maxZoom: 19 }).setView(KLOJEN_CENTER, KLOJEN_ZOOM);
     const esriStreet = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 19,
       attribution: 'Tiles &copy; Esri &mdash; Source: Esri, HERE, Garmin, OpenStreetMap contributors | Analisis SIG Klojen',
@@ -470,7 +522,8 @@
       maxZoom: 19,
       attribution: '&copy; OpenStreetMap contributors | Analisis SIG Klojen',
     });
-    L.control.layers({ 'Esri Street': esriStreet, 'Esri Citra Satelit': esriSat, 'OpenStreetMap': osmBase }, null, { position: 'topright' }).addTo(state.map);
+    attachTileFallback(esriStreet, osmBase, state.map);
+    L.control.layers({ 'Esri World Street': esriStreet, 'Esri Citra Satelit': esriSat, 'OpenStreetMap': osmBase }, null, { position: 'topright' }).addTo(state.map);
     L.control.scale({ metric: true, imperial: false }).addTo(state.map);
 
     state.map.on('mousemove', (e) => {
@@ -484,11 +537,16 @@
       runRadiusQuery();
     });
 
+    window.addEventListener('resize', () => {
+      if (state.map) state.map.invalidateSize(true);
+    });
+
     buildLayerControls();
     Promise.all([...state.activeLayers].map((id) => loadLayer(id))).then(() => {
-      if (state.layers.boundary) {
-        state.map.fitBounds(state.layers.boundary.getBounds(), { padding: [16, 16] });
+      if (state.layers.boundary && state.layers.boundary.getBounds().isValid()) {
+        state.klojenBounds = state.layers.boundary.getBounds();
       }
+      fitToKlojen();
       renderLegend();
     });
   }
@@ -505,14 +563,34 @@
   document.getElementById('sidebar-open').addEventListener('click', () => document.getElementById('map-sidebar').classList.add('open'));
   document.getElementById('sidebar-close').addEventListener('click', () => document.getElementById('map-sidebar').classList.remove('open'));
   document.getElementById('btn-fit-klojen').addEventListener('click', () => {
-    if (state.layers.boundary) state.map.fitBounds(state.layers.boundary.getBounds(), { padding: [16, 16] });
-    else state.map.setView(KLOJEN_CENTER, KLOJEN_ZOOM);
+    fitToKlojen();
   });
-  document.getElementById('btn-reset-map').addEventListener('click', () => {
-    document.getElementById('btn-reset-filter').click();
+  document.getElementById('btn-reset-map').addEventListener('click', async () => {
     clearRadiusOverlay();
-    state.map.setView(KLOJEN_CENTER, KLOJEN_ZOOM);
+    await resetFilters();
+    fitToKlojen();
   });
+
+  // Disable sensitivity filter cleanly when WP-Entropy is selected
+  function syncMethodFilterUI() {
+    const isEntropy = document.getElementById('f-method').value === 'entropy';
+    const sensEl = document.getElementById('f-sens');
+    const noteEl = document.getElementById('f-sens-note');
+    sensEl.disabled = isEntropy;
+    if (isEntropy) sensEl.value = '';
+    noteEl.classList.toggle('hidden', !isEntropy);
+  }
+  document.getElementById('f-method').addEventListener('change', syncMethodFilterUI);
+
+  async function resetFilters() {
+    document.getElementById('filter-form').reset();
+    syncMethodFilterUI();
+    state.filter = { method: 'ahp', kelurahan: '', kelas: '', sensitivitas: '', lisaMode: 'fdr_bh', lisaCluster: '', poiKat: '', candStatus: '' };
+    const toReload = ['suitability', 'recommendations', 'sensitivity', 'lisa', 'pca', 'poi'].filter((id) => state.activeLayers.has(id));
+    await Promise.all(toReload.map((id) => loadLayer(id)));
+    document.getElementById('filter-summary').textContent = 'Filter direset ke konfigurasi awal (WP-AHP semua kelurahan).';
+    renderLegend();
+  }
 
   // ---- Attribute Filters ----
   document.getElementById('filter-form').addEventListener('submit', async (e) => {
@@ -520,7 +598,7 @@
     state.filter.method = document.getElementById('f-method').value;
     state.filter.kelurahan = document.getElementById('f-kelurahan').value;
     state.filter.kelas = document.getElementById('f-kelas').value;
-    state.filter.sensitivitas = document.getElementById('f-sens').value;
+    state.filter.sensitivitas = state.filter.method === 'entropy' ? '' : document.getElementById('f-sens').value;
     state.filter.lisaMode = document.getElementById('f-lisa-mode').value;
     state.filter.lisaCluster = document.getElementById('f-lisa-cluster').value;
     state.filter.poiKat = document.getElementById('f-poi-kat').value;
@@ -529,18 +607,12 @@
     const toReload = ['suitability', 'recommendations', 'sensitivity', 'lisa', 'pca', 'poi'].filter((id) => state.activeLayers.has(id));
     const results = await Promise.all(toReload.map((id) => loadLayer(id)));
     const summaryParts = toReload.map((id, i) => `${id}: ${results[i]?.count ?? 0}`);
-    document.getElementById('filter-summary').textContent = `Filter diterapkan → ${summaryParts.join(' | ')}`;
+    const extraNote = state.filter.method === 'entropy' ? ' (Filter sensitivitas nonaktif untuk WP-Entropy)' : '';
+    document.getElementById('filter-summary').textContent = `Filter diterapkan → ${summaryParts.join(' | ')}${extraNote}`;
     renderLegend();
   });
 
-  document.getElementById('btn-reset-filter').addEventListener('click', async () => {
-    document.getElementById('filter-form').reset();
-    state.filter = { method: 'ahp', kelurahan: '', kelas: '', sensitivitas: '', lisaMode: 'fdr_bh', lisaCluster: '', poiKat: '', candStatus: '' };
-    const toReload = ['suitability', 'recommendations', 'sensitivity', 'lisa', 'pca', 'poi'].filter((id) => state.activeLayers.has(id));
-    await Promise.all(toReload.map((id) => loadLayer(id)));
-    document.getElementById('filter-summary').textContent = 'Filter direset ke konfigurasi awal (WP-AHP semua kelurahan).';
-    renderLegend();
-  });
+  document.getElementById('btn-reset-filter').addEventListener('click', resetFilters);
 
   // ---- Radius Query (PostGIS ST_DWithin / ST_Distance) ----
   document.querySelectorAll('.chip[data-radius]').forEach((chip) => {
@@ -701,15 +773,20 @@
         const lon = Number(btn.dataset.lon);
         const kode = btn.dataset.focusKnd;
         switchView('peta');
-        setTimeout(() => {
+        const focusMarker = (attempt = 0) => {
           if (!state.map) return;
-          state.map.setView([lat, lon], 17);
+          state.map.invalidateSize(true);
+          state.map.setView([lat, lon], 17, { animate: false });
           if (state.layers.recommendations) {
+            state.layers.recommendations.bringToFront();
             state.layers.recommendations.eachLayer((lyr) => {
               if (lyr.feature?.properties?.kode_lokasi === kode) lyr.openPopup();
             });
+          } else if (attempt < 8) {
+            setTimeout(() => focusMarker(attempt + 1), 150);
           }
-        }, 260);
+        };
+        setTimeout(() => focusMarker(0), 220);
       });
     });
   }

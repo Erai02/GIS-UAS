@@ -120,12 +120,13 @@
                   <option value="Rendah">Rendah</option>
                 </select>
               </label>
-              <label>Status Sensitivitas (WP-AHP)
+              <label>Status Sensitivitas (Khusus WP-AHP)
                 <select id="f-sens">
-                  <option value="">Semua Status</option>
-                  <option value="stabil">Stabil (0/10 perubahan)</option>
-                  <option value="sensitif">Sensitif (≥1/10 perubahan)</option>
+                  <option value="">Semua Status (Frekuensi 0–10)</option>
+                  <option value="stabil">Stabil (frekuensi = 0)</option>
+                  <option value="sensitif">Sensitif (frekuensi &gt; 0)</option>
                 </select>
+                <span id="f-sens-note" class="hint hidden">Filter sensitivitas dinonaktifkan untuk WP-Entropy karena sensitivitas OAT ±20% dihitung khusus terhadap baseline WP-AHP.</span>
               </label>
               <label>Mode &amp; Kategori LISA
                 <div class="inline-pair">
