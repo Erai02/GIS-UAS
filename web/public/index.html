@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebGIS Titik Jemput Transportasi Daring — Kecamatan Klojen, Kota Malang</title>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-badge">SIG</span>
+      <div>
+        <div class="brand-title">WebGIS Titik Jemput Klojen</div>
+        <div class="brand-sub">AHP · Entropy · Weighted Product · Moran/LISA · PCA</div>
+      </div>
+    </div>
+    <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigasi" aria-expanded="false">☰</button>
+    <nav id="main-nav" class="nav-links" aria-label="Navigasi utama">
+      <button class="nav-btn active" data-view="beranda">Beranda</button>
+      <button class="nav-btn" data-view="peta">Peta Interaktif</button>
+      <button class="nav-btn" data-view="rekomendasi">Lokasi Rekomendasi</button>
+      <button class="nav-btn" data-view="analisis">Analisis Penelitian</button>
+      <button class="nav-btn" data-view="masukan">Masukan Masyarakat</button>
+      <button class="nav-btn" data-view="tentang">Tentang Penelitian</button>
+    </nav>
+  </header>
+
+  <div id="global-toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <main class="main-container">
+    <!-- 1. BERANDA -->
+    <section id="view-beranda" class="view active">
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="pill-row">
+            <span class="pill pill-primary">Objek UAS #3 — Titik Jemput Transportasi Daring</span>
+            <span class="pill pill-neutral" id="home-crs-badge">Memuat CRS…</span>
+          </div>
+          <h1>Analisis Kesesuaian Lokasi Titik Jemput Transportasi Daring di Kecamatan Klojen, Kota Malang</h1>
+          <p class="hero-desc">
+            Dashboard geospasial interaktif berbasis PostgreSQL/PostGIS dan Leaflet yang mengintegrasikan penginderaan jauh Sentinel-2B + GLCM, pembobotan AHP &amp; Shannon Entropy, Weighted Product (WP), analisis sensitivitas, autokorelasi spasial (Global Moran's I &amp; LISA), serta PCA klaster kelurahan.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-goto="peta">Buka Peta Interaktif</button>
+            <button class="btn btn-secondary" data-goto="rekomendasi">Lihat 15 Lokasi Kandidat</button>
+            <button class="btn btn-outline" data-goto="masukan">Kirim Masukan Lokasi</button>
+          </div>
+          <p class="disclaimer-inline" id="home-disclaimer">Memuat catatan metodologis…</p>
+        </div>
+        <div class="hero-visual">
+          <img src="/api/analysis/figures/tahap8/19-peta-zona-tinggi-stabil-15-kandidat.png" alt="Visualisasi zona kesesuaian tinggi stabil dan 15 kandidat lokasi Kecamatan Klojen" loading="lazy">
+          <div class="hero-caption">Zona kesesuaian tinggi stabil WP-AHP &amp; 15 kandidat lokasi (grid 10 m, EPSG:32749)</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Ringkasan Statistik Penelitian (Live API PostGIS)</h2>
+      <div id="kpi-grid" class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Memuat statistik dari PostGIS…</div><div class="kpi-value">—</div></div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="card">
+          <h3>Alur Metodologi Ringkas</h3>
+          <ol class="method-list">
+            <li><strong>Akuisisi &amp; Basis Data Spasial (Tahap 1–4.1):</strong> Batas BPS/BIG, OSM jalan/persimpangan/POI, kepadatan penduduk 11 kelurahan, Sentinel-2B L2A (Okt 2026), dan audit 8-dimensi survei KoboToolbox.</li>
+            <li><strong>Klasifikasi Tutupan Lahan C4 (Tahap 5):</strong> Fitur spektral + NDVI/NDBI/NDWI + tekstur GLCM 5×5 (B08), dilatih dengan Random Forest &amp; SVM (kandidat baseline <code>tahap5-svm-v1</code>).</li>
+            <li><strong>Kriteria C1–C5, Pembobotan &amp; WP (Tahap 6–8):</strong> Reklasifikasi skor 1–5 pada grid 10 m, bobot AHP (4 narasumber) vs Shannon Entropy, perhitungan Vektor S &amp; V, serta uji sensitivitas OAT ±20%.</li>
+            <li><strong>Statistik Spasial, Evaluasi &amp; WebGIS (Tahap 9–11):</strong> Global Moran's I &amp; LISA (FDR Benjamini–Hochberg), PCA &amp; klaster PC1, evaluasi akurasi + uji McNemar, dan aplikasi WebGIS interaktif.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Status Validasi Data Lapangan (Transparansi)</h3>
+          <div id="home-status-box" class="status-box">Memuat status verifikasi…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PETA INTERAKTIF -->
+    <section id="view-peta" class="view view-map">
+      <div class="map-layout">
+        <aside id="map-sidebar" class="map-sidebar">
+          <div class="sidebar-header">
+            <h2>Kontrol Peta &amp; Kueri</h2>
+            <button id="sidebar-close" class="icon-btn mobile-only" aria-label="Tutup panel">✕</button>
+          </div>
+
+          <div class="sidebar-tabs">
+            <button class="stab active" data-stab="layers">Layer</button>
+            <button class="stab" data-stab="filter">Filter Atribut</button>
+            <button class="stab" data-stab="radius">Kueri Radius</button>
+          </div>
+
+          <!-- TAB: LAYER -->
+          <div id="stab-layers" class="stab-panel active">
+            <p class="hint">Layer dimuat sesuai kebutuhan langsung dari PostGIS (EPSG:32749 → 4326). Data survei privat tidak ditampilkan.</p>
+            <div id="layer-controls" class="layer-list"></div>
+          </div>
+
+          <!-- TAB: FILTER ATRIBUT -->
+          <div id="stab-filter" class="stab-panel">
+            <form id="filter-form" class="control-form">
+              <label>Metode Pembobotan WP
+                <select id="f-method">
+                  <option value="ahp">WP-AHP (Baseline Utama)</option>
+                  <option value="entropy">WP-Entropy (Pembanding)</option>
+                </select>
+              </label>
+              <label>Kelurahan
+                <select id="f-kelurahan">
+                  <option value="">Semua 11 Kelurahan</option>
+                </select>
+              </label>
+              <label>Kelas Kesesuaian WP
+                <select id="f-kelas">
+                  <option value="">Semua Kelas</option>
+                  <option value="Tinggi">Tinggi</option>
+                  <option value="Sedang">Sedang</option>
+                  <option value="Rendah">Rendah</option>
+                </select>
+              </label>
+              <label>Status Sensitivitas (WP-AHP)
+                <select id="f-sens">
+                  <option value="">Semua Status</option>
+                  <option value="stabil">Stabil (0/10 perubahan)</option>
+                  <option value="sensitif">Sensitif (≥1/10 perubahan)</option>
+                </select>
+              </label>
+              <label>Mode &amp; Kategori LISA
+                <div class="inline-pair">
+                  <select id="f-lisa-mode">
+                    <option value="fdr_bh">FDR (q &lt; 0,05)</option>
+                    <option value="raw_uncorrected">Raw (p &lt; 0,05)</option>
+                  </select>
+                  <select id="f-lisa-cluster">
+                    <option value="">Semua Klaster</option>
+                    <option value="High-High">High-High</option>
+                    <option value="Low-Low">Low-Low</option>
+                    <option value="High-Low">High-Low</option>
+                    <option value="Low-High">Low-High</option>
+                    <option value="Tidak signifikan">Tidak signifikan</option>
+                  </select>
+                </div>
+              </label>
+              <label>Kategori POI (bila layer POI aktif)
+                <select id="f-poi-kat">
+                  <option value="">Semua Kategori POI</option>
+                </select>
+              </label>
+              <label>Status Kandidat Lokasi
+                <select id="f-cand-status">
+                  <option value="">Semua Status Kandidat</option>
+                  <option value="kandidat_awal_menunggu_penilaian_narasumber_tahap12">Menunggu penilaian narasumber</option>
+                </select>
+              </label>
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary btn-sm">Terapkan Filter</button>
+                <button type="button" id="btn-reset-filter" class="btn btn-outline btn-sm">Reset</button>
+              </div>
+            </form>
+            <div id="filter-summary" class="result-badge">Belum ada filter khusus diterapkan.</div>
+          </div>
+
+          <!-- TAB: KUERI RADIUS -->
+          <div id="stab-radius" class="stab-panel">
+            <p class="hint">Hitung jarak nyata (meter) menggunakan PostGIS <code>ST_DWithin</code> &amp; <code>ST_Distance</code> pada EPSG:32749.</p>
+            <div class="control-form">
+              <div class="btn-row">
+                <button type="button" id="btn-pick-radius" class="btn btn-primary btn-sm">Aktifkan Klik Peta</button>
+                <button type="button" id="btn-geolocate" class="btn btn-secondary btn-sm">Lokasi Saya</button>
+              </div>
+              <label>Radius Pencarian (meter)
+                <div class="radius-presets">
+                  <button type="button" class="chip" data-radius="100">100 m</button>
+                  <button type="button" class="chip" data-radius="250">250 m</button>
+                  <button type="button" class="chip active" data-radius="500">500 m</button>
+                  <button type="button" class="chip" data-radius="1000">1000 m</button>
+                </div>
+                <input type="number" id="radius-input" min="25" max="3000" step="25" value="500">
+              </label>
+              <div class="btn-row">
+                <button type="button" id="btn-run-radius" class="btn btn-primary btn-sm">Cari dalam Radius</button>
+                <button type="button" id="btn-clear-radius" class="btn btn-outline btn-sm">Hapus Lingkaran</button>
+              </div>
+              <div id="radius-point-info" class="hint">Titik pusat: klik pada peta untuk memilih lokasi.</div>
+            </div>
+            <div id="radius-results" class="radius-results"></div>
+          </div>
+        </aside>
+
+        <div class="map-stage">
+          <div class="map-toolbar">
+            <button id="sidebar-open" class="btn btn-sm btn-secondary mobile-only">☰ Panel Peta</button>
+            <button id="btn-fit-klojen" class="btn btn-sm btn-outline">Fit Klojen</button>
+            <button id="btn-reset-map" class="btn btn-sm btn-outline">Reset Peta</button>
+            <span id="map-loading" class="loading-pill hidden">Memuat layer PostGIS…</span>
+            <span id="coord-readout" class="coord-pill">Lat: — , Lon: —</span>
+          </div>
+          <div id="main-map" class="leaflet-host" aria-label="Peta interaktif Kecamatan Klojen"></div>
+          <div id="map-legend" class="map-legend">
+            <div class="legend-title">Legenda Aktif</div>
+            <div id="legend-body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LOKASI REKOMENDASI -->
+    <section id="view-rekomendasi" class="view">
+      <div class="page-head">
+        <div>
+          <h2>15 Kandidat Lokasi Rekomendasi Titik Jemput (KND_01 – KND_15)</h2>
+          <p class="hint">Hasil seleksi zona kelas Tinggi stabil (0/10 perubahan pada sensitivitas OAT ±20%) dengan jarak minimum antar-kandidat. Status: <strong>Kandidat awal menunggu penilaian narasumber Tahap 12</strong>.</p>
+        </div>
+        <div class="rec-controls">
+          <input type="search" id="rec-search" placeholder="Cari kode, kelurahan, POI, jalan…">
+          <select id="rec-kel-filter"><option value="">Semua Kelurahan</option></select>
+        </div>
+      </div>
+      <div class="card table-wrap">
+        <table id="rec-table" class="data-table">
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Kelurahan</th>
+              <th>Skor C1–C5</th>
+              <th>S / V (WP-AHP)</th>
+              <th>Stabilitas</th>
+              <th>POI Terdekat</th>
+              <th>Jalan Terdekat</th>
+              <th>Koordinat (4326)</th>
+              <th>Status Validasi</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="rec-tbody"><tr><td colspan="10">Memuat 15 kandidat dari PostGIS…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. ANALISIS PENELITIAN -->
+    <section id="view-analisis" class="view">
+      <div class="page-head">
+        <div>
+          <h2>Dashboard Analisis Penelitian (Tahap 7 – 10)</h2>
+          <p class="hint">Seluruh angka, tabel, dan grafik diambil langsung dari API PostGIS dan artefak hasil komputasi terverifikasi.</p>
+        </div>
+        <span class="pill pill-warn" id="eval-status-pill">Evaluasi Lapangan: Status Sementara</span>
+      </div>
+
+      <div class="analysis-grid">
+        <div class="card">
+          <h3>A. Perbandingan Bobot AHP vs Entropy</h3>
+          <div id="an-weights-meta" class="hint"></div>
+          <div id="an-weights-bars" class="bar-chart"></div>
+          <div class="table-wrap"><table class="data-table compact" id="an-weights-table"></table></div>
+        </div>
+
+        <div class="card">
+          <h3>B. Ringkasan Weighted Product &amp; Sensitivitas</h3>
+          <div id="an-wp-summary"></div>
+          <div class="table-wrap"><table class="data-table compact" id="an-sens-table"></table></div>
+        </div>
+
+        <div class="card">
+          <h3>C. Autokorelasi Spasial (Global Moran's I &amp; LISA)</h3>
+          <div id="an-moran-summary"></div>
+          <div class="figure-row">
+            <figure>
+              <img src="/api/analysis/figures/tahap9/01-moran-scatterplot.png" alt="Moran Scatterplot WP-AHP" loading="lazy">
+              <figcaption>Moran Scatterplot (n = 87.421 sel valid)</figcaption>
+            </figure>
+            <figure>
+              <img src="/api/analysis/figures/tahap9/02-lisa-fdr-vs-raw.png" alt="Peta LISA FDR vs Raw" loading="lazy">
+              <figcaption>LISA Terkoreksi FDR (BH) vs Tanpa Koreksi</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>D. PCA 11 Kelurahan &amp; Perbandingan Klaster PC1 vs LISA</h3>
+          <div id="an-pca-summary"></div>
+          <div class="table-wrap"><table class="data-table compact" id="an-pca-table"></table></div>
+          <div class="figure-row">
+            <figure>
+              <img src="/api/analysis/figures/tahap9/03-pca-scree-variance.png" alt="PCA Scree Plot" loading="lazy">
+              <figcaption>Scree Plot &amp; Explained Variance</figcaption>
+            </figure>
+            <figure>
+              <img src="/api/analysis/figures/tahap9/05-pca-vs-lisa-kelurahan.png" alt="Perbandingan PCA vs LISA" loading="lazy">
+              <figcaption>Perbandingan Klaster PC1 vs Agregasi LISA</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="card full-span">
+          <h3>E. Evaluasi Akurasi Model (Tutupan Lahan RF/SVM + McNemar &amp; Weighted Product)</h3>
+          <div id="an-eval-summary"></div>
+          <div class="figure-row">
+            <figure>
+              <img src="/api/analysis/figures/tahap10/01-cm-landcover-rf-vs-svm.png" alt="Confusion Matrix RF vs SVM" loading="lazy">
+              <figcaption>Confusion Matrix Tutupan Lahan (Tier 1 n=15 &amp; Tier 2 n=19)</figcaption>
+            </figure>
+            <figure>
+              <img src="/api/analysis/figures/tahap10/02-cm-wp-ahp-vs-entropy.png" alt="Confusion Matrix WP-AHP vs WP-Entropy" loading="lazy">
+              <figcaption>Confusion Matrix Kesesuaian WP (n = 95 kandidat survei)</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MASUKAN MASYARAKAT -->
+    <section id="view-masukan" class="view">
+      <div class="page-head">
+        <div>
+          <h2>Formulir Masukan &amp; Pengaduan Lokasi Titik Jemput</h2>
+          <p class="hint">Masukan masyarakat disimpan ke PostGIS (<code>gis.masukan_masyarakat</code>, EPSG:32749) dengan status moderasi <em>menunggu_tinjauan</em> dan <strong>tidak otomatis mengubah bobot atau hasil WP penelitian</strong>.</p>
+        </div>
+      </div>
+      <div class="two-col-grid">
+        <div class="card">
+          <h3>1. Pilih Lokasi di Kecamatan Klojen</h3>
+          <p class="hint">Klik titik pada peta di bawah untuk menetapkan lokasi masukan (validasi batas Kecamatan Klojen otomatis melalui PostGIS).</p>
+          <div id="feedback-map" class="feedback-map"></div>
+          <div id="fb-coord-status" class="result-badge">Belum ada titik dipilih pada peta.</div>
+        </div>
+        <div class="card">
+          <h3>2. Isi Detail Masukan</h3>
+          <form id="feedback-form" class="control-form">
+            <label>Nama / Inisial (opsional, tidak dipublikasikan)
+              <input type="text" id="fb-nama" maxlength="80" placeholder="Kosongkan untuk Anonim">
+            </label>
+            <label>Kategori Masukan <span class="req">*</span>
+              <select id="fb-kategori" required>
+                <option value="">-- Pilih Kategori --</option>
+                <option value="Lokasi sulit diakses">Lokasi sulit diakses</option>
+                <option value="Lokasi terlalu ramai">Lokasi terlalu ramai</option>
+                <option value="Tidak tersedia ruang berhenti">Tidak tersedia ruang berhenti</option>
+                <option value="Lokasi kurang aman">Lokasi kurang aman</option>
+                <option value="Usulan titik jemput">Usulan titik jemput</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </label>
+            <label>Penilaian Kesesuaian Menurut Anda (opsional)
+              <select id="fb-penilaian">
+                <option value="">-- Tidak memilih --</option>
+                <option value="Rendah">Rendah</option>
+                <option value="Sedang">Sedang</option>
+                <option value="Tinggi">Tinggi</option>
+              </select>
+            </label>
+            <label>Deskripsi Kondisi Lapangan (10–1000 karakter) <span class="req">*</span>
+              <textarea id="fb-deskripsi" rows="4" minlength="10" maxlength="1000" required placeholder="Jelaskan kondisi akses, ruang berhenti, arus lalu lintas, atau usulan titik jemput…"></textarea>
+            </label>
+            <input type="hidden" id="fb-lat">
+            <input type="hidden" id="fb-lon">
+            <button type="submit" class="btn btn-primary">Kirim Masukan ke Database</button>
+          </form>
+          <div id="fb-submit-result" class="status-box hidden"></div>
+          <div class="divider"></div>
+          <h4>Ringkasan Agregat Masukan Tersimpan (Non-PII)</h4>
+          <div id="fb-summary-box" class="hint">Memuat ringkasan…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TENTANG PENELITIAN -->
+    <section id="view-tentang" class="view">
+      <div class="two-col-grid">
+        <div class="card">
+          <h2>Tentang Penelitian UAS SIG</h2>
+          <p><strong>Judul:</strong> Analisis Kesesuaian Lokasi Titik Jemput Transportasi Daring di Kecamatan Klojen, Kota Malang Menggunakan Metode AHP, Entropy, dan Weighted Product Berbasis Sistem Informasi Geografis.</p>
+          <p><strong>Tim Peneliti (Kelompok):</strong> Erai Bagusalim, Firman Fadilah Noor, Hafiz Fiqul Ahmad, Farah Aufa Huwaidah.</p>
+          <p><strong>Urutan Kriteria Baku:</strong></p>
+          <ul class="method-list">
+            <li><strong>C1</strong> — Jarak pusat aktivitas (POI OSM relevan)</li>
+            <li><strong>C2</strong> — Kepadatan penduduk (BPS/Dukcapil, agregat 11 kelurahan)</li>
+            <li><strong>C3</strong> — Aksesibilitas jalan (jaringan jalan bermotor OSM)</li>
+            <li><strong>C4</strong> — Kesesuaian tutupan lahan (Sentinel-2B L2A + GLCM 5×5 + SVM)</li>
+            <li><strong>C5</strong> — Jarak persimpangan jalan (fungsi jarak optimal non-monoton)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Arsitektur, Privasi &amp; Keterbatasan Metodologis</h3>
+          <ul class="method-list">
+            <li><strong>Arsitektur:</strong> Node.js + Express.js + PostgreSQL 17.12 / PostGIS 3.7.0 + Leaflet.js. Penyimpanan analisis pada EPSG:32749 (meter); pertukaran GeoJSON WebGIS pada EPSG:4326.</li>
+            <li><strong>Privasi Data:</strong> NIM mahasiswa, foto bukti survei mentah, data CSV privat, dan kredensial database tidak diekspos pada endpoint maupun direktori publik WebGIS.</li>
+            <li><strong>Status Validasi Sementara:</strong> Pemeriksaan konfirmasi foto manusia (0/101), GPS track perjalanan asli (0 file), dan penilaian 15 lokasi oleh narasumber (Tahap 12) masih berstatus menunggu penyelesaian.</li>
+            <li><strong>Disclaimer Keselamatan:</strong> Kelas kesesuaian tinggi maupun 15 kandidat lokasi merupakan rekomendasi spasial berbasis model, bukan izin resmi parkir/berhenti atau jaminan keselamatan lalu lintas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

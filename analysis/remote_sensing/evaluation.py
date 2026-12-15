@@ -31,35 +31,98 @@ CLASSES = [1, 2, 3]
 NAME_TO_CODE = {v.casefold(): k for k, v in CLASS_NAMES.items()}
 
 
-def compute_accuracy_metrics(y_true: list[int] | np.ndarray, y_pred: list[int] | np.ndarray, labels: list[int] = CLASSES) -> dict[str, Any]:
+def compute_accuracy_metrics(
+    y_true: list[int] | np.ndarray,
+    y_pred: list[int] | np.ndarray,
+    labels: list[int] = CLASSES,
+    label_names: dict[int, str] | None = None,
+    ordinal: bool = False,
+) -> dict[str, Any]:
     """Compute confusion matrix, OA, Cohen's Kappa, Producer's & User's Accuracy safely.
 
-    If a class has 0 actual samples, producer's accuracy is None ('tidak_dapat_diestimasi').
-    If a class has 0 predicted samples, user's accuracy is None ('tidak_dapat_diestimasi').
+    - Explicitly logs and reports any dropped observations whose true/pred code is outside `labels`.
+    - Handles empty datasets by returning None (tidak_dapat_diestimasi), never faking 0.0 or 1.0.
+    - If a class has 0 actual samples, producer's accuracy is None ('tidak_dapat_diestimasi_sampel_aktual_nol').
+    - If a class has 0 predicted samples, user's accuracy is None ('tidak_dapat_diestimasi_prediksi_nol').
     """
-    yt = np.asarray(y_true, dtype=np.int32)
-    yp = np.asarray(y_pred, dtype=np.int32)
-    if len(yt) != len(yp):
+    names_map = label_names or CLASS_NAMES
+    yt_raw = list(y_true)
+    yp_raw = list(y_pred)
+    if len(yt_raw) != len(yp_raw):
         raise ValueError('Panjang y_true dan y_pred tidak sama')
-    n = int(len(yt))
+
+    n_input = len(yt_raw)
     k = len(labels)
-    idx = {c: i for i, c in enumerate(labels)}
+    idx = {int(c): i for i, c in enumerate(labels)}
     cm = np.zeros((k, k), dtype=np.int64)
-    for t, p in zip(yt, yp):
-        if int(t) in idx and int(p) in idx:
-            cm[idx[int(t)], idx[int(p)]] += 1
+    dropped: list[dict[str, Any]] = []
+    valid_true: list[int] = []
+    valid_pred: list[int] = []
+
+    for pos, (t_raw, p_raw) in enumerate(zip(yt_raw, yp_raw)):
+        t_ok = t_raw is not None and not (isinstance(t_raw, float) and np.isnan(t_raw))
+        p_ok = p_raw is not None and not (isinstance(p_raw, float) and np.isnan(p_raw))
+        t_val = int(t_raw) if t_ok else None
+        p_val = int(p_raw) if p_ok else None
+        if t_val in idx and p_val in idx:
+            cm[idx[t_val], idx[p_val]] += 1
+            valid_true.append(t_val)
+            valid_pred.append(p_val)
+        else:
+            reasons = []
+            if t_val not in idx:
+                reasons.append(f'y_true={t_raw!r} di luar label valid {list(labels)}')
+            if p_val not in idx:
+                reasons.append(f'y_pred={p_raw!r} di luar label valid {list(labels)}')
+            dropped.append({'index': pos, 'y_true': t_raw, 'y_pred': p_raw, 'reason': '; '.join(reasons)})
 
     total = int(cm.sum())
-    oa = float(np.trace(cm) / total) if total > 0 else None
+    if total == 0:
+        per_class_empty: dict[str, Any] = {}
+        for c in labels:
+            per_class_empty[str(c)] = {
+                'class_name': names_map.get(c, str(c)),
+                'actual_count': 0,
+                'predicted_count': 0,
+                'correct_count': 0,
+                'producers_accuracy': None,
+                'producers_accuracy_status': 'tidak_dapat_diestimasi_dataset_kosong',
+                'users_accuracy': None,
+                'users_accuracy_status': 'tidak_dapat_diestimasi_dataset_kosong',
+                'precision': None,
+                'recall': None,
+                'f1_score': None,
+            }
+        return {
+            'status': 'tidak_dapat_diestimasi_dataset_kosong',
+            'n_input': n_input,
+            'n_observations': 0,
+            'n_dropped_invalid': len(dropped),
+            'dropped_records': dropped,
+            'labels': list(labels),
+            'confusion_matrix': cm.tolist(),
+            'overall_accuracy': None,
+            'cohen_kappa': None,
+            'weighted_kappa_quadratic': None if ordinal else None,
+            'per_class': per_class_empty,
+        }
 
-    # Cohen's Kappa
-    if total > 0:
-        row_sums = cm.sum(axis=1)
-        col_sums = cm.sum(axis=0)
-        pe = float(np.sum(row_sums * col_sums)) / (total * total)
-        kappa = float((oa - pe) / (1.0 - pe)) if (1.0 - pe) > 1e-12 else None
-    else:
-        kappa = None
+    oa = float(np.trace(cm) / total)
+    row_sums = cm.sum(axis=1)
+    col_sums = cm.sum(axis=0)
+    pe = float(np.sum(row_sums * col_sums)) / (total * total)
+    kappa = float((oa - pe) / (1.0 - pe)) if (1.0 - pe) > 1e-12 else None
+
+    weighted_kappa = None
+    if ordinal and k > 1:
+        w_mat = np.zeros((k, k), dtype=np.float64)
+        for i in range(k):
+            for j in range(k):
+                w_mat[i, j] = ((i - j) ** 2) / ((k - 1) ** 2)
+        expected = np.outer(row_sums, col_sums) / float(total)
+        denom_w = float(np.sum(w_mat * expected))
+        if denom_w > 1e-12:
+            weighted_kappa = float(1.0 - np.sum(w_mat * cm) / denom_w)
 
     per_class: dict[str, Any] = {}
     for i, c in enumerate(labels):
@@ -68,8 +131,9 @@ def compute_accuracy_metrics(y_true: list[int] | np.ndarray, y_pred: list[int] |
         diag = int(cm[i, i])
         pa = (diag / row_sum) if row_sum > 0 else None
         ua = (diag / col_sum) if col_sum > 0 else None
+        f1 = (2.0 * pa * ua / (pa + ua)) if (pa is not None and ua is not None and (pa + ua) > 0) else None
         per_class[str(c)] = {
-            'class_name': CLASS_NAMES.get(c, str(c)),
+            'class_name': names_map.get(c, str(c)),
             'actual_count': row_sum,
             'predicted_count': col_sum,
             'correct_count': diag,
@@ -77,28 +141,96 @@ def compute_accuracy_metrics(y_true: list[int] | np.ndarray, y_pred: list[int] |
             'producers_accuracy_status': 'terestimasi' if pa is not None else 'tidak_dapat_diestimasi_sampel_aktual_nol',
             'users_accuracy': round(ua, 4) if ua is not None else None,
             'users_accuracy_status': 'terestimasi' if ua is not None else 'tidak_dapat_diestimasi_prediksi_nol',
+            'precision': round(ua, 4) if ua is not None else None,
+            'recall': round(pa, 4) if pa is not None else None,
+            'f1_score': round(f1, 4) if f1 is not None else None,
         }
 
-    return {
+    out = {
+        'status': 'terestimasi',
+        'n_input': n_input,
         'n_observations': total,
-        'labels': labels,
+        'n_dropped_invalid': len(dropped),
+        'dropped_records': dropped,
+        'labels': list(labels),
         'confusion_matrix': cm.tolist(),
-        'overall_accuracy': round(oa, 4) if oa is not None else None,
+        'overall_accuracy': round(oa, 4),
         'cohen_kappa': round(kappa, 4) if kappa is not None else None,
         'per_class': per_class,
     }
+    if ordinal:
+        out['weighted_kappa_quadratic'] = round(weighted_kappa, 4) if weighted_kappa is not None else None
+    return out
 
 
-def compute_mcnemar_test(y_true: list[int] | np.ndarray, pred_a: list[int] | np.ndarray, pred_b: list[int] | np.ndarray) -> dict[str, Any]:
-    """Compute McNemar paired test (correct/incorrect pairs on identical observations).
+def compute_mcnemar_test(
+    y_true: list[int] | np.ndarray,
+    pred_a: list[int] | np.ndarray,
+    pred_b: list[int] | np.ndarray,
+    labels: list[int] | None = None,
+) -> dict[str, Any]:
+    """Compute McNemar paired test on identical valid observations.
 
-    Automatically recommends exact binomial McNemar when discordant pairs (n01 + n10) < 25.
+    - When `labels` is provided, filters observations so y_true, pred_a, and pred_b are all in `labels`,
+      explicitly logging dropped records so sample count matches confusion matrix identically.
+    - When valid observation count is 0, returns None (tidak_dapat_diestimasi_dataset_kosong) instead of 0/1.
+    - Recommends exact two-sided binomial McNemar when discordant pairs (n01 + n10) < 25.
     """
-    yt = np.asarray(y_true, dtype=np.int32)
-    pa = np.asarray(pred_a, dtype=np.int32)
-    pb = np.asarray(pred_b, dtype=np.int32)
-    if not (len(yt) == len(pa) == len(pb)):
+    yt_raw = list(y_true)
+    pa_raw = list(pred_a)
+    pb_raw = list(pred_b)
+    if not (len(yt_raw) == len(pa_raw) == len(pb_raw)):
         raise ValueError('Panjang observasi harus identik untuk kedua classifier')
+
+    n_input = len(yt_raw)
+    valid_set = set(int(c) for c in labels) if labels is not None else None
+    dropped: list[dict[str, Any]] = []
+    yt_v: list[int] = []
+    pa_v: list[int] = []
+    pb_v: list[int] = []
+
+    for pos, (t_r, a_r, b_r) in enumerate(zip(yt_raw, pa_raw, pb_raw)):
+        ok_types = all(
+            v is not None and not (isinstance(v, float) and np.isnan(v))
+            for v in (t_r, a_r, b_r)
+        )
+        if not ok_types:
+            dropped.append({'index': pos, 'y_true': t_r, 'pred_a': a_r, 'pred_b': b_r, 'reason': 'nilai None/NaN'})
+            continue
+        ti, ai, bi = int(t_r), int(a_r), int(b_r)
+        if valid_set is not None and not (ti in valid_set and ai in valid_set and bi in valid_set):
+            dropped.append({
+                'index': pos,
+                'y_true': ti,
+                'pred_a': ai,
+                'pred_b': bi,
+                'reason': f'kode di luar label valid {sorted(valid_set)}',
+            })
+            continue
+        yt_v.append(ti)
+        pa_v.append(ai)
+        pb_v.append(bi)
+
+    n_valid = len(yt_v)
+    if n_valid == 0:
+        return {
+            'status': 'tidak_dapat_diestimasi_dataset_kosong',
+            'n_input': n_input,
+            'n_observations': 0,
+            'n_dropped_invalid': len(dropped),
+            'dropped_records': dropped,
+            'table_2x2': {'both_correct_n11': 0, 'only_a_correct_n10': 0, 'only_b_correct_n01': 0, 'both_wrong_n00': 0},
+            'discordant_pairs': 0,
+            'exact_binomial_p': None,
+            'chi2_continuity_corrected': None,
+            'asymptotic_p': None,
+            'recommended_method': None,
+            'recommended_p': None,
+        }
+
+    yt = np.asarray(yt_v, dtype=np.int32)
+    pa = np.asarray(pa_v, dtype=np.int32)
+    pb = np.asarray(pb_v, dtype=np.int32)
 
     a_ok = pa == yt
     b_ok = pb == yt
@@ -120,7 +252,11 @@ def compute_mcnemar_test(y_true: list[int] | np.ndarray, pred_a: list[int] | np.
 
     method_rec = 'exact_binomial' if disc < 25 else 'asymptotic_chi2_continuity_corrected'
     return {
-        'n_observations': int(len(yt)),
+        'status': 'terestimasi',
+        'n_input': n_input,
+        'n_observations': n_valid,
+        'n_dropped_invalid': len(dropped),
+        'dropped_records': dropped,
         'table_2x2': {'both_correct_n11': n11, 'only_a_correct_n10': n10, 'only_b_correct_n01': n01, 'both_wrong_n00': n00},
         'discordant_pairs': disc,
         'exact_binomial_p': round(exact_p, 6),

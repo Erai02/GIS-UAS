@@ -37,6 +37,13 @@ Dokumen ini memisahkan secara jelas: (1) artikel acuan dosen dari `gis_smt7 sali
 22. **Transportation Research Board (TRB)** (2014). *Access Management Manual* (2nd ed.). Washington, DC: National Academies of Sciences, Engineering, and Medicine. *(Dasar hierarki akses koridor C3 & area fungsional persimpangan C5.)*
 23. **Wang, M., & Mu, L.** (2018). Spatial disparities of Uber accessibility: An exploratory analysis in Atlanta, USA. *Computers, Environment and Urban Systems*, 67, 169–175. https://doi.org/10.1016/j.compenvurbsys.2017.09.003 *(Hubungan kepadatan penduduk & aksesibilitas layanan ride-hailing untuk C2.)*
 24. **Zha, Y., Gao, J., & Ni, S.** (2003). Use of normalized difference built-up index in automatically mapping urban areas from TM imagery. *International Journal of Remote Sensing*, 24(3), 583–594. https://doi.org/10.1080/01431160304987 *(Rumus NDBI berbasis SWIR1–NIR Tahap 5.)*
+25. **Moran, P. A. P.** (1950). Notes on continuous stochastic phenomena. *Biometrika*, 37(1/2), 17–23. https://doi.org/10.1093/biomet/37.1-2.17 *(Formulasi Global Moran's I Tahap 9.)*
+26. **Cliff, A. D., & Ord, J. K.** (1981). *Spatial Processes: Models & Applications*. London: Pion. *(Variansi analitis randomization & normality Global Moran's I Tahap 9.)*
+27. **Anselin, L.** (1995). Local Indicators of Spatial Association—LISA. *Geographical Analysis*, 27(2), 93–115. https://doi.org/10.1111/j.1538-4632.1995.tb00338.x *(Local Moran's I, conditional permutation, dan klasifikasi kuadran HH/LL/HL/LH Tahap 9.)*
+28. **Benjamini, Y., & Hochberg, Y.** (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. *Journal of the Royal Statistical Society: Series B (Methodological)*, 57(1), 289–300. https://doi.org/10.1111/j.2517-6161.1995.tb02031.x *(Koreksi pengujian berganda FDR pada 87.421 sel LISA Tahap 9.)*
+29. **Cohen, J.** (1960). A coefficient of agreement for nominal scales. *Educational and Psychological Measurement*, 20(1), 37–46. https://doi.org/10.1177/001316446002000104 *(Cohen's Kappa pada Confusion Matrix Tahap 10.)*
+30. **Cohen, J.** (1968). Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit. *Psychological Bulletin*, 70(4), 213–220. https://doi.org/10.1037/h0026256 *(Quadratic Weighted Kappa tambahan untuk evaluasi ordinal WP Tahap 10.)*
+31. **McNemar, Q.** (1947). Note on the sampling error of the difference between correlated proportions or percentages. *Psychometrika*, 12(2), 153–157. https://doi.org/10.1007/BF02295996 *(Uji McNemar berpasangan RF vs SVM dan WP-AHP vs WP-Entropy Tahap 10.)*
 
 ---
 

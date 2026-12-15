@@ -1,9 +1,17 @@
 {
   "name": "uas-sig-klojen-web",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Dependensi WebGIS titik jemput Klojen; belum ada server proyek.",
-  "engines": { "node": ">=22" },
+  "description": "Aplikasi WebGIS Kesesuaian Lokasi Titik Jemput Transportasi Daring Kecamatan Klojen (Express + PostGIS + Leaflet).",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "dev": "node --watch server.cjs",
+    "test": "node --test tests/api.test.cjs",
+    "smoke": "node smoke-db.cjs --live"
+  },
   "dependencies": {
     "dotenv": "^17.0.0",
     "express": "^5.1.0",
