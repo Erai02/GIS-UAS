@@ -1,0 +1,5 @@
+# Keputusan dan batas Tahap 4
+
+Pedoman primer: `gis_smt7 salinan.pdf`, hlm. 1–4. Ketua melaporkan bahwa dosen melonggarkan penggunaan AI untuk mempercepat pekerjaan teknis. Ini keterangan ketua, bukan surat persetujuan terverifikasi dan bukan pembebasan syarat bukti, CR, kuota, perhitungan manual atau deklarasi AI. Simpan konfirmasi dosen mengenai cakupan dan penerimaan hasil. Pemeriksaan visual Desktop dan koneksi HeidiSQL Tahap 3 dilaporkan oleh ketua; uji otomatis Tahap 4 terpisah.
+
+Ruang kerja asisten: pemrosesan ekspor asli, validasi, kode, pengujian, arsip privat dan ringkasan hasil. Contoh prompt aktual untuk deklarasi: “Jangan mengubah jawaban narasumber untuk memperbaiki CR.” Alat: Hermes Agent / GPT. Mahasiswa memeriksa hasil, menunjukkan bukti asli dan melakukan pekerjaan individual sendiri. Tidak ada imputasi koordinat, tanda tangan, tulisan tangan, persetujuan, respons, track, hasil klasifikasi atau keputusan dosen. Angka pemeriksaan awal bukan input pengganti CSV. Berkas beridentitas, salinan DB, QGZ dan keluaran per titik tetap privat. Tidak ada push otomatis.

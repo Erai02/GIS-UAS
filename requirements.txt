@@ -17,3 +17,5 @@ SQLAlchemy>=2,<3
 GeoAlchemy2>=0.15,<1
 python-dotenv>=1,<2
 openpyxl>=3.1,<4
+Pillow>=10,<14
+pyogrio>=0.9,<1
