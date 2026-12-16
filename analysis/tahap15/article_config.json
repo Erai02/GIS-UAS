@@ -7,9 +7,15 @@
     {"name": "Hafiz Fiqul Ahmad", "affil_num": "1", "corresponding": false},
     {"name": "Farah Aufa Huwaidah", "affil_num": "1", "corresponding": false}
   ],
-  "affiliation_confirmed": false,
-  "affiliation_line": "1[Program Studi, Fakultas, Universitas — lengkapi sebelum pengumpulan akhir], Kota Malang, Indonesia",
-  "corresponding_email": "[email.korespondensi@institusi.ac.id — lengkapi sebelum pengumpulan akhir]",
+  "affiliation_confirmed": true,
+  "affiliation_line": "Program Studi Teknik Informatika Fakultas Sains dan Teknologi Universitas Islam Negeri Maulana Malik Ibrahim Malang, Kota Malang, Indonesia",
+  "author_emails": [
+    "240605110088@student.uin-malang.ac.id",
+    "240605110083@student.uin-malang.ac.id",
+    "240605110153@student.uin-malang.ac.id",
+    "240605110197@student.uin-malang.ac.id"
+  ],
+  "corresponding_email": "240605110088@student.uin-malang.ac.id",
   "journal_template": "Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi — SINTA 2, IAII, official template 2024)",
   "running_header_left": "Bagusalim et al.",
   "running_header_right": "Draf Artikel Ilmiah UAS SIG 2026 (Template Jurnal RESTI)",

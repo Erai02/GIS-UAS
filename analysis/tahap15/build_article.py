@@ -461,14 +461,29 @@ def build_article_docx(m: dict[str, Any], flowchart_png: Path) -> tuple[Path, li
         r_sup.font.superscript = True
         r_sup.font.size = Pt(8)
 
-    # Affiliation & Corresponding Email (RESTI: 9 pt)
+    # Affiliation, Author Academic Emails, & Corresponding Email (RESTI: 8.5–9 pt)
     afp = doc.add_paragraph()
     afp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    afp.paragraph_format.space_after = Pt(6)
-    r_af = afp.add_run(cfg['affiliation_line'] + '\n')
+    afp.paragraph_format.space_before = Pt(0)
+    afp.paragraph_format.space_after = Pt(5)
+    afp.paragraph_format.line_spacing = 1.05
+    affil_text = str(cfg['affiliation_line']).strip()
+    if affil_text and not affil_text[0].isdigit():
+        r_afnum = afp.add_run('1')
+        r_afnum.font.superscript = True
+        r_afnum.font.size = Pt(7.5)
+    r_af = afp.add_run(affil_text + '\n')
     r_af.font.size = Pt(9)
+
+    author_emails = [str(e).strip() for e in (cfg.get('author_emails') or []) if str(e).strip()]
+    if author_emails:
+        # Format 2 emails per line to keep centered lines comfortably inside A4 margins
+        email_lines = [', '.join(author_emails[i:i + 2]) for i in range(0, len(author_emails), 2)]
+        r_aem = afp.add_run('\n'.join(email_lines) + '\n')
+        r_aem.font.size = Pt(8.5)
+
     r_em = afp.add_run(f"*Corresponding author: {cfg['corresponding_email']}")
-    r_em.font.size = Pt(9)
+    r_em.font.size = Pt(8.5)
     r_em.italic = True
 
     # Concise Abstract (<= 220 words, clean single-column top block per RESTI)
@@ -902,7 +917,7 @@ def build_article_docx(m: dict[str, Any], flowchart_png: Path) -> tuple[Path, li
         font_pt=7.5,
     )
 
-    _add_figure_resti(doc, ROOT / 'evidence/tahap10/01-cm-landcover-rf-vs-svm.png', 'Gambar 5. Confusion Matrix Uji Lapangan Sementara Klasifikasi Tutupan Lahan RF vs SVM (Tier 1 n=15 & Tier 2 n=19).', width_cm=13.5)
+    _add_figure_resti(doc, ROOT / 'evidence/tahap10/01-cm-landcover-rf-vs-svm.png', 'Gambar 5. Confusion Matrix Uji Lapangan Sementara Klasifikasi Tutupan Lahan RF vs SVM (Tier 1 n=15 & Tier 2 n=19).', width_cm=12.5)
 
     # Back to 2 columns for WebGIS + 4-Member Individual Experiments + Limitations + Conclusion
     _switch_section(doc, num_cols=2)
@@ -981,7 +996,7 @@ def build_article_docx(m: dict[str, Any], flowchart_png: Path) -> tuple[Path, li
         rp.paragraph_format.left_indent = Cm(0.55)
         rp.paragraph_format.first_line_indent = Cm(-0.55)
         rp.paragraph_format.space_before = Pt(0)
-        rp.paragraph_format.space_after = Pt(1.4)
+        rp.paragraph_format.space_after = Pt(0.8)
         rp.paragraph_format.line_spacing = 1.00
         rn = rp.add_run(f'[{num}] ')
         rn.bold = True
@@ -1031,6 +1046,9 @@ def main() -> None:
         'pdf_export_engine': 'Microsoft Word 16.0 COM ExportAsFixedFormat (100% identik dengan DOCX, ZERO browser header/footer)',
         'status': m['cfg_art']['draft_status_label'],
         'affiliation_confirmed': m['cfg_art']['affiliation_confirmed'],
+        'author_emails_count': len([e for e in (m['cfg_art'].get('author_emails') or []) if str(e).strip()]),
+        'corresponding_author': next((a['name'] for a in m['cfg_art']['authors'] if a.get('corresponding')), ''),
+        'corresponding_email': m['cfg_art']['corresponding_email'],
         'docx': docx_p.relative_to(ROOT).as_posix(),
         'docx_bytes': docx_p.stat().st_size,
         'pdf': pdf_p.relative_to(ROOT).as_posix(),
