@@ -25,7 +25,6 @@
       lisaMode: 'fdr_bh',
       lisaCluster: '',
       poiKat: '',
-      candStatus: '',
     },
     radiusMode: false,
     radiusPoint: null,
@@ -56,10 +55,7 @@
   function formatStatusLabel(code) {
     const raw = String(code ?? '').trim();
     const map = {
-      kandidat_awal_menunggu_penilaian_narasumber_tahap12: 'Kandidat awal — Menunggu validasi narasumber',
-      tervalidasi_layak_narasumber: 'Tervalidasi layak oleh narasumber',
-      layak_dengan_catatan_narasumber: 'Layak dengan catatan narasumber',
-      perlu_peninjauan_ulang_lapangan: 'Perlu peninjauan ulang lapangan',
+      kandidat_awal_menunggu_penilaian_narasumber_tahap12: 'Kandidat hasil model WP-AHP',
       menunggu_tinjauan: 'Menunggu tinjauan',
       ditinjau: 'Sedang ditinjau',
       diterima: 'Diterima',
@@ -142,7 +138,7 @@
         { label: 'Pengiriman Survei', value: `${s.jumlah_pengiriman_survei}`, sub: `${s.jumlah_survei_disahkan_manusia}/101 disahkan manusia` },
         { label: 'Luas Rasterisasi', value: `${s.luas_rasterisasi_ha} ha`, sub: '87.421 piksel valid (10 m)' },
         { label: 'Luas Kelas Tinggi', value: `${s.luas_kelas_tinggi_ha} ha`, sub: `${s.persentase_kelas_tinggi}% wilayah (WP-AHP)` },
-        { label: 'Kandidat Rekomendasi', value: s.jumlah_kandidat_rekomendasi, sub: 'KND_01 – KND_15 (menunggu Tahap 12)' },
+        { label: 'Kandidat Rekomendasi', value: s.jumlah_kandidat_rekomendasi, sub: 'KND_01 – KND_15 (zona Tinggi stabil 0/10)' },
         { label: 'Stabilitas Sensitivitas', value: `${s.stabilitas_sensitivitas_pct ?? '—'}%`, sub: `Zona Tinggi stabil: ${s.zona_tinggi_stabil_ha ?? '—'} ha` },
         { label: "Global Moran's I", value: s.global_moran_i ?? '—', sub: `p_perm = ${s.global_moran_p_perm ?? '—'} (Queen)` },
         { label: 'LISA Signifikan (FDR)', value: `${s.lisa_fdr_signifikan_pct ?? '—'}%`, sub: `PCA PC1+PC2: ${s.pca_pc1_pc2_cum_pct ?? '—'}%` },
@@ -290,7 +286,7 @@
         const q = new URLSearchParams({ kelurahan: f.kelurahan });
         url = `/api/layers/pca?${q}`;
       } else if (id === 'recommendations') {
-        const q = new URLSearchParams({ kelurahan: f.kelurahan, status: f.candStatus });
+        const q = new URLSearchParams({ kelurahan: f.kelurahan });
         url = `/api/recommendations?${q}`;
       } else if (id === 'population') url = '/api/layers/population';
       else if (id === 'landcover') url = '/api/layers/landcover';
@@ -362,7 +358,6 @@
               ['POI Terdekat', p.poi_terdekat],
               ['Jalan Terdekat', p.jalan_terdekat],
               ['Sensitivitas', p.status_sensitivitas],
-              ['Status Validasi', formatStatusLabel(p.status_validasi)],
               ['Koordinat', `${p.lat}, ${p.lon}`],
             ], true));
           } else if (id === 'suitability') {
@@ -605,7 +600,7 @@
   async function resetFilters() {
     document.getElementById('filter-form').reset();
     syncMethodFilterUI();
-    state.filter = { method: 'ahp', kelurahan: '', kelas: '', sensitivitas: '', lisaMode: 'fdr_bh', lisaCluster: '', poiKat: '', candStatus: '' };
+    state.filter = { method: 'ahp', kelurahan: '', kelas: '', sensitivitas: '', lisaMode: 'fdr_bh', lisaCluster: '', poiKat: '' };
     const toReload = ['suitability', 'recommendations', 'sensitivity', 'lisa', 'pca', 'poi'].filter((id) => state.activeLayers.has(id));
     await Promise.all(toReload.map((id) => loadLayer(id)));
     document.getElementById('filter-summary').textContent = 'Filter direset ke konfigurasi awal (WP-AHP semua kelurahan).';
@@ -622,7 +617,6 @@
     state.filter.lisaMode = document.getElementById('f-lisa-mode').value;
     state.filter.lisaCluster = document.getElementById('f-lisa-cluster').value;
     state.filter.poiKat = document.getElementById('f-poi-kat').value;
-    state.filter.candStatus = document.getElementById('f-cand-status').value;
 
     const toReload = ['suitability', 'recommendations', 'sensitivity', 'lisa', 'pca', 'poi'].filter((id) => state.activeLayers.has(id));
     const results = await Promise.all(toReload.map((id) => loadLayer(id)));
@@ -761,23 +755,22 @@
 
     const tbody = document.getElementById('rec-tbody');
     if (!rows.length) {
-      tbody.innerHTML = '<tr><td colspan="10">Tidak ada kandidat sesuai pencarian.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="9">Tidak ada kandidat sesuai pencarian.</td></tr>';
       return;
     }
     tbody.innerHTML = rows.map((r) => {
       const gmUrl = `https://www.google.com/maps?q=${encodeURIComponent(`${r.lat},${r.lon}`)}`;
       return `
         <tr>
-          <td><strong>${esc(r.kode_lokasi)}</strong><div class="hint">#${esc(r.rank_kandidat)}</div></td>
+          <td class="col-nowrap"><strong>${esc(r.kode_lokasi)}</strong><div class="hint">#${esc(r.rank_kandidat)}</div></td>
           <td>${esc(r.kelurahan)}</td>
-          <td>${esc(`${r.c1_skor}, ${r.c2_skor}, ${r.c3_skor}, ${r.c4_skor}, ${r.c5_skor}`)}</td>
-          <td>S=${esc(r.wp_ahp_s)}<br><span class="hint">V=${esc(Number(r.wp_ahp_v).toExponential(3))}</span></td>
-          <td><span class="pill pill-high">${esc(r.status_sensitivitas)}</span></td>
+          <td class="col-nowrap">${esc(`${r.c1_skor}, ${r.c2_skor}, ${r.c3_skor}, ${r.c4_skor}, ${r.c5_skor}`)}</td>
+          <td class="col-nowrap">S=${esc(r.wp_ahp_s)}<br><span class="hint">V=${esc(Number(r.wp_ahp_v).toExponential(3))}</span></td>
+          <td class="col-nowrap"><span class="pill pill-high">${esc(r.status_sensitivitas)}</span></td>
           <td>${esc(r.poi_terdekat)}</td>
           <td>${esc(r.jalan_terdekat)}</td>
-          <td><code>${esc(r.lat)}, ${esc(r.lon)}</code></td>
-          <td><span class="pill ${r.status_validasi === 'tervalidasi_layak_narasumber' ? 'pill-high' : 'pill-warn'}">${esc(formatStatusLabel(r.status_validasi))}</span></td>
-          <td>
+          <td class="col-nowrap"><code>${esc(r.lat)}, ${esc(r.lon)}</code></td>
+          <td class="col-actions">
             <div class="btn-row">
               <button class="btn btn-sm btn-primary" data-focus-knd="${esc(r.kode_lokasi)}" data-lat="${esc(r.lat)}" data-lon="${esc(r.lon)}">Lihat Peta</button>
               <a class="btn btn-sm btn-outline" href="${gmUrl}" target="_blank" rel="noopener noreferrer">Google Maps</a>

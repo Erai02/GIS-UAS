@@ -72,11 +72,18 @@ test('GeoJSON layer endpoints return valid EPSG:4326 FeatureCollections with lon
   }
 
   // Verify lon, lat coordinate ordering on recommendations (Malang lon ~112.6, lat ~-7.97)
+  const recList = await (await fetch(`${baseUrl}/api/recommendations`)).json();
+  assert.equal(recList.features.length, 15);
+  assert.equal(/menunggu.*tahap\s*12|menunggu.*validasi.*narasumber/i.test(recList.disclaimer || ''), false);
+  assert.ok(/model spasial/i.test(recList.disclaimer || ''));
+
   const rec = await (await fetch(`${baseUrl}/api/recommendations/KND_01`)).json();
   assert.equal(rec.ok, true);
   const [lon, lat] = rec.feature.geometry.coordinates;
   assert.ok(lon > 112.5 && lon < 112.7, `Unexpected lon: ${lon}`);
   assert.ok(lat < -7.9 && lat > -8.05, `Unexpected lat: ${lat}`);
+  assert.ok(rec.feature.properties.wp_ahp_s > 0 && rec.feature.properties.wp_ahp_v > 0);
+  assert.ok(rec.feature.properties.poi_terdekat && rec.feature.properties.jalan_terdekat);
 });
 
 test('Combined PostGIS attribute filters actually filter returned features', async () => {

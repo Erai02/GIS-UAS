@@ -156,12 +156,6 @@
                   <option value="">Semua Kategori POI</option>
                 </select>
               </label>
-              <label>Status Kandidat Lokasi
-                <select id="f-cand-status">
-                  <option value="">Semua Status Kandidat</option>
-                  <option value="kandidat_awal_menunggu_penilaian_narasumber_tahap12">Menunggu penilaian narasumber</option>
-                </select>
-              </label>
               <div class="btn-row">
                 <button type="submit" class="btn btn-primary btn-sm">Terapkan Filter</button>
                 <button type="button" id="btn-reset-filter" class="btn btn-outline btn-sm">Reset</button>
@@ -219,7 +213,7 @@
       <div class="page-head">
         <div>
           <h2>15 Kandidat Lokasi Rekomendasi Titik Jemput (KND_01 – KND_15)</h2>
-          <p class="hint">Hasil seleksi zona kelas Tinggi stabil (0/10 perubahan pada sensitivitas OAT ±20%) dengan jarak minimum antar-kandidat. Status: <strong>Kandidat awal menunggu penilaian narasumber Tahap 12</strong>.</p>
+          <p class="hint">Hasil seleksi zona kelas Tinggi stabil (0/10 perubahan pada sensitivitas OAT ±20%) dengan jarak minimum antar-kandidat. <strong>Seluruh lokasi merupakan rekomendasi hasil model spasial WP-AHP, bukan penetapan resmi titik berhenti.</strong></p>
         </div>
         <div class="rec-controls">
           <input type="search" id="rec-search" placeholder="Cari kode, kelurahan, POI, jalan…">
@@ -238,11 +232,10 @@
               <th>POI Terdekat</th>
               <th>Jalan Terdekat</th>
               <th>Koordinat (4326)</th>
-              <th>Status Validasi</th>
               <th>Aksi</th>
             </tr>
           </thead>
-          <tbody id="rec-tbody"><tr><td colspan="10">Memuat 15 kandidat dari PostGIS…</td></tr></tbody>
+          <tbody id="rec-tbody"><tr><td colspan="9">Memuat 15 kandidat dari PostGIS…</td></tr></tbody>
         </table>
       </div>
     </section>
@@ -395,7 +388,7 @@
           <ul class="method-list">
             <li><strong>Arsitektur:</strong> Node.js + Express.js + PostgreSQL 17.12 / PostGIS 3.7.0 + Leaflet.js. Penyimpanan analisis pada EPSG:32749 (meter); pertukaran GeoJSON WebGIS pada EPSG:4326.</li>
             <li><strong>Privasi Data:</strong> NIM mahasiswa, foto bukti survei mentah, data CSV privat, dan kredensial database tidak diekspos pada endpoint maupun direktori publik WebGIS.</li>
-            <li><strong>Status Validasi Sementara:</strong> Pemeriksaan konfirmasi foto manusia (0/101), GPS track perjalanan asli (0 file), dan penilaian 15 lokasi oleh narasumber (Tahap 12) masih berstatus menunggu penyelesaian.</li>
+            <li><strong>Keterbatasan Validasi Lapangan &amp; Narasumber:</strong> Konfirmasi manual foto survei lapangan (0/101) dan GPS track perjalanan asli (0 file) belum diselesaikan sehingga evaluasi lapangan berstatus sementara. Validasi tambahan terhadap 15 lokasi rekomendasi oleh narasumber (Tahap 12) <strong>tidak dilakukan</strong> berdasarkan keputusan tim penelitian; seluruh 15 lokasi disajikan murni sebagai rekomendasi hasil model spasial WP-AHP.</li>
             <li><strong>Disclaimer Keselamatan:</strong> Kelas kesesuaian tinggi maupun 15 kandidat lokasi merupakan rekomendasi spasial berbasis model, bukan izin resmi parkir/berhenti atau jaminan keselamatan lalu lintas.</li>
           </ul>
         </div>

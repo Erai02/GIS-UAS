@@ -165,11 +165,12 @@ class DataService {
       persentase_kelas_tinggi: pctTinggi,
       jumlah_kandidat_rekomendasi: s.jumlah_kandidat_rekomendasi,
       validasi_narasumber_tahap12: {
+        dilakukan: false,
         jumlah_narasumber: val.jumlah_narasumber_t12,
         jumlah_penilaian: val.jumlah_penilaian_t12,
         status: val.jumlah_narasumber_t12 > 0
           ? `Tersedia penilaian dari ${val.jumlah_narasumber_t12} narasumber`
-          : 'Menunggu jawaban narasumber Tahap 12 (0 penilaian)',
+          : 'Tidak dilakukan (keputusan tim penelitian; 15 lokasi disajikan sebagai hasil model spasial WP-AHP)',
       },
       stabilitas_sensitivitas_pct: sens?.aggregate_frequency?.never_changed_pct ?? null,
       zona_tinggi_stabil_ha: sens?.aggregate_frequency?.stable_high_area_ha ?? null,
@@ -616,7 +617,7 @@ class DataService {
 
     return toFeatureCollection(rows, {
       layer: 'wp_kandidat_15_lokasi',
-      disclaimer: 'Kandidat awal model WP-AHP menunggu penilaian narasumber Tahap 12; bukan penetapan titik berhenti resmi.',
+      disclaimer: 'Rekomendasi hasil model spasial WP-AHP (zona Tinggi stabil); bukan penetapan resmi titik berhenti atau jaminan keselamatan lalu lintas.',
     });
   }
 

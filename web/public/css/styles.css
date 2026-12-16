@@ -388,6 +388,9 @@ html, body {
 .data-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
 .data-table th, .data-table td { padding: 0.55rem 0.65rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
 .data-table th { background: #f8fafc; font-weight: 700; color: #334155; white-space: nowrap; }
+.data-table td.col-nowrap { white-space: nowrap; }
+.data-table td.col-actions { white-space: nowrap; }
+.data-table td.col-actions .btn-row { margin-top: 0; flex-wrap: nowrap; }
 .data-table.compact th, .data-table.compact td { padding: 0.38rem 0.5rem; font-size: 0.79rem; }
 
 /* Analysis Dashboard */
