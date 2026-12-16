@@ -3,7 +3,7 @@ setlocal EnableExtensions
 cd /d "%~dp0"
 
 echo ====================================================================
-echo  WEBGIS KECAMATAN KLOJEN — LAUNCHER SERVER (NODE.JS + POSTGIS)
+echo  WEBGIS KECAMATAN KLOJEN - LAUNCHER SERVER (NODE.JS + POSTGIS)
 echo ====================================================================
 
 where node >nul 2>nul
