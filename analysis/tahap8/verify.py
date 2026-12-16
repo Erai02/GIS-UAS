@@ -7,15 +7,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'database'))
-from tahap3 import DB, READ_ONLY, config, native  # noqa: E402
+from tahap3 import READ_ONLY, config, native  # noqa: E402
+from pg_env import resolve_pg_bin  # noqa: E402
 
 
 def verify_all() -> dict:
+    cfg = config()
     native(
         'psql',
-        ['-X', '-w', '-v', 'ON_ERROR_STOP=1', '-d', DB, '-f', ROOT / 'database/verify_tahap8.sql'],
-        dict(config(), PGOPTIONS=READ_ONLY),
-        ROOT / 'data/local-pg/pgsql/bin',
+        ['-X', '-w', '-v', 'ON_ERROR_STOP=1', '-d', cfg['PGDATABASE'], '-f', ROOT / 'database/verify_tahap8.sql'],
+        dict(cfg, PGOPTIONS=READ_ONLY),
+        resolve_pg_bin(root=ROOT),
         stdout=subprocess.DEVNULL,
     )
     required = [

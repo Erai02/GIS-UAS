@@ -1,0 +1,335 @@
+{
+  "package_name": "UAS_GIS_Full_Portable.zip",
+  "package_version": "16.2.0",
+  "generated_utc": "2026-12-16T04:28:22.161798+00:00",
+  "python_lock": "requirements-lock.txt",
+  "runtime_versions": {
+    "python": "3.11.9",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.4.6",
+    "joblib": "1.6.0"
+  },
+  "total_files_in_portable_zip": 1084,
+  "critical_artifacts": [
+    {
+      "path": "data/processed/boundary-klojen.gpkg",
+      "size_bytes": 172032,
+      "sha256": "34dcd7beab791862766a84f2bc75b52eba7259b61c43bbc7ac258c0b806c1930",
+      "artifact_type": "processed_gis_data",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/boundary-kota-malang.gpkg",
+      "size_bytes": 192512,
+      "sha256": "32a512375197f8f74cd04b288adfee58ddba36a8dc7239c8b2da25d0afcc966a",
+      "artifact_type": "processed_gis_data",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/feature-stack/feature_stack_w5_10m.tif",
+      "size_bytes": 9442393,
+      "sha256": "cde8a6d9472899bbf1d472589c092c0c4b8accce652fe952d3e5323ffaaf8d93",
+      "artifact_type": "ml_dataset",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/feature-stack/feature_stack_w5_manifest.json",
+      "size_bytes": 17916,
+      "sha256": "84424827bce45e11a6ca86fdbbeaabde2727863fa95a9720df2d08c45206cd22",
+      "artifact_type": "ml_dataset",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/feature-stack/feature_stack_w5_valid_mask.tif",
+      "size_bytes": 3398,
+      "sha256": "0477f139d067d43493256a4dc1ea82147b44555e0aabf949c28c0fea6d00efc8",
+      "artifact_type": "ml_dataset",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/glcm/w5/glcm_manifest.json",
+      "size_bytes": 3779,
+      "sha256": "41bfa21ea23b9d18dca885fb7f480189a2ec7bffa82b2dfe588010aa7fae2d4c",
+      "artifact_type": "remote_sensing_raster",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/indices/ndbi_10m.tif",
+      "size_bytes": 668257,
+      "sha256": "64dd47fda6ca393edd8b5221fcc275cf6577f391afe5d66901bcce99832b4436",
+      "artifact_type": "remote_sensing_raster",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/indices/ndvi_10m.tif",
+      "size_bytes": 662493,
+      "sha256": "b260426c6a2bdec5d2566580e7e4eca18b9c3825913e5e023e45b2fb416ffd7e",
+      "artifact_type": "remote_sensing_raster",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/indices/ndwi_10m.tif",
+      "size_bytes": 654011,
+      "sha256": "2c537877466ccf1e64a313737e20738c898a9f5564633443e04f2fa33cba96af",
+      "artifact_type": "remote_sensing_raster",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/landcover/landcover-kandidat-c4.tif",
+      "size_bytes": 10170,
+      "sha256": "a54db772c0474733442e5d9f7253dc68e7b21bf6c84bbefef6889daa4b8bcc50",
+      "artifact_type": "processed_gis_data",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/osm-klojen.gpkg",
+      "size_bytes": 1683456,
+      "sha256": "298712e09a963230bce0a9199989a2dff07979d01e11601074391d5195c4ec18",
+      "artifact_type": "processed_gis_data",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/penduduk-klojen-2025.gpkg",
+      "size_bytes": 143360,
+      "sha256": "57f83cc4d927583dcde09eb2ea782f897d007939c3e9e32ec10897fbbd089302",
+      "artifact_type": "processed_gis_data",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/sentinel/B02_reflectance_10m.tif",
+      "size_bytes": 401236,
+      "sha256": "485a467e7ef9ba829340a1194c16375ae9a03a48e6d6f075d4386b604bd6fce2",
+      "artifact_type": "remote_sensing_raster",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/sentinel/B03_reflectance_10m.tif",
+      "size_bytes": 398758,
+      "sha256": "15954208541296f998d0378e0a71710fa4f57243eafdd0aaab4eb53201ce8b15",
+      "artifact_type": "remote_sensing_raster",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/sentinel/B04_reflectance_10m.tif",
+      "size_bytes": 407322,
+      "sha256": "1891e72f5b4d7bcf30c9c8de3dcfabb14651cff3988a8dd937cd9382b37c0de7",
+      "artifact_type": "remote_sensing_raster",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/sentinel/B08_reflectance_10m.tif",
+      "size_bytes": 391800,
+      "sha256": "5a7cbbf71d124c0637c2648e158e2f49c238f1061eb4f290c2063a5f1403c63c",
+      "artifact_type": "remote_sensing_raster",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/sentinel/B11_reflectance_10m.tif",
+      "size_bytes": 568896,
+      "sha256": "66626042da0e4840da2406a6beaa8cdc30157f1f65e2d1e3055a6a08766b348d",
+      "artifact_type": "remote_sensing_raster",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/sentinel/B12_reflectance_10m.tif",
+      "size_bytes": 583526,
+      "sha256": "6943137a6f0000ef53e3e82f8d4d41387361eb9a4c732bc52dd448bffaa2290d",
+      "artifact_type": "remote_sensing_raster",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/sentinel/preprocessing_manifest.json",
+      "size_bytes": 13234,
+      "sha256": "517b3d4c2f89ef15551ece69147e3f42b63735bf61c96ce30d28100558892523",
+      "artifact_type": "remote_sensing_raster",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/sentinel/scl_10m.tif",
+      "size_bytes": 6598,
+      "sha256": "5297f21050362e1c82213441c4351d6acb988c1bb831dda088267e236b3559b0",
+      "artifact_type": "remote_sensing_raster",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/sentinel/valid_analysis_mask_10m.tif",
+      "size_bytes": 3401,
+      "sha256": "76517ab2a7ffeaa15f505baaa5ea9567babb2353c254982510675101185ce408",
+      "artifact_type": "remote_sensing_raster",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/spatial_stats/lisa-cluster-fdr.tif",
+      "size_bytes": 11756,
+      "sha256": "56d6c49b0ef171b7172877ef51243ae3ec20c00f508432dc34158d0f8568c8d4",
+      "artifact_type": "processed_gis_data",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/survey/datasets-tahap4-1/dataset-E-kandidat-evaluasi-wp.csv",
+      "size_bytes": 97132,
+      "sha256": "42c51556fcc9129b33c6169b07fc1269760c883ebf517d5b343c9017c221e30c",
+      "artifact_type": "survey_processed",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/survey/datasets-tahap4-1/dataset-F-kandidat-evaluasi-citra-tier2.csv",
+      "size_bytes": 20065,
+      "sha256": "35ad52384ced9b7ef1a62b518d9ef366619a2d06eb52181dab3e6eefb382a6be",
+      "artifact_type": "survey_processed",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/training/dataset_split_manifest.json",
+      "size_bytes": 2357,
+      "sha256": "5e43f158e5a3031718fd72e725973d70a1b4c98a33810b6208922448fe65092d",
+      "artifact_type": "ml_dataset",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/training/esa_worldcover_2021_klojen_10m_utm49s.tif",
+      "size_bytes": 47314,
+      "sha256": "b292c0c2f1c8675b0bac2ad77fe63961f8b930ebb76f5977ec43fabca16a441d",
+      "artifact_type": "ml_dataset",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/training/training_samples.csv",
+      "size_bytes": 1125878,
+      "sha256": "528ee3c97d0eb11c92668a6d80517ecfd5df9cf8346ba1333dceed9641e7e703",
+      "artifact_type": "ml_dataset",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/training/training_samples.gpkg",
+      "size_bytes": 1130496,
+      "sha256": "be9ca29bebdcfa4347d2375b52c13c1c89878ada12f00e1d3e7f3ed77ae71a5d",
+      "artifact_type": "ml_dataset",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/wp/ahp/wp-ahp-V.tif",
+      "size_bytes": 96035,
+      "sha256": "73b0a0b0708f699094586649e9f22bef1310d019e9297c0eaf795d72b3486cda",
+      "artifact_type": "processed_gis_data",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/wp/ahp/wp-ahp-class.tif",
+      "size_bytes": 14732,
+      "sha256": "a62790fce3b552fa2f9b32991a488bf2c0ff9cf021ae27c906120366d177ac99",
+      "artifact_type": "processed_gis_data",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/processed/wp/sensitivity/wp-sensitivity-change-frequency.tif",
+      "size_bytes": 13426,
+      "sha256": "fb483ef96b663e9cb02abb268a6866328b84158edf479897eb2b469bc5944a75",
+      "artifact_type": "processed_gis_data",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "data/raw/landcover/esa-worldcover-2021/ESA_WorldCover_2021_klojen_window_4326.tif",
+      "size_bytes": 76302,
+      "sha256": "eaa33747a7da48024f403195af9deb8d63d4850f01481c04725fcab85256382b",
+      "artifact_type": "remote_sensing_raw",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "database/backup/uas_gis_klojen_full_portable.dump",
+      "size_bytes": 1620163,
+      "sha256": "a459e73fcace729f3612717b8fb9935dec85476bfd5873c2cfb9c5874205c538",
+      "artifact_type": "database_dump",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "maps/klojen-peta-final.qgz",
+      "size_bytes": 217591,
+      "sha256": "01ae9ad4376632b9fd4a433c2df6c6eeb463938a90fa69af1eec0faa40d7f521",
+      "artifact_type": "qgis_project",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "models/random-forest/rf_metadata.json",
+      "size_bytes": 6234,
+      "sha256": "b2cfdcd1770db8cf8c26cddf07c29f6e14a3ac8fd93088231cfcec5ad2629a37",
+      "artifact_type": "ml_model",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "models/random-forest/rf_model.joblib",
+      "size_bytes": 1715566,
+      "sha256": "4e9b0126c1873da556c78c48b9921be2ce492f3622d98d7c600028e2ffa70aca",
+      "artifact_type": "ml_model",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "models/svm/svm_metadata.json",
+      "size_bytes": 4569,
+      "sha256": "2945a7433d56f2c11b91e135c66a2e8cd1c8e40816e3f23e2381b338d0418a9d",
+      "artifact_type": "ml_model",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "models/svm/svm_pipeline.joblib",
+      "size_bytes": 44302,
+      "sha256": "96e700138e005d8170f92824bce5f236bb3ac9c89b5b08337f1bfe8cb3b5cdcd",
+      "artifact_type": "ml_model",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "requirements-lock.txt",
+      "size_bytes": 1439,
+      "sha256": "643102bbc11602167fa3e595f7465e7ebd1c5d1399cdbcabf32ea0697d725bd3",
+      "artifact_type": "project_root_config",
+      "version": "16.2.0",
+      "required": true
+    },
+    {
+      "path": "web/package-lock.json",
+      "size_bytes": 36268,
+      "sha256": "fc645a89be317b1c10014deca8bf7c75683c515fabf6534bfaa80268c95c3755",
+      "artifact_type": "webgis_source",
+      "version": "16.2.0",
+      "required": true
+    }
+  ]
+}

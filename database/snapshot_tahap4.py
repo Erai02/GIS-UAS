@@ -4,7 +4,8 @@ from uuid import uuid4
 from psycopg import sql
 from tahap3 import BACKUP, HERE, config, native, audit_archive, digest, READ_ONLY
 from local_cluster import connect
-BIN=HERE.parent/'data/local-pg/pgsql/bin'
+from pg_env import resolve_pg_bin
+BIN=resolve_pg_bin(root=HERE.parent)
 
 def fingerprint(c):
     # Seluruh tabel biasa di gis: cacah + checksum isi deterministik. Tidak mengeluarkan nilai baris.

@@ -10,6 +10,7 @@ import psycopg
 import pyogrio
 import rasterio
 from dotenv import dotenv_values
+from pg_env import load_project_env
 from psycopg import sql
 from psycopg.types.json import Jsonb
 from shapely import box, to_wkb
@@ -146,11 +147,18 @@ def qa(cur, catalog, frames):
 
 
 def connect():
-    cfg = dotenv_values(ROOT/'.env', interpolate=False, encoding='utf-8-sig')
-    require(all(cfg.get(k) == v for k,v in TARGET.items()) and bool(cfg.get('PGPASSWORD')), 'Konfigurasi .env tidak lengkap atau target berbeda')
-    return psycopg.connect(host=TARGET['PGHOST'], hostaddr=TARGET['PGHOST'], port=TARGET['PGPORT'],
-                           dbname=TARGET['PGDATABASE'], user=TARGET['PGUSER'], password=cfg['PGPASSWORD'],
-                           connect_timeout=5, options='-c search_path=pg_catalog,public', client_encoding='UTF8')
+    cfg = load_project_env(ROOT)
+    host = (cfg.get('PGHOST') or TARGET['PGHOST']).strip()
+    port = (cfg.get('PGPORT') or TARGET['PGPORT']).strip()
+    dbname = (cfg.get('PGDATABASE') or TARGET['PGDATABASE']).strip()
+    user = (cfg.get('PGUSER') or TARGET['PGUSER']).strip()
+    pw = cfg.get('PGPASSWORD') or ''
+    require(bool(host and port and dbname and user and pw), 'Konfigurasi .env tidak lengkap')
+    kwargs = dict(host=host, port=port, dbname=dbname, user=user, password=pw,
+                  connect_timeout=5, options='-c search_path=pg_catalog,public', client_encoding='UTF8')
+    if host in ('127.0.0.1', '::1'):
+        kwargs['hostaddr'] = host
+    return psycopg.connect(**kwargs)
 
 
 def main():

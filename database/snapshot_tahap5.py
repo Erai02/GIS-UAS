@@ -14,8 +14,9 @@ from psycopg import sql
 from local_cluster import connect
 from snapshot_tahap4 import fingerprint
 from tahap3 import BACKUP, HERE, audit_archive, config, digest, native
+from pg_env import resolve_pg_bin
 
-BIN = HERE.parent / 'data/local-pg/pgsql/bin'
+BIN = resolve_pg_bin(root=HERE.parent)
 
 
 def run_backup(do_restore: bool = False) -> dict:

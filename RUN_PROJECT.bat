@@ -16,31 +16,36 @@ echo ========================================================================
 echo   UAS SISTEM INFORMASI GEOGRAFIS - KECAMATAN KLOJEN, KOTA MALANG
 echo   Objek #3: Titik Jemput Transportasi Daring (AHP, Entropy, WP, WebGIS)
 echo ========================================================================
+echo   S. Setup proyek awal / restore database (SETUP_PROJECT.bat)
 echo   1. Periksa environment (Python, Node.js, PostgreSQL/PostGIS, QGIS)
-echo   2. Jalankan WebGIS lokal (tanpa menghitung ulang pipeline)
+echo   2. Jalankan WebGIS lokal (tanpa melatih ulang model / pipeline)
 echo   3. Jalankan pengujian menyeluruh (Python ^& Node API ^& DB smoke)
 echo   4. Jalankan analisis kelompok (Tahap 6-10)
-echo   5. Jalankan analisis individual (Tahap 14 berbasis NIM)
+echo   5. Jalankan analisis individual (pilih Erai / Firman / Hafiz / Farah)
 echo   6. Buka proyek QGIS final (maps\klojen-peta-final.qgz)
-echo   7. Impor validasi narasumber 15 lokasi (Tahap 12)
+echo   7. Cek status / impor instrumen validasi (arsip Tahap 12)
 echo   8. Buat ulang 4 peta A3 final (Tahap 13)
 echo   9. Buat paket pengumpulan ^& validasi 5 ZIP final (Tahap 16)
+echo   M. Menu Machine Learning Tutupan Lahan (RUN_TRAINING.bat)
+echo   C. Pemeriksaan dataset, model ML, ^& portabilitas proyek
+echo   P. Buat / perbarui Full Portable Package ZIP (Tahap 16.2)
 echo   D. Jalankan Demo Verifikasi Langsung Dosen (output terisolasi)
 echo   0. Keluar
 echo ========================================================================
 set "CHOICE="
-set /p "CHOICE=Pilih menu [0-9/D]: "
+set /p "CHOICE=Pilih menu [0-9/S/M/C/P/D]: "
 if not defined CHOICE goto END
 
 :DISPATCH
-rem Validasi ketat: hanya izinkan 1 karakter [0-9] atau D/d (mencegah injeksi karakter CMD)
-echo("%CHOICE%"| findstr /R /I "^\"[0-9D]\"$" >nul 2>&1
+rem Validasi ketat: hanya izinkan 1 karakter [0-9] atau S/M/C/P/D
+echo("%CHOICE%"| findstr /R /I "^\"[0-9SMCPD]\"$" >nul 2>&1
 if errorlevel 1 (
-    echo [PERINGATAN] Pilihan tidak valid. Masukkan satu karakter 0-9 atau D.
+    echo [PERINGATAN] Pilihan tidak valid. Masukkan satu karakter 0-9, S, M, C, P, atau D.
     if "%NON_INTERACTIVE%"=="1" exit /b 2
     goto MENU
 )
 
+if /I "%CHOICE%"=="S" goto RUN_SETUP
 if "%CHOICE%"=="1" goto ENV_CHECK
 if "%CHOICE%"=="2" goto RUN_WEB
 if "%CHOICE%"=="3" goto RUN_TESTS
@@ -50,9 +55,22 @@ if "%CHOICE%"=="6" goto OPEN_QGIS
 if "%CHOICE%"=="7" goto IMPORT_T12
 if "%CHOICE%"=="8" goto BUILD_MAPS
 if "%CHOICE%"=="9" goto BUILD_SUB
+if /I "%CHOICE%"=="M" goto RUN_ML
+if /I "%CHOICE%"=="C" goto CHECK_PORT
+if /I "%CHOICE%"=="P" goto BUILD_PORT
 if /I "%CHOICE%"=="D" goto RUN_DEMO
 if "%CHOICE%"=="0" goto END
 goto MENU
+
+:RUN_SETUP
+echo [S] Menjalankan SETUP_PROJECT.bat...
+if "%NON_INTERACTIVE%"=="1" (
+    call "%~dp0SETUP_PROJECT.bat" --non-interactive
+) else (
+    call "%~dp0SETUP_PROJECT.bat"
+)
+if errorlevel 1 goto STEP_FAIL
+goto AFTER_STEP
 
 :ENV_CHECK
 echo [1] Memeriksa environment...
@@ -62,16 +80,18 @@ node --version
 if errorlevel 1 goto STEP_FAIL
 node "web\smoke-db.cjs" --live
 if errorlevel 1 goto STEP_FAIL
-if exist "C:\Program Files\QGIS 3.44.16\bin\python-qgis-ltr.bat" (
-    echo QGIS 3.44 LTR: TERDETEKSI
+".\.venv\Scripts\python.exe" "database\pg_env.py"
+call "%~dp0database\find_qgis.bat"
+if not errorlevel 1 (
+    echo QGIS Python: %QGIS_PYTHON_BAT%
 ) else (
-    echo QGIS 3.44 LTR: tidak ditemukan pada path default
+    echo QGIS: tidak ditemukan pada lokasi standar ^(opsional untuk WebGIS/Python^)
 )
 echo [OK] Pemeriksaan environment selesai.
 goto AFTER_STEP
 
 :RUN_WEB
-echo [2] Menjalankan WebGIS pada http://127.0.0.1:3000 (Tekan Ctrl+C untuk berhenti)...
+echo [2] Menjalankan WebGIS pada http://127.0.0.1:3000 ^(Tekan Ctrl+C untuk berhenti^)...
 call "%~dp0RUN_WEBGIS.bat"
 if errorlevel 1 goto STEP_FAIL
 goto AFTER_STEP
@@ -106,7 +126,11 @@ goto AFTER_STEP
 
 :RUN_IND
 echo [5] Menjalankan eksperimen individual Tahap 14...
-call "%~dp0RUN_INDIVIDUAL.bat"
+if "%NON_INTERACTIVE%"=="1" (
+    call "%~dp0RUN_INDIVIDUAL.bat" --all
+) else (
+    call "%~dp0RUN_INDIVIDUAL.bat"
+)
 if errorlevel 1 goto STEP_FAIL
 ".\.venv\Scripts\python.exe" "analysis\individual\generate_individual_reports.py"
 if errorlevel 1 goto STEP_FAIL
@@ -123,30 +147,19 @@ start "" "maps\klojen-peta-final.qgz"
 goto AFTER_STEP
 
 :IMPORT_T12
-echo [7] Impor validasi 15 lokasi narasumber (Tahap 12)
-if "%NON_INTERACTIVE%"=="1" (
-    ".\.venv\Scripts\python.exe" "analysis\tahap12\import_validation.py"
-    if errorlevel 1 goto STEP_FAIL
-    goto AFTER_STEP
-)
-set "T12FILE="
-set /p "T12FILE=Masukkan path file XLSX/CSV jawaban narasumber (kosong untuk cek status): "
-if not defined T12FILE (
-    ".\.venv\Scripts\python.exe" "analysis\tahap12\import_validation.py"
-    if errorlevel 1 goto STEP_FAIL
-) else (
-    ".\.venv\Scripts\python.exe" "analysis\tahap12\import_validation.py" --input "%T12FILE%" --apply
-    if errorlevel 1 goto STEP_FAIL
-)
+echo [7] Status instrumen validasi 15 lokasi ^(arsip Tahap 12 - diputuskan tidak dijalankan^)
+".\.venv\Scripts\python.exe" "analysis\tahap12\import_validation.py"
+if errorlevel 1 goto STEP_FAIL
 goto AFTER_STEP
 
 :BUILD_MAPS
-echo [8] Membuat ulang 4 peta A3 final (PDF + PNG 300 DPI)...
-if not exist "C:\Program Files\QGIS 3.44.16\bin\python-qgis-ltr.bat" (
-    echo [ERROR] QGIS 3.44 LTR tidak ditemukan pada path default.
+echo [8] Membuat ulang 4 peta A3 final ^(PDF + PNG 300 DPI^)...
+call "%~dp0database\find_qgis.bat"
+if errorlevel 1 (
+    echo [ERROR] PyQGIS tidak ditemukan. Instal QGIS LTR atau set variabel QGIS_PYTHON_BAT.
     goto STEP_FAIL
 )
-call "C:\Program Files\QGIS 3.44.16\bin\python-qgis-ltr.bat" "docs\stage13-maps\build_a3_maps.py"
+call "%QGIS_PYTHON_BAT%" "docs\stage13-maps\build_a3_maps.py"
 if errorlevel 1 goto STEP_FAIL
 echo [OK] Empat peta A3 berhasil dibuat ulang.
 goto AFTER_STEP
@@ -158,8 +171,32 @@ if errorlevel 1 goto STEP_FAIL
 echo [OK] Paket pengumpulan ^& 5 ZIP tervalidasi.
 goto AFTER_STEP
 
+:RUN_ML
+echo [M] Membuka Menu Machine Learning Tutupan Lahan...
+if "%NON_INTERACTIVE%"=="1" (
+    call "%~dp0RUN_TRAINING.bat" 1
+) else (
+    call "%~dp0RUN_TRAINING.bat"
+)
+if errorlevel 1 goto STEP_FAIL
+goto AFTER_STEP
+
+:CHECK_PORT
+echo [C] Memeriksa kelengkapan dataset, model ML, QGIS relatif, ^& manifest portabilitas...
+".\.venv\Scripts\python.exe" "database\verify_portability.py"
+if errorlevel 1 goto STEP_FAIL
+echo [OK] Pemeriksaan dataset, model, ^& portabilitas lulus.
+goto AFTER_STEP
+
+:BUILD_PORT
+echo [P] Menyusun Full Portable Research Package ^(submission\UAS_GIS_Full_Portable.zip^)...
+".\.venv\Scripts\python.exe" "analysis\tahap16\build_portable.py"
+if errorlevel 1 goto STEP_FAIL
+echo [OK] Full Portable Package selesai.
+goto AFTER_STEP
+
 :RUN_DEMO
-echo [D] Menjalankan Demo Live Dosen (C1 +20%%, resolusi 20m, buffer 150m, Queen)...
+echo [D] Menjalankan Demo Live Dosen ^(C1 +20%%, resolusi 20m, buffer 150m, Queen^)...
 call "%~dp0RUN_DEMO_DOSEN.bat" --weight-criterion C1 --weight-delta 20 --buffer-m 150 --resolution-m 20 --spatial-weights queen
 if errorlevel 1 goto STEP_FAIL
 echo [OK] Demo dosen selesai pada folder terisolasi data\processed\demo_dosen\.

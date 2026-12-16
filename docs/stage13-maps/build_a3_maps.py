@@ -552,9 +552,26 @@ results = [build_a3_layout(s) for s in specs]
 
 out_qgz = MAPS / 'klojen-peta-final.qgz'
 tmp_qgz = MAPS / f'.klojen-peta-final.{uuid4().hex}.qgz'
+p.setFileName(str(out_qgz))
+p.writeEntry('Paths', '/Absolute', False)
 if not p.write(str(tmp_qgz)):
     raise RuntimeError('Gagal menyimpan maps/klojen-peta-final.qgz')
-os.replace(tmp_qgz, out_qgz)
+
+# Pastikan tidak ada path absolut workspace tersisa di XML .qgs (100% portabel antar komputer)
+import zipfile as _zf
+_tmp_rel = MAPS / f'.klojen-peta-final-rel.{uuid4().hex}.qgz'
+_root_fwd = ROOT.resolve().as_posix().rstrip('/') + '/'
+_root_bwd = str(ROOT.resolve()).rstrip('\\') + '\\'
+with _zf.ZipFile(tmp_qgz, 'r') as _zin, _zf.ZipFile(_tmp_rel, 'w', _zf.ZIP_DEFLATED) as _zout:
+    for _info in _zin.infolist():
+        _raw = _zin.read(_info.filename)
+        if _info.filename.endswith('.qgs'):
+            _txt = _raw.decode('utf-8')
+            _txt = _txt.replace(_root_fwd, '../').replace(_root_bwd, '../')
+            _raw = _txt.encode('utf-8')
+        _zout.writestr(_info, _raw)
+tmp_qgz.unlink(missing_ok=True)
+os.replace(_tmp_rel, out_qgz)
 
 manifest = {
     'project': out_qgz.relative_to(ROOT).as_posix(),

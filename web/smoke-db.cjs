@@ -1,7 +1,10 @@
 'use strict';
-const { createPool } = require('./db.cjs');
+const { createPool, loadEnv } = require('./db.cjs');
 
 async function smoke() {
+  const env = loadEnv();
+  const expectedDb = env.PGDATABASE || 'uas_gis_klojen';
+  const expectedUser = env.PGUSER || 'klojen_app';
   const pool = createPool();
   try {
     const { rows: [r] } = await pool.query(`
@@ -10,7 +13,10 @@ async function smoke() {
              public.postgis_lib_version() AS postgis, count(*)::int AS jumlah,
              bool_and(public.ST_SRID(geom) = 32749 AND public.ST_IsValid(geom)) AS valid
       FROM gis.batas_kelurahan`);
-    if (r.db !== 'uas_gis_klojen' || r.role !== 'klojen_app' || r.ro !== 'on' ||
+    const matchTarget = env.DATABASE_URL
+      ? Boolean(r.db && r.role)
+      : (r.db === expectedDb && r.role === expectedUser);
+    if (!matchTarget || r.ro !== 'on' ||
         r.jumlah !== 11 || !r.valid || !r.postgis) throw new Error('Hasil tidak sesuai');
     console.log(`pg OK: ${r.jumlah} kelurahan, EPSG:32749, PostGIS ${r.postgis}.`);
   } finally { await pool.end(); }

@@ -24,8 +24,9 @@ sys.path.insert(0, str(ROOT / 'database'))
 
 from tahap3 import BACKUP, HERE, config, digest, native  # noqa: E402
 from import_public import connect  # noqa: E402
+from pg_env import find_pg_tool, resolve_pg_bin  # noqa: E402
 
-BIN = HERE.parent / 'data/local-pg/pgsql/bin'
+BIN = resolve_pg_bin(root=ROOT)
 
 # Allowlist ketat: data spasial publik + hasil model + agregat teranonimkan
 PUBLIC_DATA_TABLES = [
@@ -104,8 +105,9 @@ def export_public_webgis_dump() -> dict:
     # 1. Confirm ZERO forbidden private tables
     # 2. Confirm ZERO TABLE DATA entry for schema-only tables (masukan_masyarakat)
     # 3. Confirm all required public tables exist
+    pg_restore_exe = find_pg_tool('pg_restore', explicit=BIN, root=ROOT)
     toc = subprocess.check_output(
-        [str(BIN / 'pg_restore.exe'), '--list', str(path)],
+        [str(pg_restore_exe), '--list', str(path)],
         text=True, encoding='utf-8', errors='replace',
     )
     for forbidden in FORBIDDEN_PRIVATE_TABLES:

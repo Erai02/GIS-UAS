@@ -6,8 +6,9 @@ echo === TAHAP 11.1: FINALISASI WEBGIS, LAYER SENSITIVITAS POSTGIS, EKSPOR PUBLI
 if errorlevel 1 exit /b %errorlevel%
 .\.venv\Scripts\python.exe database\export_webgis_public.py
 if errorlevel 1 exit /b %errorlevel%
-if exist "C:\Program Files\QGIS 3.44.16\bin\python-qgis-ltr.bat" (
-    call "C:\Program Files\QGIS 3.44.16\bin\python-qgis-ltr.bat" docs\stage11-qgis\build.py
+call "%~dp0database\find_qgis.bat"
+if not errorlevel 1 (
+    call "%QGIS_PYTHON_BAT%" docs\stage11-qgis\build.py
     if errorlevel 1 exit /b %errorlevel%
 )
 pushd web

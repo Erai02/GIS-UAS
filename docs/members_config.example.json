@@ -4,27 +4,27 @@
     "name": "Erai Bagusalim",
     "surveyor_code": "A",
     "nim_confirmed": "0088",
-    "nim_source": "Dikonfirmasi ketua kelompok pada Master Prompt Tahap 14"
+    "nim_source": "NIM 4 digit terakhir terkonfirmasi anggota kelompok (240605110088)"
   },
   {
     "slug": "firman",
     "name": "Firman Fadilah Noor",
     "surveyor_code": "B",
-    "nim_confirmed": null,
-    "nim_source": "Menunggu konfirmasi NIM resmi anggota"
+    "nim_confirmed": "0083",
+    "nim_source": "NIM 4 digit terakhir terkonfirmasi anggota kelompok (240605110083)"
   },
   {
     "slug": "hafiz",
     "name": "Hafiz Fiqul Ahmad",
     "surveyor_code": "C",
-    "nim_confirmed": null,
-    "nim_source": "Menunggu konfirmasi NIM resmi anggota"
+    "nim_confirmed": "0153",
+    "nim_source": "NIM 4 digit terakhir terkonfirmasi anggota kelompok (240605110153)"
   },
   {
     "slug": "farah",
     "name": "Farah Aufa Huwaidah",
     "surveyor_code": "D",
-    "nim_confirmed": null,
-    "nim_source": "Menunggu konfirmasi NIM resmi anggota"
+    "nim_confirmed": "0197",
+    "nim_source": "NIM 4 digit terakhir terkonfirmasi anggota kelompok (240605110197)"
   }
 ]

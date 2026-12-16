@@ -10,6 +10,7 @@ import sys
 from uuid import uuid4
 
 from dotenv import dotenv_values
+from pg_env import load_project_env, resolve_pg_bin
 
 HERE = Path(__file__).resolve().parent
 BACKUP = HERE / 'backup'
@@ -25,21 +26,31 @@ class Gagal(Exception):
 
 
 def config():
-    e = dotenv_values(HERE.parent / '.env', interpolate=False, encoding='utf-8-sig')
-    if (e.get('PGHOST') != HOST or e.get('PGDATABASE') != DB or e.get('PGUSER') != APP
-            or not re.fullmatch('[0-9]{1,5}', e.get('PGPORT') or '')
-            or not 1 <= int(e.get('PGPORT') or '0') <= 65535 or not e.get('PGPASSWORD')):
+    e = load_project_env(HERE.parent)
+    host = (e.get('PGHOST') or HOST).strip()
+    port = (e.get('PGPORT') or '5432').strip()
+    db = (e.get('PGDATABASE') or DB).strip()
+    user = (e.get('PGUSER') or APP).strip()
+    pw = e.get('PGPASSWORD') or ''
+    if (not host
+            or not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]{0,62}', db)
+            or not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]{0,62}', user)
+            or not re.fullmatch(r'[0-9]{1,5}', port)
+            or not 1 <= int(port) <= 65535
+            or not pw):
         raise Gagal('Periksa lima variabel PG di .env proyek.')
-    return {k: e[k] for k in ('PGHOST', 'PGPORT', 'PGDATABASE', 'PGUSER', 'PGPASSWORD')}
+    return {'PGHOST': host, 'PGPORT': port, 'PGDATABASE': db, 'PGUSER': user, 'PGPASSWORD': pw}
 
 
 def smoke(c):
     import geopandas as gpd
     from sqlalchemy import create_engine, text, URL
-    url = URL.create('postgresql+psycopg', username=APP, password=c['PGPASSWORD'],
-                     host=HOST, port=int(c['PGPORT']), database=DB)
-    engine = create_engine(url, connect_args={'connect_timeout': 5, 'hostaddr': HOST,
-                           'options': READ_ONLY}, hide_parameters=True)
+    url = URL.create('postgresql+psycopg', username=c['PGUSER'], password=c['PGPASSWORD'],
+                     host=c['PGHOST'], port=int(c['PGPORT']), database=c['PGDATABASE'])
+    conn_args = {'connect_timeout': 5, 'options': READ_ONLY}
+    if c['PGHOST'] in ('127.0.0.1', '::1'):
+        conn_args['hostaddr'] = c['PGHOST']
+    engine = create_engine(url, connect_args=conn_args, hide_parameters=True)
     try:
         with engine.connect() as con:
             g = gpd.read_postgis(text('SELECT id, kode_kel, geom FROM gis.batas_kelurahan ORDER BY id'), con)
@@ -51,10 +62,13 @@ def smoke(c):
         engine.dispose()
 
 
-def native(program, args, c, bindir, *, stdout=None):
-    exe = str((bindir / (program + '.exe')).resolve()) if bindir else shutil.which(program)
+def native(program, args, c, bindir=None, *, stdout=None):
+    resolved_dir = bindir if (bindir and Path(bindir).is_dir()) else resolve_pg_bin(root=HERE.parent, tool=program)
+    exe = str((Path(resolved_dir) / (program + '.exe')).resolve()) if resolved_dir else shutil.which(program)
+    if exe and not Path(exe).is_file() and resolved_dir:
+        exe = str((Path(resolved_dir) / program).resolve())
     if not exe or not Path(exe).is_file():
-        raise Gagal(f'{program} tidak ditemukan. Gunakan --pg-bin.')
+        raise Gagal(f'{program} tidak ditemukan. Instal PostgreSQL atau set PG_BIN / --pg-bin.')
     # Cegah override target oleh PGSERVICE, PGHOSTADDR, PGOPTIONS, dll. dari shell.
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith('PG')}
     env.update(c, PGCONNECT_TIMEOUT='5', PGCLIENTENCODING='UTF8')
