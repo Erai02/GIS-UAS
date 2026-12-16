@@ -1,0 +1,31 @@
+{
+  "criterion_code": "C4",
+  "criterion_name": "Kesesuaian tutupan lahan",
+  "status": "kerangka_tahap5_penetapan_skor_final_di_tahap6",
+  "source_raster": "data/processed/landcover/landcover-kandidat-c4.tif",
+  "source_raster_sha256": "a54db772c0474733442e5d9f7253dc68e7b21bf6c84bbefef6889daa4b8bcc50",
+  "source_model": "Support Vector Machine (RBF)",
+  "source_model_version": "tahap5-svm-v1",
+  "sensing_date": "2026-10-11",
+  "crs": "EPSG:32749",
+  "resolution_m": 10.0,
+  "nodata": 0,
+  "methodological_note": "Skor kesesuaian final 1-5 ditetapkan pada Tahap 6 berdasarkan literatur dan konteks lokal. Tidak seluruh area terbangun otomatis sangat sesuai sebagai titik jemput transportasi daring (misalnya atap bangunan privat, gang sempit, atau zona larangan berhenti tetap dibedakan oleh kriteria C3 jalan & C5 persimpangan).",
+  "class_to_score_framework_draft": {
+    "1": {
+      "class_name": "area terbangun atau permukaan kedap air",
+      "draft_score_1_to_5": null,
+      "rationale_placeholder": "Evaluasi pada Tahap 6 bersama aksesibilitas jalan (C3) dan ruang berhenti aman."
+    },
+    "2": {
+      "class_name": "vegetasi",
+      "draft_score_1_to_5": null,
+      "rationale_placeholder": "Area vegetasi/taman/ruang hijau umumnya berkesesuaian rendah sebagai titik berhenti kendaraan bermotor."
+    },
+    "3": {
+      "class_name": "lahan terbuka",
+      "draft_score_1_to_5": null,
+      "rationale_placeholder": "Lahan terbuka/tidak beraspal perlu dinilai kondisinya terhadap akses jalan dan keselamatan penumpang."
+    }
+  }
+}

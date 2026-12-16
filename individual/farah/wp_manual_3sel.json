@@ -1,0 +1,170 @@
+{
+  "nama": "Farah Aufa Huwaidah",
+  "nim_trailing4": "0197",
+  "grid_resolution_m": 10.0,
+  "grid_shape": [
+    569,
+    321
+  ],
+  "requested_1based": {
+    "row": 8,
+    "cols": [
+      8,
+      9,
+      10
+    ]
+  },
+  "all_literal_cells_valid": false,
+  "literal_cells_audit": [
+    {
+      "manual_row_1based": 8,
+      "manual_col_1based": 8,
+      "raster_row_0based": 7,
+      "raster_col_0based": 7,
+      "raster_row_1based_actual": 8,
+      "raster_col_1based_actual": 8,
+      "x_utm": 677705.0,
+      "y_utm": 9120935.0,
+      "in_valid_mask": false,
+      "indexing_policy": "indeks_literal_grid_raster",
+      "nodata_reason": "Sel berada di area NoData (di luar poligon batas Kecamatan Klojen pada pojok bounding box)"
+    },
+    {
+      "manual_row_1based": 8,
+      "manual_col_1based": 9,
+      "raster_row_0based": 7,
+      "raster_col_0based": 8,
+      "raster_row_1based_actual": 8,
+      "raster_col_1based_actual": 9,
+      "x_utm": 677715.0,
+      "y_utm": 9120935.0,
+      "in_valid_mask": false,
+      "indexing_policy": "indeks_literal_grid_raster",
+      "nodata_reason": "Sel berada di area NoData (di luar poligon batas Kecamatan Klojen pada pojok bounding box)"
+    },
+    {
+      "manual_row_1based": 8,
+      "manual_col_1based": 10,
+      "raster_row_0based": 7,
+      "raster_col_0based": 9,
+      "raster_row_1based_actual": 8,
+      "raster_col_1based_actual": 10,
+      "x_utm": 677725.0,
+      "y_utm": 9120935.0,
+      "in_valid_mask": false,
+      "indexing_policy": "indeks_literal_grid_raster",
+      "nodata_reason": "Sel berada di area NoData (di luar poligon batas Kecamatan Klojen pada pojok bounding box)"
+    }
+  ],
+  "used_mode": "alternatif_valid_dalam_klojen_memerlukan_persetujuan_dosen",
+  "raw_weights": {
+    "C1": 1,
+    "C2": 2,
+    "C3": 10,
+    "C4": 8,
+    "C5": 3
+  },
+  "normalized_weights": {
+    "C1": 0.041666666666666664,
+    "C2": 0.08333333333333333,
+    "C3": 0.4166666666666667,
+    "C4": 0.3333333333333333,
+    "C5": 0.125
+  },
+  "sum_S_3sel": 4.517034843404943,
+  "sum_S_full_raster": 300341.7482835456,
+  "qgis_raster_calculator_S": "(\"C1_skor_personal@1\" ^ 0.041667) * (\"C2_skor_personal@1\" ^ 0.083333) * (\"C3_skor_personal@1\" ^ 0.416667) * (\"C4_skor_personal@1\" ^ 0.333333) * (\"C5_skor_personal@1\" ^ 0.125000)",
+  "cells_calculated": [
+    {
+      "sel_ke": 1,
+      "manual_row_1based": 8,
+      "manual_col_1based": 8,
+      "raster_row_0based": 18,
+      "raster_col_0based": 58,
+      "raster_row_1based_actual": 19,
+      "raster_col_1based_actual": 59,
+      "x_utm": 678215.0,
+      "y_utm": 9120825.0,
+      "in_valid_mask": true,
+      "indexing_policy": "alternatif_memerlukan_persetujuan_dosen",
+      "nodata_reason": null,
+      "C1": 2,
+      "C2": 3,
+      "C3": 2,
+      "C4": 1,
+      "C5": 1,
+      "scores": {
+        "C1": 2,
+        "C2": 3,
+        "C3": 2,
+        "C4": 1,
+        "C5": 1
+      },
+      "substitusi_S": "(2^0.041667) × (3^0.083333) × (2^0.416667) × (1^0.333333) × (1^0.125000)",
+      "S": 1.505678281134981,
+      "V_raster": 5.013216743059994e-06,
+      "V_3sel_manual": 0.3333333333333333
+    },
+    {
+      "sel_ke": 2,
+      "manual_row_1based": 8,
+      "manual_col_1based": 9,
+      "raster_row_0based": 18,
+      "raster_col_0based": 59,
+      "raster_row_1based_actual": 19,
+      "raster_col_1based_actual": 60,
+      "x_utm": 678225.0,
+      "y_utm": 9120825.0,
+      "in_valid_mask": true,
+      "indexing_policy": "alternatif_memerlukan_persetujuan_dosen",
+      "nodata_reason": null,
+      "C1": 2,
+      "C2": 3,
+      "C3": 2,
+      "C4": 1,
+      "C5": 1,
+      "scores": {
+        "C1": 2,
+        "C2": 3,
+        "C3": 2,
+        "C4": 1,
+        "C5": 1
+      },
+      "substitusi_S": "(2^0.041667) × (3^0.083333) × (2^0.416667) × (1^0.333333) × (1^0.125000)",
+      "S": 1.505678281134981,
+      "V_raster": 5.013216743059994e-06,
+      "V_3sel_manual": 0.3333333333333333
+    },
+    {
+      "sel_ke": 3,
+      "manual_row_1based": 8,
+      "manual_col_1based": 10,
+      "raster_row_0based": 18,
+      "raster_col_0based": 60,
+      "raster_row_1based_actual": 19,
+      "raster_col_1based_actual": 61,
+      "x_utm": 678235.0,
+      "y_utm": 9120825.0,
+      "in_valid_mask": true,
+      "indexing_policy": "alternatif_memerlukan_persetujuan_dosen",
+      "nodata_reason": null,
+      "C1": 2,
+      "C2": 3,
+      "C3": 2,
+      "C4": 1,
+      "C5": 1,
+      "scores": {
+        "C1": 2,
+        "C2": 3,
+        "C3": 2,
+        "C4": 1,
+        "C5": 1
+      },
+      "substitusi_S": "(2^0.041667) × (3^0.083333) × (2^0.416667) × (1^0.333333) × (1^0.125000)",
+      "S": 1.505678281134981,
+      "V_raster": 5.013216743059994e-06,
+      "V_3sel_manual": 0.3333333333333333
+    }
+  ],
+  "manual_disclaimer": "Dokumen ini adalah panduan perhitungan & pembanding program. Mahasiswa wajib menyalin perhitungan tangan bertanggal di kertas dan memfotonya sendiri."
+}

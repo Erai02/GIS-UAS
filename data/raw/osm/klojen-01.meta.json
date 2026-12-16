@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openstreetmap.org/api/0.6/map?bbox=112.62000%2C-8.00300%2C112.63200%2C-7.98875",
+  "bbox": "112.62000,-8.00300,112.63200,-7.98875",
+  "download_utc": "2026-12-15T04:38:44.330671+00:00",
+  "http_date": "Tue, 15 Dec 2026 04:38:43 GMT",
+  "sha256": "ea48a4699c924af74c8924ded6a9dfa9fae696e95c18db2c73c20d633f3b32c8",
+  "bytes": 3520711,
+  "license": "http://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "http://www.openstreetmap.org/copyright"
+}

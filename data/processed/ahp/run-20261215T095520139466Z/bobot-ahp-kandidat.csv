@@ -1,0 +1,6 @@
+﻿kode,kriteria,bobot,peringkat,status
+C1,jarak pusat aktivitas,0.2080030394991369,2,kandidat
+C2,kepadatan penduduk,0.13577535109149685,5,kandidat
+C3,aksesibilitas jalan,0.29726934237433617,1,kandidat
+C4,kesesuaian tutupan lahan,0.18641658729393934,3,kandidat
+C5,jarak persimpangan jalan,0.17253567974109074,4,kandidat

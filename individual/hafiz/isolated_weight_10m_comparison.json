@@ -1,0 +1,30 @@
+{
+  "purpose": "Eksperimen pembanding tambahan (bobot personal NIM pada grid kelompok 10 m) untuk mengisolasi pengaruh bobot murni vs pengaruh resolusi/buffer/GLCM.",
+  "n_valid_10m_pixels": 87421,
+  "personal_weights": {
+    "C1": 0.058824,
+    "C2": 0.117647,
+    "C3": 0.352941,
+    "C4": 0.235294,
+    "C5": 0.235294
+  },
+  "isolated_weight_locked_group_thresholds": {
+    "changed_pixels": 11549,
+    "changed_pct": 13.21,
+    "class_pct": {
+      "Rendah": 7.93,
+      "Sedang": 47.04,
+      "Tinggi": 45.02
+    }
+  },
+  "isolated_weight_own_equal_interval": {
+    "changed_pixels": 13035,
+    "changed_pct": 14.91,
+    "class_pct": {
+      "Rendah": 6.62,
+      "Sedang": 39.33,
+      "Tinggi": 54.04
+    }
+  },
+  "full_personal_experiment_30m_glcm7_buf250_changed_pct": 26.97
+}

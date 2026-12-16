@@ -1,0 +1,391 @@
+{
+  "stage": "tahap10b_wp_evaluation",
+  "generated_utc": "2026-12-15T16:29:32.167434+00:00",
+  "evaluation_status": "sementara_menunggu_konfirmasi_foto_manusia_0_dari_101",
+  "n_candidates": 95,
+  "actual_class_distribution": {
+    "Rendah": 7,
+    "Sedang": 48,
+    "Tinggi": 40
+  },
+  "wp_ahp": {
+    "metrics": {
+      "status": "terestimasi",
+      "n_input": 95,
+      "n_observations": 95,
+      "n_dropped_invalid": 0,
+      "dropped_records": [],
+      "labels": [
+        1,
+        2,
+        3
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          6,
+          1
+        ],
+        [
+          1,
+          39,
+          8
+        ],
+        [
+          1,
+          29,
+          10
+        ]
+      ],
+      "overall_accuracy": 0.5158,
+      "cohen_kappa": 0.07,
+      "per_class": {
+        "1": {
+          "class_name": "Rendah",
+          "actual_count": 7,
+          "predicted_count": 2,
+          "correct_count": 0,
+          "producers_accuracy": 0.0,
+          "producers_accuracy_status": "terestimasi",
+          "users_accuracy": 0.0,
+          "users_accuracy_status": "terestimasi",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": null
+        },
+        "2": {
+          "class_name": "Sedang",
+          "actual_count": 48,
+          "predicted_count": 74,
+          "correct_count": 39,
+          "producers_accuracy": 0.8125,
+          "producers_accuracy_status": "terestimasi",
+          "users_accuracy": 0.527,
+          "users_accuracy_status": "terestimasi",
+          "precision": 0.527,
+          "recall": 0.8125,
+          "f1_score": 0.6393
+        },
+        "3": {
+          "class_name": "Tinggi",
+          "actual_count": 40,
+          "predicted_count": 19,
+          "correct_count": 10,
+          "producers_accuracy": 0.25,
+          "producers_accuracy_status": "terestimasi",
+          "users_accuracy": 0.5263,
+          "users_accuracy_status": "terestimasi",
+          "precision": 0.5263,
+          "recall": 0.25,
+          "f1_score": 0.339
+        }
+      },
+      "weighted_kappa_quadratic": 0.0746
+    },
+    "predicted_distribution": {
+      "Rendah": 2,
+      "Sedang": 74,
+      "Tinggi": 19
+    },
+    "error_distribution": {
+      "exact_match_0": 49,
+      "under_by_1": 30,
+      "under_by_2": 1,
+      "over_by_1": 14,
+      "over_by_2": 1,
+      "within_1_class": 93
+    }
+  },
+  "wp_entropy": {
+    "metrics": {
+      "status": "terestimasi",
+      "n_input": 95,
+      "n_observations": 95,
+      "n_dropped_invalid": 0,
+      "dropped_records": [],
+      "labels": [
+        1,
+        2,
+        3
+      ],
+      "confusion_matrix": [
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          17,
+          25,
+          6
+        ],
+        [
+          8,
+          22,
+          10
+        ]
+      ],
+      "overall_accuracy": 0.4,
+      "cohen_kappa": 0.0568,
+      "per_class": {
+        "1": {
+          "class_name": "Rendah",
+          "actual_count": 7,
+          "predicted_count": 28,
+          "correct_count": 3,
+          "producers_accuracy": 0.4286,
+          "producers_accuracy_status": "terestimasi",
+          "users_accuracy": 0.1071,
+          "users_accuracy_status": "terestimasi",
+          "precision": 0.1071,
+          "recall": 0.4286,
+          "f1_score": 0.1714
+        },
+        "2": {
+          "class_name": "Sedang",
+          "actual_count": 48,
+          "predicted_count": 51,
+          "correct_count": 25,
+          "producers_accuracy": 0.5208,
+          "producers_accuracy_status": "terestimasi",
+          "users_accuracy": 0.4902,
+          "users_accuracy_status": "terestimasi",
+          "precision": 0.4902,
+          "recall": 0.5208,
+          "f1_score": 0.5051
+        },
+        "3": {
+          "class_name": "Tinggi",
+          "actual_count": 40,
+          "predicted_count": 16,
+          "correct_count": 10,
+          "producers_accuracy": 0.25,
+          "producers_accuracy_status": "terestimasi",
+          "users_accuracy": 0.625,
+          "users_accuracy_status": "terestimasi",
+          "precision": 0.625,
+          "recall": 0.25,
+          "f1_score": 0.3571
+        }
+      },
+      "weighted_kappa_quadratic": 0.1846
+    },
+    "predicted_distribution": {
+      "Rendah": 28,
+      "Sedang": 51,
+      "Tinggi": 16
+    },
+    "error_distribution": {
+      "exact_match_0": 38,
+      "under_by_1": 39,
+      "under_by_2": 8,
+      "over_by_1": 10,
+      "over_by_2": 0,
+      "within_1_class": 87
+    }
+  },
+  "mcnemar_ahp_vs_entropy": {
+    "status": "terestimasi",
+    "n_input": 95,
+    "n_observations": 95,
+    "n_dropped_invalid": 0,
+    "dropped_records": [],
+    "table_2x2": {
+      "both_correct_n11": 30,
+      "only_a_correct_n10": 19,
+      "only_b_correct_n01": 8,
+      "both_wrong_n00": 38
+    },
+    "discordant_pairs": 27,
+    "exact_binomial_p": 0.052239,
+    "chi2_continuity_corrected": 3.703704,
+    "asymptotic_p": 0.054292,
+    "recommended_method": "asymptotic_chi2_continuity_corrected",
+    "recommended_p": 0.054292,
+    "model_a": "WP-AHP",
+    "model_b": "WP-Entropy",
+    "alpha": 0.05,
+    "significant_at_alpha": false,
+    "decision": "gagal_tolak_H0",
+    "interpretation": "Belum terdapat bukti statistik yang cukup pada alpha=0.05 untuk menyimpulkan perbedaan probabilitas prediksi benar antara WP-AHP dan WP-Entropy (exact two-sided McNemar p=0.052239, n=95, discordant=27: hanya WP-AHP benar=19, hanya WP-Entropy benar=8). Hasil tidak signifikan bukan bukti bahwa kedua model setara; ukuran sampel kecil membatasi kuasa statistik."
+  },
+  "error_analysis_summary": {
+    "n_ahp_mismatches": 46,
+    "n_gps_gt_20m_among_errors": 32,
+    "n_c4_veg_among_errors": 22,
+    "n_c2_low_among_errors": 34,
+    "by_kelurahan": [
+      {
+        "kelurahan_spasial": "Gading Kasri",
+        "n_titik": 5,
+        "ahp_benar": 5,
+        "ent_benar": 5,
+        "ahp_oa_pct": 100.0,
+        "ent_oa_pct": 100.0
+      },
+      {
+        "kelurahan_spasial": "Kauman",
+        "n_titik": 12,
+        "ahp_benar": 8,
+        "ent_benar": 8,
+        "ahp_oa_pct": 66.67,
+        "ent_oa_pct": 66.67
+      },
+      {
+        "kelurahan_spasial": "Kiduldalem",
+        "n_titik": 16,
+        "ahp_benar": 7,
+        "ent_benar": 5,
+        "ahp_oa_pct": 43.75,
+        "ent_oa_pct": 31.25
+      },
+      {
+        "kelurahan_spasial": "Klojen",
+        "n_titik": 34,
+        "ahp_benar": 10,
+        "ent_benar": 10,
+        "ahp_oa_pct": 29.41,
+        "ent_oa_pct": 29.41
+      },
+      {
+        "kelurahan_spasial": "Oro-Oro Dowo",
+        "n_titik": 19,
+        "ahp_benar": 13,
+        "ent_benar": 4,
+        "ahp_oa_pct": 68.42,
+        "ent_oa_pct": 21.05
+      },
+      {
+        "kelurahan_spasial": "Penanggungan",
+        "n_titik": 2,
+        "ahp_benar": 1,
+        "ent_benar": 1,
+        "ahp_oa_pct": 50.0,
+        "ent_oa_pct": 50.0
+      },
+      {
+        "kelurahan_spasial": "Rampal Celaket",
+        "n_titik": 5,
+        "ahp_benar": 3,
+        "ent_benar": 3,
+        "ahp_oa_pct": 60.0,
+        "ent_oa_pct": 60.0
+      },
+      {
+        "kelurahan_spasial": "Samaan",
+        "n_titik": 2,
+        "ahp_benar": 2,
+        "ent_benar": 2,
+        "ahp_oa_pct": 100.0,
+        "ent_oa_pct": 100.0
+      }
+    ],
+    "sample_cases_top5": [
+      {
+        "kode_anonim": "WP-001",
+        "kelurahan_spasial": "Oro-Oro Dowo",
+        "kesesuaian_aktual_survei": "tinggi",
+        "wp_ahp_class": "Sedang",
+        "wp_entropy_class": "Rendah",
+        "selisih_kelas_ahp": -1,
+        "C1_skor": 5,
+        "C2_skor": 1,
+        "C3_skor": 5,
+        "C4_skor": 1,
+        "C5_skor": 5,
+        "wp_ahp_S": 2.976922,
+        "wp_ahp_V": 9.953787366647815e-06,
+        "sens_change_freq": 0,
+        "akurasi_gps_m": 68.4,
+        "kualitas_gps": "rendah_>50m",
+        "status_bukti_foto": "menunggu_konfirmasi_manusia",
+        "faktor_didukung_data": "Ketidakpastian GPS tinggi (68.4 m > 50 m; potensi salah sel 10 m); Skor C2 kepadatan agregat kelurahan rendah (C2=1 di Oro-Oro Dowo); Piksel terklasifikasi vegetasi pada C4 (skor C4=1) sehingga menekan skor geometrik WP",
+        "catatan_interpretatif": "Model memprediksi kelas lebih rendah daripada penilaian surveyor (under-prediction); kemungkinan surveyor menilai kenyamanan mikro setempat (parkir/teduh/ramai lokal) yang tidak tertangkap agregasi raster 10 m & kelurahan."
+      },
+      {
+        "kode_anonim": "WP-006",
+        "kelurahan_spasial": "Oro-Oro Dowo",
+        "kesesuaian_aktual_survei": "tinggi",
+        "wp_ahp_class": "Sedang",
+        "wp_entropy_class": "Sedang",
+        "selisih_kelas_ahp": -1,
+        "C1_skor": 5,
+        "C2_skor": 1,
+        "C3_skor": 3,
+        "C4_skor": 4,
+        "C5_skor": 4,
+        "wp_ahp_S": 3.186634,
+        "wp_ahp_V": 1.0654990360352723e-05,
+        "sens_change_freq": 0,
+        "akurasi_gps_m": 32.82,
+        "kualitas_gps": "sedang_20-50m",
+        "status_bukti_foto": "menunggu_konfirmasi_manusia",
+        "faktor_didukung_data": "Ketidakpastian GPS sedang (32.8 m; melewati >2 piksel 10 m); Skor C2 kepadatan agregat kelurahan rendah (C2=1 di Oro-Oro Dowo)",
+        "catatan_interpretatif": "Model memprediksi kelas lebih rendah daripada penilaian surveyor (under-prediction); kemungkinan surveyor menilai kenyamanan mikro setempat (parkir/teduh/ramai lokal) yang tidak tertangkap agregasi raster 10 m & kelurahan."
+      },
+      {
+        "kode_anonim": "WP-009",
+        "kelurahan_spasial": "Klojen",
+        "kesesuaian_aktual_survei": "tinggi",
+        "wp_ahp_class": "Sedang",
+        "wp_entropy_class": "Rendah",
+        "selisih_kelas_ahp": -1,
+        "C1_skor": 5,
+        "C2_skor": 1,
+        "C3_skor": 4,
+        "C4_skor": 1,
+        "C5_skor": 4,
+        "wp_ahp_S": 2.680641,
+        "wp_ahp_V": 8.963126963356629e-06,
+        "sens_change_freq": 0,
+        "akurasi_gps_m": 6.2,
+        "kualitas_gps": "sangat_baik_<=10m",
+        "status_bukti_foto": "menunggu_konfirmasi_manusia",
+        "faktor_didukung_data": "Skor C2 kepadatan agregat kelurahan rendah (C2=1 di Klojen); Piksel terklasifikasi vegetasi pada C4 (skor C4=1) sehingga menekan skor geometrik WP",
+        "catatan_interpretatif": "Model memprediksi kelas lebih rendah daripada penilaian surveyor (under-prediction); kemungkinan surveyor menilai kenyamanan mikro setempat (parkir/teduh/ramai lokal) yang tidak tertangkap agregasi raster 10 m & kelurahan."
+      },
+      {
+        "kode_anonim": "WP-011",
+        "kelurahan_spasial": "Oro-Oro Dowo",
+        "kesesuaian_aktual_survei": "sedang",
+        "wp_ahp_class": "Tinggi",
+        "wp_entropy_class": "Sedang",
+        "selisih_kelas_ahp": 1,
+        "C1_skor": 5,
+        "C2_skor": 1,
+        "C3_skor": 4,
+        "C4_skor": 4,
+        "C5_skor": 5,
+        "wp_ahp_S": 3.60739,
+        "wp_ahp_V": 1.2061850801357294e-05,
+        "sens_change_freq": 3,
+        "akurasi_gps_m": 33.36,
+        "kualitas_gps": "sedang_20-50m",
+        "status_bukti_foto": "menunggu_konfirmasi_manusia",
+        "faktor_didukung_data": "Ketidakpastian GPS sedang (33.4 m; melewati >2 piksel 10 m); Nilai V WP-AHP sangat dekat dengan ambang batas kelas (<5%); Sel sensitif terhadap perubahan bobot (3/10 skenario berubah kelas)",
+        "catatan_interpretatif": "Model memprediksi kelas lebih tinggi daripada penilaian surveyor (over-prediction); kemungkinan terdapat hambatan mikro lapangan (kemacetan, parkir padat, larangan berhenti) yang tidak tersedia pada atribut OSM/raster."
+      },
+      {
+        "kode_anonim": "WP-013",
+        "kelurahan_spasial": "Oro-Oro Dowo",
+        "kesesuaian_aktual_survei": "sedang",
+        "wp_ahp_class": "Rendah",
+        "wp_entropy_class": "Rendah",
+        "selisih_kelas_ahp": -1,
+        "C1_skor": 2,
+        "C2_skor": 1,
+        "C3_skor": 4,
+        "C4_skor": 1,
+        "C5_skor": 5,
+        "wp_ahp_S": 2.30243,
+        "wp_ahp_V": 7.698520169117403e-06,
+        "sens_change_freq": 1,
+        "akurasi_gps_m": 57.41,
+        "kualitas_gps": "rendah_>50m",
+        "status_bukti_foto": "menunggu_konfirmasi_manusia",
+        "faktor_didukung_data": "Ketidakpastian GPS tinggi (57.4 m > 50 m; potensi salah sel 10 m); Nilai V WP-AHP sangat dekat dengan ambang batas kelas (<5%); Piksel terklasifikasi vegetasi pada C4 (skor C4=1) sehingga menekan skor geometrik WP; Sel sensitif terhadap perubahan bobot (1/10 skenario berubah kelas)",
+        "catatan_interpretatif": "Model memprediksi kelas lebih rendah daripada penilaian surveyor (under-prediction); kemungkinan surveyor menilai kenyamanan mikro setempat (parkir/teduh/ramai lokal) yang tidak tertangkap agregasi raster 10 m & kelurahan."
+      }
+    ]
+  }
+}

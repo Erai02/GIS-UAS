@@ -1,0 +1,214 @@
+{
+  "generated_utc": "2026-12-15T16:12:00.794523+00:00",
+  "variable": "wp_ahp_V",
+  "crs": "EPSG:32749",
+  "weights": {
+    "method": "queen",
+    "params": {
+      "mode": "queen",
+      "max_possible_neighbors": 8
+    },
+    "n_observations": 87421,
+    "n_directed_links": 693794,
+    "n_undirected_pairs": 346897,
+    "s0_binary": 693794.0,
+    "s0_row_standardized": 87421.0,
+    "mean_neighbors": 7.93624,
+    "min_neighbors": 1,
+    "max_neighbors": 8,
+    "n_islands": 0,
+    "n_connected_components": 1,
+    "largest_component_size": 87421,
+    "component_sizes_top5": [
+      87421
+    ],
+    "binary_is_symmetric": true,
+    "binary_asymmetric_entries": 0,
+    "diagonal_all_zero": true,
+    "row_standardized_max_error": 2.220446049250313e-16,
+    "degree_distribution": {
+      "1": 1,
+      "2": 4,
+      "3": 16,
+      "4": 431,
+      "5": 739,
+      "6": 449,
+      "7": 624,
+      "8": 85157
+    },
+    "island_handling": "Baris pulau (0 tetangga) dibiarkan bernilai 0 pada matriks row-standardized; tidak dihubungkan melewati area NoData."
+  },
+  "global_moran": {
+    "n_observations": 87421,
+    "s0": 87421.0,
+    "s1": 22111.595269,
+    "s2": 349841.129294,
+    "moran_i": 0.8526452355714498,
+    "expected_i": -1.1439029970258522e-05,
+    "ols_slope_scatterplot": 0.8526452355714497,
+    "variance_randomization": 2.89299072140872e-06,
+    "se_randomization": 0.0017008793964913326,
+    "z_score_randomization": 501.3034294849635,
+    "p_value_randomization_two_sided": 0.0,
+    "variance_normality": 2.893005217147387e-06,
+    "se_normality": 0.001700883657734234,
+    "z_score_normality": 501.30217356386,
+    "p_value_normality_two_sided": 0.0,
+    "permutations": 999,
+    "random_seed": 42,
+    "alpha": 0.05,
+    "min_mc_pvalue_resolution": 0.001,
+    "sim_mean": 4.754429597653105e-05,
+    "sim_std": 0.001703365786374773,
+    "z_score_permutation": 500.5370532245066,
+    "p_value_permutation_one_sided": 0.001,
+    "p_value_permutation_two_sided": 0.001,
+    "significant_at_alpha": true,
+    "value_mean": 1.1438899120348657e-05,
+    "value_std_pop": 2.1290801863848668e-06,
+    "raw_quadrant_counts": {
+      "HH_pos_pos": 42575,
+      "LL_neg_neg": 34148,
+      "HL_pos_neg": 5841,
+      "LH_neg_pos": 4857
+    },
+    "interpretation": "Terdapat autokorelasi spasial positif signifikan secara statistik pada alpha=0.05 (I=0.852645 > E[I]=-0.000011, z_rand=501.30, z_perm=500.54, p_perm_two_sided=0.0010, resolusi minimum 1/1000). Nilai kesesuaian WP-AHP (V) cenderung mengelompok secara spasial (tinggi berdekatan dengan tinggi, rendah dengan rendah)."
+  },
+  "exploratory_11_kelurahan": {
+    "status": "eksploratif_terpisah_11_poligon_kelurahan_bukan_pengganti_raster_utama",
+    "n_kelurahan": 11,
+    "variable": "mean_wp_ahp_V",
+    "global_moran": {
+      "n_observations": 11,
+      "s0": 11.0,
+      "s1": 6.814127,
+      "s2": 47.767143,
+      "moran_i": 0.024603226126076114,
+      "expected_i": -0.1,
+      "ols_slope_scatterplot": 0.024603226126076124,
+      "variance_randomization": 0.03368592551855175,
+      "se_randomization": 0.1835372592106348,
+      "z_score_randomization": 0.6788988059534898,
+      "p_value_randomization_two_sided": 0.4972019823400722,
+      "variance_normality": 0.035597162097162086,
+      "se_normality": 0.18867210206377116,
+      "z_score_normality": 0.6604221014294961,
+      "p_value_normality_two_sided": 0.5089829929377192,
+      "permutations": 999,
+      "random_seed": 42,
+      "alpha": 0.05,
+      "min_mc_pvalue_resolution": 0.001,
+      "sim_mean": -0.09339795886058981,
+      "sim_std": 0.1838106247556977,
+      "z_score_permutation": 0.641971513580899,
+      "p_value_permutation_one_sided": 0.253,
+      "p_value_permutation_two_sided": 0.508,
+      "significant_at_alpha": false,
+      "value_mean": 1.163355865105661e-05,
+      "value_std_pop": 8.518137781405183e-07,
+      "raw_quadrant_counts": {
+        "HH_pos_pos": 2,
+        "LL_neg_neg": 4,
+        "HL_pos_neg": 5,
+        "LH_neg_pos": 0
+      },
+      "interpretation": "Tidak terdapat bukti autokorelasi spasial signifikan pada alpha=0.05 (I=0.024603, p_perm_two_sided=0.5080)."
+    },
+    "lisa_summary": {
+      "n_observations": 11,
+      "n_tested": 11,
+      "n_islands_untested": 0,
+      "permutations": 999,
+      "random_seed": 42,
+      "alpha": 0.05,
+      "min_mc_pvalue_resolution": 0.001,
+      "inference_method": "conditional_permutation_two_sided_deviation_from_E_cond",
+      "fdr_method": "Benjamini-Hochberg",
+      "n_significant_raw": 0,
+      "pct_significant_raw": 0.0,
+      "n_significant_fdr": 0,
+      "pct_significant_fdr": 0.0,
+      "local_i_summary": {
+        "min": -0.4245202152206641,
+        "max": 0.4736939389112519,
+        "mean": 0.02460322612607615,
+        "median": 0.020383728113587758,
+        "std": 0.2680446594264217
+      },
+      "clusters_raw": {
+        "0": {
+          "code": 0,
+          "label": "Tidak signifikan",
+          "pixels": 11,
+          "area_ha": 0.11,
+          "pct": 100.0
+        },
+        "1": {
+          "code": 1,
+          "label": "High-High",
+          "pixels": 0,
+          "area_ha": 0.0,
+          "pct": 0.0
+        },
+        "2": {
+          "code": 2,
+          "label": "Low-Low",
+          "pixels": 0,
+          "area_ha": 0.0,
+          "pct": 0.0
+        },
+        "3": {
+          "code": 3,
+          "label": "High-Low",
+          "pixels": 0,
+          "area_ha": 0.0,
+          "pct": 0.0
+        },
+        "4": {
+          "code": 4,
+          "label": "Low-High",
+          "pixels": 0,
+          "area_ha": 0.0,
+          "pct": 0.0
+        }
+      },
+      "clusters_fdr": {
+        "0": {
+          "code": 0,
+          "label": "Tidak signifikan",
+          "pixels": 11,
+          "area_ha": 0.11,
+          "pct": 100.0
+        },
+        "1": {
+          "code": 1,
+          "label": "High-High",
+          "pixels": 0,
+          "area_ha": 0.0,
+          "pct": 0.0
+        },
+        "2": {
+          "code": 2,
+          "label": "Low-Low",
+          "pixels": 0,
+          "area_ha": 0.0,
+          "pct": 0.0
+        },
+        "3": {
+          "code": 3,
+          "label": "High-Low",
+          "pixels": 0,
+          "area_ha": 0.0,
+          "pct": 0.0
+        },
+        "4": {
+          "code": 4,
+          "label": "Low-High",
+          "pixels": 0,
+          "area_ha": 0.0,
+          "pct": 0.0
+        }
+      }
+    }
+  }
+}

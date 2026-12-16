@@ -1,0 +1,7 @@
+# Ekspresi QGIS Raster Calculator Ekuivalen (WP-AHP Baseline)
+# Pastikan nama layer raster skor di QGIS adalah c1_score .. c5_score
+
+S_AHP = ("c1_score@1" ^ 0.208003039499) * ("c2_score@1" ^ 0.135775351091) * ("c3_score@1" ^ 0.297269342374) * ("c4_score@1" ^ 0.186416587294) * ("c5_score@1" ^ 0.172535679741)
+
+# Penyebut sum(S) pada 87.421 sel valid Klojen = 299074.334269208251
+V_AHP = ("wp-ahp-S@1") / 299074.334269208251

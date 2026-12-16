@@ -1,0 +1,39 @@
+{
+  "generated_utc": "2026-12-16T03:53:56.232575+00:00",
+  "archive": "uas_gis_klojen_full_portable.dump",
+  "archive_bytes": 1620163,
+  "sha256": "a459e73fcace729f3612717b8fb9935dec85476bfd5873c2cfb9c5874205c538",
+  "schema": "gis",
+  "no_owner_no_acl": true,
+  "masukan_masyarakat_schema_only": true,
+  "verified_source": {
+    "ok": true,
+    "database": "uas_gis_klojen",
+    "user": "klojen_app",
+    "postgres_version": "PostgreSQL 17.12 on x86_64-windows",
+    "postgis_version": "3.7 USE_GEOS=1 USE_PROJ=1 USE_STATS=1",
+    "gis_tables_total": 32,
+    "kelurahan_valid_epsg32749": 11,
+    "luas_klojen_vektor_ha": 874.08,
+    "kandidat_dalam_klojen": 15,
+    "required_table_counts": {
+      "batas_kecamatan": 1,
+      "batas_kelurahan": 11,
+      "jaringan_jalan": 3163,
+      "persimpangan_jalan": 2246,
+      "poi": 1788,
+      "kepadatan_penduduk": 11,
+      "tutupan_lahan": 983,
+      "wp_hasil_ahp": 1900,
+      "wp_hasil_entropy": 1485,
+      "wp_zona_kesesuaian": 33,
+      "wp_kelurahan_ringkasan": 11,
+      "wp_kandidat_15_lokasi": 15,
+      "wp_sensitivitas": 10,
+      "wp_sensitivitas_zona": 66,
+      "moran_global": 2,
+      "lisa_zona": 2147,
+      "pca_kelurahan": 11
+    }
+  }
+}

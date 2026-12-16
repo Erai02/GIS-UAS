@@ -1,0 +1,13 @@
+{
+  "project": "maps/klojen-tahap11.qgz",
+  "crs_epsg": 32749,
+  "relative_paths": true,
+  "total_groups": 36,
+  "total_layers": 82,
+  "valid_layers": 82,
+  "invalid_layers": [],
+  "non_32749_layers": [],
+  "password_leaks": [],
+  "nan_pseudocolor_renderers": [],
+  "all_ok": true
+}

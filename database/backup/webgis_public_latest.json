@@ -1,0 +1,47 @@
+{
+  "stage": "tahap16_webgis_public_export_allowlist",
+  "generated_utc": "2026-12-15T17:58:44.111589+00:00",
+  "archive": "webgis_public_20261215T175843Z_a18e78318a9b.dump",
+  "archive_bytes": 1550253,
+  "sha256": "a4c255ef2a7bcc3fca69f24e03fae081e5ad540d52191cc93d3b0fe5cb95e38c",
+  "included_data_tables": [
+    "gis.metadata_dataset",
+    "gis.batas_kecamatan",
+    "gis.batas_kelurahan",
+    "gis.jaringan_jalan",
+    "gis.persimpangan_jalan",
+    "gis.poi",
+    "gis.kepadatan_penduduk",
+    "gis.tutupan_lahan",
+    "gis.wp_hasil_ahp",
+    "gis.wp_hasil_entropy",
+    "gis.wp_zona_kesesuaian",
+    "gis.wp_kelurahan_ringkasan",
+    "gis.wp_kandidat_15_lokasi",
+    "gis.wp_sensitivitas",
+    "gis.wp_sensitivitas_zona",
+    "gis.wp_metadata",
+    "gis.moran_global",
+    "gis.lisa_zona",
+    "gis.lisa_kelurahan_ringkasan",
+    "gis.pca_kelurahan",
+    "gis.pca_metadata",
+    "gis.validasi_narasumber_publik",
+    "gis.webgis_stats_publik"
+  ],
+  "included_schema_only_empty_tables": [
+    "gis.masukan_masyarakat"
+  ],
+  "excluded_private_tables": [
+    "gis.survei_staging",
+    "gis.titik_survei",
+    "gis.survei_validasi_t41",
+    "gis.survei_analisis",
+    "gis.survei_kandidat_wp_t41",
+    "gis.survei_kandidat_uji_citra_t41",
+    "gis.validasi_narasumber_15_lokasi",
+    "gis.validasi_narasumber_audit",
+    "gis.validasi_narasumber_ringkasan"
+  ],
+  "privacy_guarantee": "Allowlist ketat: ZERO NIM, ZERO foto, ZERO UUID survei, ZERO koordinat survei individu, ZERO GPS track, ZERO riwayat/nama pelapor masukan_masyarakat (tabel kosong schema-only), ZERO identitas & catatan bebas narasumber (hanya agregat teranonimkan validasi_narasumber_publik)."
+}

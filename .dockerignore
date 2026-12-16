@@ -1,0 +1,48 @@
+# ==============================================================================
+# Docker build context exclusions (STRICT PRIVACY & SIZE SHIELD)
+# Memastikan image produksi Railway tidak pernah membawa kredensial, PII survei,
+# foto lapangan, NIM individu, ataupun dump database penelitian privat.
+# ==============================================================================
+.git/
+.gitignore
+.env
+.env.*
+.venv/
+venv/
+**/node_modules/
+**/__pycache__/
+**/*.py[cod]
+**/*.tmp
+**/*.bak
+**/*.log
+*.pw
+*.pgpass
+*.pem
+*.key
+*.zip
+*.zip.sha256
+
+# Data lokal & privat yang tidak boleh masuk image produksi WebGIS publik
+data/local-pg/
+data/local-installers/
+data/raw/
+data/processed/survey/
+data/processed/ahp/
+data/processed/demo_dosen/
+data/processed/landcover_experiments/
+database/backup/uas_gis_klojen_full_portable.*
+database/backup/pre_*
+database/backup/submission_*
+database/backup/klojen_*
+database/backup/tahap*
+database/backup/webgis_public_2026*
+individual/
+maps/
+reports/
+submission/
+models/retrained/
+models/active_model_config.json
+*.bat
+*.pdf
+*.docx
+*.pptx

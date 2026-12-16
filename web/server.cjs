@@ -40,7 +40,7 @@ function createApp() {
 if (require.main === module) {
   const { app, close } = createApp();
   const host = process.env.WEBGIS_HOST || '127.0.0.1';
-  const port = Number(process.env.WEBGIS_PORT || process.env.PORT || 3000);
+  const port = Number(process.env.PORT || process.env.WEBGIS_PORT || 3000);
 
   const server = app.listen(port, host, () => {
     console.log(`WebGIS Klojen berjalan pada http://${host}:${port}`);

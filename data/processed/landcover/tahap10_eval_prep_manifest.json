@@ -1,0 +1,20 @@
+{
+  "stage": "tahap10_evaluation_prep_locked",
+  "generated_utc": "2026-12-15T14:18:37.290735+00:00",
+  "status": "siap_untuk_tahap10_evaluasi_final_belum_dijalankan",
+  "note": "Versi model dan manifest sampel uji dikunci sebelum evaluasi final Tahap 10; model tidak diperbaiki berdasarkan hasil titik uji.",
+  "locked_models": {
+    "rf_raster_sha256": "f46359d82d1a8aee6f6fd155299e567ba45b9021144d8bcf78fc1bbbb676dd72",
+    "svm_raster_sha256": "a54db772c0474733442e5d9f7253dc68e7b21bf6c84bbefef6889daa4b8bcc50",
+    "candidate_model": "tahap5-svm-v1"
+  },
+  "training_split_sha256": "528ee3c97d0eb11c92668a6d80517ecfd5df9cf8346ba1333dceed9641e7e703",
+  "extracted_csv": "data/processed/landcover/test_predictions_extracted.csv",
+  "extracted_csv_sha256": "4bf7be8da0cb3de8747db22cb88188f19338a09ebe248b3ca50d283ed3e51baf",
+  "n_tier1_gps_le10m": 15,
+  "n_tier2_homogen_le20m": 19,
+  "missing_actual_classes_in_test": [
+    3
+  ],
+  "all_predictions_valid_nonzero": true
+}

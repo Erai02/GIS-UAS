@@ -1,0 +1,174 @@
+{
+  "stage": "tahap4_1_validasi_survei",
+  "generated_utc": "2026-12-15T14:18:16.778956+00:00",
+  "source_normalized_sha256": "ed174fdbd9ab4e8c45ef9f44cfabdf72343526ca8cb908df0b464b3d47f2faa9",
+  "counts": {
+    "A_seluruh_pengiriman": 101,
+    "B_lolos_struktur": 101,
+    "C_bukti_lapangan_terverifikasi_manusia": 0,
+    "D_atribut_administrasi_cocok_big": 69,
+    "E1_kandidat_wp_ketat": 49,
+    "E2_kandidat_wp_inklusif": 95,
+    "F1_uji_citra_gps_le10m": 15,
+    "F2_uji_citra_diperluas_homogen_le20m": 19,
+    "G_perlu_pemeriksaan": 101
+  },
+  "per_surveyor": {
+    "A": {
+      "A_total": 25,
+      "B_lolos_struktur": 25,
+      "C_bukti_terverifikasi_manusia": 0,
+      "C_ai_kandidat_sesuai": 0,
+      "D_admin_cocok_big": 13,
+      "E1_wp_ketat_t4": 5,
+      "E2_wp_inklusif_t41": 24,
+      "F1_uji_citra_le10m": 0,
+      "F2_uji_citra_homogen_le20m": 0,
+      "G_perlu_pemeriksaan": 25,
+      "anomali_identitas_kode": 1,
+      "gps_sentuh_batas_kec": 0,
+      "kurang_dari_25_terverifikasi_manusia": 25
+    },
+    "B": {
+      "A_total": 25,
+      "B_lolos_struktur": 25,
+      "C_bukti_terverifikasi_manusia": 0,
+      "C_ai_kandidat_sesuai": 5,
+      "D_admin_cocok_big": 16,
+      "E1_wp_ketat_t4": 16,
+      "E2_wp_inklusif_t41": 23,
+      "F1_uji_citra_le10m": 4,
+      "F2_uji_citra_homogen_le20m": 4,
+      "G_perlu_pemeriksaan": 25,
+      "anomali_identitas_kode": 0,
+      "gps_sentuh_batas_kec": 2,
+      "kurang_dari_25_terverifikasi_manusia": 25
+    },
+    "C": {
+      "A_total": 25,
+      "B_lolos_struktur": 25,
+      "C_bukti_terverifikasi_manusia": 0,
+      "C_ai_kandidat_sesuai": 9,
+      "D_admin_cocok_big": 19,
+      "E1_wp_ketat_t4": 16,
+      "E2_wp_inklusif_t41": 25,
+      "F1_uji_citra_le10m": 9,
+      "F2_uji_citra_homogen_le20m": 13,
+      "G_perlu_pemeriksaan": 25,
+      "anomali_identitas_kode": 0,
+      "gps_sentuh_batas_kec": 0,
+      "kurang_dari_25_terverifikasi_manusia": 25
+    },
+    "D": {
+      "A_total": 26,
+      "B_lolos_struktur": 26,
+      "C_bukti_terverifikasi_manusia": 0,
+      "C_ai_kandidat_sesuai": 25,
+      "D_admin_cocok_big": 21,
+      "E1_wp_ketat_t4": 12,
+      "E2_wp_inklusif_t41": 23,
+      "F1_uji_citra_le10m": 2,
+      "F2_uji_citra_homogen_le20m": 2,
+      "G_perlu_pemeriksaan": 26,
+      "anomali_identitas_kode": 3,
+      "gps_sentuh_batas_kec": 0,
+      "kurang_dari_25_terverifikasi_manusia": 25
+    }
+  },
+  "identitas_breakdown": {
+    "konsisten_otomatis": 97,
+    "anomali_nim_usulan_ai": 3,
+    "anomali_kode_usulan_ai": 1
+  },
+  "administrasi_breakdown": {
+    "cocok_big_aman": 49,
+    "berbeda_kelurahan_pakai_big": 30,
+    "radius_gps_sentuh_batas_kecamatan": 2,
+    "cocok_big_gps_sentuh_batas_kelurahan": 20
+  },
+  "gps_quality_breakdown": {
+    "rendah_>50m": 9,
+    "sedang_20-50m": 64,
+    "sangat_baik_<=10m": 16,
+    "baik_10-20m": 12
+  },
+  "ai_photo_status_breakdown": {
+    "kandidat_sesuai_ai": 39,
+    "perlu_pemeriksaan_ai": 61,
+    "tidak_terbaca_ai": 1
+  },
+  "ai_paper_visible_breakdown": {
+    "True": 100,
+    "False": 1
+  },
+  "human_decision_breakdown": {
+    "menunggu_konfirmasi": 101
+  },
+  "uji_citra_tier1_classes": {
+    "area terbangun atau permukaan kedap air": 14,
+    "vegetasi": 1
+  },
+  "uji_citra_tier2_classes": {
+    "area terbangun atau permukaan kedap air": 16,
+    "vegetasi": 3
+  },
+  "unknown26_ai_proposals": {
+    "tidak dapat dipastikan": 5,
+    "area terbangun atau permukaan kedap air": 16,
+    "vegetasi": 5
+  },
+  "anomalies_count": 4,
+  "gps_tracks": {
+    "gps_tracks_dir": "data/raw/survey/gps-tracks",
+    "original_track_files_count": 0,
+    "sequence_line_gpkg": "data/processed/survey/garis-urutan-kunjungan-survei.gpkg",
+    "sequence_line_label": "Garis Urutan Kunjungan Survei",
+    "disclaimer": "Bukan GPS track asli; disusun dari urutan waktu pengiriman titik per surveyor.",
+    "per_surveyor": [
+      {
+        "surveyor": "A",
+        "nama_layer": "Garis Urutan Kunjungan Survei (Bukan GPS Track Asli)",
+        "jumlah_titik": 25,
+        "waktu_mulai": "2026-12-15T11:20:52.819+07:00",
+        "waktu_selesai": "2026-12-15T12:19:20.387+07:00",
+        "panjang_urutan_m": 2555.42,
+        "status_gps_track_asli": "belum_tersedia",
+        "catatan": "Garis penghubung kronologis titik survei; BUKAN rekaman GPS track perjalanan asli."
+      },
+      {
+        "surveyor": "B",
+        "nama_layer": "Garis Urutan Kunjungan Survei (Bukan GPS Track Asli)",
+        "jumlah_titik": 25,
+        "waktu_mulai": "2026-12-15T09:53:28.316+07:00",
+        "waktu_selesai": "2026-12-15T11:19:42.039+07:00",
+        "panjang_urutan_m": 3533.01,
+        "status_gps_track_asli": "belum_tersedia",
+        "catatan": "Garis penghubung kronologis titik survei; BUKAN rekaman GPS track perjalanan asli."
+      },
+      {
+        "surveyor": "C",
+        "nama_layer": "Garis Urutan Kunjungan Survei (Bukan GPS Track Asli)",
+        "jumlah_titik": 25,
+        "waktu_mulai": "2026-12-15T10:30:06.047+07:00",
+        "waktu_selesai": "2026-12-15T12:32:57.919+07:00",
+        "panjang_urutan_m": 4179.66,
+        "status_gps_track_asli": "belum_tersedia",
+        "catatan": "Garis penghubung kronologis titik survei; BUKAN rekaman GPS track perjalanan asli."
+      },
+      {
+        "surveyor": "D",
+        "nama_layer": "Garis Urutan Kunjungan Survei (Bukan GPS Track Asli)",
+        "jumlah_titik": 26,
+        "waktu_mulai": "2026-12-15T12:46:09.857+07:00",
+        "waktu_selesai": "2026-12-15T14:07:41.057+07:00",
+        "panjang_urutan_m": 5081.14,
+        "status_gps_track_asli": "belum_tersedia",
+        "catatan": "Garis penghubung kronologis titik survei; BUKAN rekaman GPS track perjalanan asli."
+      }
+    ]
+  },
+  "target_status": {
+    "target_kelompok_100": "TERPENUHI_STRUKTUR_101_MENUNGGU_KONFIRMASI_FOTO_MANUSIA",
+    "kekurangan_verifikasi_manusia_kelompok": 100
+  }
+}

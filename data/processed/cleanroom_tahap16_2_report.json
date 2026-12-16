@@ -1,0 +1,224 @@
+{
+  "stage": "tahap16_2_cleanroom_verification",
+  "generated_utc": "2026-12-16T04:27:33.338540+00:00",
+  "portable_zip": "submission/UAS_GIS_Full_Portable.zip",
+  "portable_zip_sha256": "189799244ef448e8c7a62b57f1b3e0293fd4d68392d1b869481bf19ea1435656",
+  "cleanroom_dir": "D:\\Test GIS Collaborator",
+  "isolated_test_db": "uas_gis_klojen_collab_test",
+  "isolated_test_user": "klojen_collab_test",
+  "pg_bin_used": "D:\\Project\\GIS\\data\\local-pg\\pgsql\\bin",
+  "qgis_python_used": "C:\\Program Files\\QGIS 3.44.16\\bin\\python-qgis-ltr.bat",
+  "total_elapsed_seconds": 281.24,
+  "steps_total": 26,
+  "steps_passed": 26,
+  "steps_failed": [],
+  "all_passed": true,
+  "steps": [
+    {
+      "step": "00_extract_portable_zip",
+      "ok": true,
+      "elapsed_seconds": 1.17,
+      "target_dir": "D:\\Test GIS Collaborator"
+    },
+    {
+      "step": "01_setup_first_run",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 154.7,
+      "stdout_tail": "  Konfigurasi .env        : OK\n  Database & Restore      : OK\n  Dataset Penelitian      : OK\n  Model ML RF & SVM       : OK\n  Smoke Test              : OK\n========================================================================\n[SUKSES] Setup proyek selesai dan siap digunakan! Peringatan opsional: 0\n         Jalankan RUN_PROJECT.bat untuk membuka menu utama.",
+      "stderr_tail": ""
+    },
+    {
+      "step": "02_setup_second_run_idempotent",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 10.12,
+      "stdout_tail": "  Konfigurasi .env        : OK\n  Database & Restore      : OK\n  Dataset Penelitian      : OK\n  Model ML RF & SVM       : OK\n  Smoke Test              : OK\n========================================================================\n[SUKSES] Setup proyek selesai dan siap digunakan! Peringatan opsional: 0\n         Jalankan RUN_PROJECT.bat untuk membuka menu utama.",
+      "stderr_tail": ""
+    },
+    {
+      "step": "03_verify_restored_db",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 0.52,
+      "stdout_tail": "    \"wp_kandidat_15_lokasi\": 15,\n    \"wp_sensitivitas\": 10,\n    \"wp_sensitivitas_zona\": 66,\n    \"moran_global\": 2,\n    \"lisa_zona\": 2147,\n    \"pca_kelurahan\": 11\n  }\n}",
+      "stderr_tail": ""
+    },
+    {
+      "step": "04_verify_portability_and_manifest",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 2.03,
+      "stdout_tail": "    \"status\": \"ok\",\n    \"package_version\": \"16.2.0\",\n    \"checked\": 40,\n    \"missing_required\": [],\n    \"mismatches\": []\n  },\n  \"overall_ok\": true\n}",
+      "stderr_tail": ""
+    },
+    {
+      "step": "05_webgis_api_tests",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 2.71,
+      "stdout_tail": "ℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2133.8486",
+      "stderr_tail": "npm notice run uas-sig-klojen-web@1.0.0 test\nnpm notice run node --test tests/api.test.cjs"
+    },
+    {
+      "step": "06_webgis_live_http_endpoints",
+      "ok": true,
+      "elapsed_seconds": 0.47,
+      "detail": {
+        "health_ok": true,
+        "kelurahan": 11,
+        "candidates": 15
+      }
+    },
+    {
+      "step": "07_ml_check_rf_pretrained",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 4.09,
+      "stdout_tail": "      1,\n      1,\n      1,\n      1\n    ]\n  }\n}\n[OK] Operasi Machine Learning selesai.",
+      "stderr_tail": ""
+    },
+    {
+      "step": "08_ml_check_svm_pretrained",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 3.9,
+      "stdout_tail": "      1,\n      1,\n      1,\n      1\n    ]\n  }\n}\n[OK] Operasi Machine Learning selesai.",
+      "stderr_tail": ""
+    },
+    {
+      "step": "09_ml_retrain_rf_isolated",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 10.21,
+      "stdout_tail": "          \"precision_users_acc\": 0.5143,\n          \"recall_producers_acc\": 0.3186,\n          \"f1\": 0.3934\n        }\n      }\n    }\n  }\n}",
+      "stderr_tail": ""
+    },
+    {
+      "step": "10_ml_retrain_svm_isolated",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 5.97,
+      "stdout_tail": "          \"precision_users_acc\": 0.8824,\n          \"recall_producers_acc\": 0.2655,\n          \"f1\": 0.4082\n        }\n      }\n    }\n  }\n}",
+      "stderr_tail": "D:\\Test GIS Collaborator\\.venv\\Lib\\site-packages\\sklearn\\svm\\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`\n  warnings.warn(\nD:\\Test GIS Collaborator\\.venv\\Lib\\site-packages\\sklearn\\svm\\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`\n  warnings.warn(\nD:\\Test GIS Collaborator\\.venv\\Lib\\site-packages\\sklearn\\svm\\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`\n  warnings.warn(\nD:\\Test GIS Collaborator\\.venv\\Lib\\site-packages\\sklearn\\svm\\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`\n  warnings.warn("
+    },
+    {
+      "step": "11_baseline_models_untouched_after_retrain",
+      "ok": true,
+      "rf_unchanged": true,
+      "svm_unchanged": true
+    },
+    {
+      "step": "12_ml_predict_raster_isolated",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 7.01,
+      "stdout_tail": "            \"area_ha\": 4.59,\n            \"pct_valid_area\": 0.53\n          }\n        }\n      }\n    }\n  }\n}",
+      "stderr_tail": ""
+    },
+    {
+      "step": "13_ml_restore_baseline",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 3.24,
+      "stdout_tail": "    \"model_path\": \"models/svm/svm_pipeline.joblib\",\n    \"metadata_path\": \"models/svm/svm_metadata.json\",\n    \"webgis_and_article_baseline\": \"models/svm/svm_pipeline.joblib (tahap5-svm-v1, tidak pernah diubah oleh retrain eksperimen)\",\n    \"updated_utc\": \"2026-12-16T04:26:17.984262+00:00\"\n  },\n  \"baseline_models_intact\": true\n}\n[OK] Operasi Machine Learning selesai.",
+      "stderr_tail": ""
+    },
+    {
+      "step": "14_gis_wp_calculation",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 1.05,
+      "stdout_tail": "WP-AHP OK: S=[1.1551, 4.7963] (mean=3.4211), sum(V)=1.000000000000000, log_vs_direct_diff=4.50e-16\nWP-ENTROPY OK: S=[1.1092, 4.7697] (mean=3.1097), sum(V)=1.000000000000000, log_vs_direct_diff=5.42e-16",
+      "stderr_tail": ""
+    },
+    {
+      "step": "15_gis_moran_global",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 2.08,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "step": "16_gis_lisa_and_fdr",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 0.75,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "step": "17_gis_pca_clustering",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 2.62,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "step": "18_gis_accuracy_evaluation_lc_and_wp",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 5.46,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "step": "19_individual_experiment_firman",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 15.39,
+      "stdout_tail": "[Tahap 14:firman] Menjalankan eksperimen personal penuh (NIM *0083, res=30m, GLCM=3x3, buf=250m)...\n[Tahap 14:firman] Selesai (12.19s) | vs Kelompok: 30.75% berubah | Moran I=0.6232\n[Tahap 14] Ringkasan semua anggota diperbarui aman (4 anggota) -> individual/tahap14_all_members_summary.json",
+      "stderr_tail": "fatal: not a git repository (or any of the parent directories): .git"
+    },
+    {
+      "step": "20_demo_dosen",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 4.36,
+      "stdout_tail": "  },\n  \"moran_demo\": {\n    \"moran_i\": 0.774802,\n    \"z_score\": 226.56,\n    \"p_perm\": 0.005\n  },\n  \"comparison_png\": \"data/processed/demo_dosen/demo_20261216T042648Z/perbandingan_demo_vs_baseline.png\"\n}",
+      "stderr_tail": ""
+    },
+    {
+      "step": "21_qgis_open_final_project_91_layers",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 4.79,
+      "stdout_tail": "QGIS clean-room: read=True, total=91, valid=91, orig_leaks=0",
+      "stderr_tail": ""
+    },
+    {
+      "step": "22_regenerate_4_a3_maps",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 14.72,
+      "stdout_tail": "=== TAHAP 13: PEMBUATAN EMPAT PETA A3 FINAL (PDF A3 + PNG 300 DPI + QGIS) ===\nTahap 13 A3 Maps OK: {\"project\": \"maps/klojen-peta-final.qgz\", \"paper_size\": \"A3 Portrait (297 x 420 mm)\", \"dpi\": 300, \"crs\": \"EPSG:32749\", \"maps\": [{\"layout\": \"01_Peta_Kesesuaian_WP_AHP_A3\", \"pdf\": \"maps/final/01-peta-kesesuaian-A3.pdf\", \"pdf_bytes\": 5611149, \"png\": \"maps/final/01-peta-kesesuaian-A3.png\", \"png_bytes\": 1925341, \"scale\": \"1:17400\"}, {\"layout\": \"02_Peta_Sensitivitas_WP_A3\", \"pdf\": \"maps/final/02-peta-sensitivitas-A3.pdf\", \"pdf_bytes\": 5290641, \"png\": \"maps/final/02-peta-sensitivitas-A3.png\", \"png_bytes\": 1805490, \"scale\": \"1:17400\"}, {\"layout\": \"03_Peta_LISA_FDR_A3\", \"pdf\": \"maps/final/03-peta-LISA-A3.pdf\", \"pdf_bytes\": 5262423, \"png\": \"maps/final/03-peta-LISA-A3.png\", \"png_bytes\": 1850313, \"scale\": \"1:17400\"}, {\"layout\": \"04_Peta_Tutupan_Lahan_SVM_A3\", \"pdf\": \"maps/final/04-peta-tutupan-lahan-A3.pdf\", \"pdf_bytes\": 4934378, \"png\": \"maps/final/04-peta-tutupan-lahan-A3.png\", \"png_bytes\": 1812814, \"scale\": \"1:17400\"}]}",
+      "stderr_tail": "D:\\Test GIS Collaborator\\docs\\stage13-maps\\build_a3_maps.py:378: DeprecationWarning: QgsLayoutItemLegend.setStyleFont() is deprecated\n  leg.setStyleFont(QgsLegendStyle.Subgroup, QFont('Arial', 8, QFont.Bold))\nD:\\Test GIS Collaborator\\docs\\stage13-maps\\build_a3_maps.py:379: DeprecationWarning: QgsLayoutItemLegend.setStyleFont() is deprecated\n  leg.setStyleFont(QgsLegendStyle.SymbolLabel, QFont('Arial', 8))\nERROR 6: The PNG driver does not support update access to existing datasets.\nERROR 6: The PNG driver does not support update access to existing datasets.\nERROR 6: The PNG driver does not support update access to existing datasets.\nERROR 6: The PNG driver does not support update access to existing datasets."
+    },
+    {
+      "step": "23_regenerate_article_docx_pdf",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 10.12,
+      "stdout_tail": "Tahap 16.1 Artikel OK: {\"stage\": \"tahap16_1_artikel_ilmiah_kelompok\", \"generated_utc\": \"2026-12-16T04:27:19.675975+00:00\", \"template\": \"Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi — SINTA 2, IAII, official template 2024)\", \"pdf_export_engine\": \"Microsoft Word 16.0 COM ExportAsFixedFormat (100% identik dengan DOCX, ZERO browser header/footer)\", \"status\": \"DRAF HASIL SEMENTARA\", \"affiliation_confirmed\": true, \"author_emails_count\": 4, \"corresponding_author\": \"Erai Bagusalim\", \"corresponding_email\": \"240605110088@student.uin-malang.ac.id\", \"docx\": \"reports/final/artikel-ilmiah-kelompok.docx\", \"docx_bytes\": 2157688, \"pdf\": \"reports/final/artikel-ilmiah-kelompok.pdf\", \"pdf_bytes\": 960240, \"pdf_pages\": 8, \"pdf_page_size_mm\": \"210.0 x 297.0\", \"within_8_to_12_pages\": true, \"within_resti_6_to_10_pages\": true, \"browser_header_footer_leak\": false, \"n_references\": 23, \"n_lecturer_references\": 5, \"n_figures\": 6, \"n_tables\": 9, \"citation_parity_ok\": true, \"bibtex\": \"reports/final/referensi.bib\"}",
+      "stderr_tail": ""
+    },
+    {
+      "step": "24_python_research_unit_tests",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 6.83,
+      "stdout_tail": "  \"input_file\": \"C:\\\\Users\\\\Erai\\\\AppData\\\\Local\\\\Temp\\\\tmp85fpzlmn\\\\test_dec.csv\",\n  \"input_sha256\": \"43b9085439affb7cb71bb2a661387e17cb4f78f35707e06a6476b02ad1705b5a\",\n  \"dataset_sha256\": \"ed174fdbd9ab4e8c45ef9f44cfabdf72343526ca8cb908df0b464b3d47f2faa9\",\n  \"rows_read\": 1,\n  \"decisions_nonempty\": 1,\n  \"changed\": 1,\n  \"unchanged\": 0\n}",
+      "stderr_tail": "Ran 0 tests in 0.000s\n\nOK\n\n----------------------------------------------------------------------\nRan 0 tests in 0.000s\n\nOK"
+    },
+    {
+      "step": "25_database_unit_tests",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_seconds": 3.95,
+      "stdout_tail": "",
+      "stderr_tail": "...\n----------------------------------------------------------------------\nRan 3 tests in 3.730s\n\nOK"
+    }
+  ]
+}

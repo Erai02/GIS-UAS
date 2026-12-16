@@ -1,0 +1,100 @@
+{
+  "stage": "tahap5_glcm",
+  "generated_utc": "2026-12-15T14:07:16.634303+00:00",
+  "elapsed_seconds": 5.389,
+  "input_signature": "ff601fd3086cf99e455076a45e7f6b446569b9ba26d62c2c8c18f00660a8bc75",
+  "parameters": {
+    "band": "B08",
+    "window_size": 5,
+    "levels": 16,
+    "distance": 1,
+    "angles_deg": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "symmetric": true,
+    "normed": true,
+    "quant_min": 0.0,
+    "quant_max": 0.6,
+    "band_sha256": "5a7cbbf71d124c0637c2648e158e2f49c238f1061eb4f290c2063a5f1403c63c",
+    "mask_sha256": "14372f7776afdfe470fba4391f945653933b1e8625d1e4cd90c04005db80527e"
+  },
+  "crs": "EPSG:32749",
+  "resolution_m": 10.0,
+  "nodata": -9999.0,
+  "note": "GLCM texture entropy adalah fitur tekstur lokal citra, berbeda dari pembobotan Entropy Tahap 7.",
+  "features": {
+    "contrast": {
+      "path": "data/processed/glcm/w5/glcm_b08_w5_contrast.tif",
+      "sha256": "cacc894144d2527eee6863e38c13f69bb43f413dde6e14e34342294489b3350f",
+      "valid_pixels_in_klojen": 87421,
+      "nodata_pixels_in_klojen": 0,
+      "min_in_klojen": 0.0,
+      "mean_in_klojen": 1.3525195121765137,
+      "std_in_klojen": 1.162186861038208,
+      "max_in_klojen": 27.815624237060547
+    },
+    "dissimilarity": {
+      "path": "data/processed/glcm/w5/glcm_b08_w5_dissimilarity.tif",
+      "sha256": "08768ae42700bb39a1de040fa917409d4c1bf910181edcaa927368c3eaf18825",
+      "valid_pixels_in_klojen": 87421,
+      "nodata_pixels_in_klojen": 0,
+      "min_in_klojen": 0.0,
+      "mean_in_klojen": 0.7854978442192078,
+      "std_in_klojen": 0.32247379422187805,
+      "max_in_klojen": 3.890625
+    },
+    "homogeneity": {
+      "path": "data/processed/glcm/w5/glcm_b08_w5_homogeneity.tif",
+      "sha256": "b3e3c519e8c079435f493fdf5da040b4599cd6259e56521d5cded34faffadf2f",
+      "valid_pixels_in_klojen": 87421,
+      "nodata_pixels_in_klojen": 0,
+      "min_in_klojen": 0.23330160975456238,
+      "mean_in_klojen": 0.6600939035415649,
+      "std_in_klojen": 0.10225258767604828,
+      "max_in_klojen": 1.0
+    },
+    "asm": {
+      "path": "data/processed/glcm/w5/glcm_b08_w5_asm.tif",
+      "sha256": "82705387d3548f5bc6f37285eeff3abf76e2df55d03ea451c4b667ed5d855b2f",
+      "valid_pixels_in_klojen": 87421,
+      "nodata_pixels_in_klojen": 0,
+      "min_in_klojen": 0.03501953184604645,
+      "mean_in_klojen": 0.17766831815242767,
+      "std_in_klojen": 0.10310565680265427,
+      "max_in_klojen": 1.0
+    },
+    "energy": {
+      "path": "data/processed/glcm/w5/glcm_b08_w5_energy.tif",
+      "sha256": "2e7ff8d25a843f9b851c14adbe2f2627142e50501dc2dd592653a5e81d80d540",
+      "valid_pixels_in_klojen": 87421,
+      "nodata_pixels_in_klojen": 0,
+      "min_in_klojen": 0.18656857311725616,
+      "mean_in_klojen": 0.40629324316978455,
+      "std_in_klojen": 0.1092836856842041,
+      "max_in_klojen": 1.0
+    },
+    "correlation": {
+      "path": "data/processed/glcm/w5/glcm_b08_w5_correlation.tif",
+      "sha256": "cae756505045508275ce19828d789ef6f0a51c887aa9e5271206f23856aeaecd",
+      "valid_pixels_in_klojen": 87421,
+      "nodata_pixels_in_klojen": 0,
+      "min_in_klojen": -0.30437755584716797,
+      "mean_in_klojen": 0.291755735874176,
+      "std_in_klojen": 0.1759723722934723,
+      "max_in_klojen": 1.0
+    },
+    "glcm_entropy": {
+      "path": "data/processed/glcm/w5/glcm_b08_w5_glcm_entropy.tif",
+      "sha256": "94cdf1f4be79d88365a868d60c617759638cc80c7d07d42659398629a08e1c04",
+      "valid_pixels_in_klojen": 87421,
+      "nodata_pixels_in_klojen": 0,
+      "min_in_klojen": 0.0,
+      "mean_in_klojen": 2.0824263095855713,
+      "std_in_klojen": 0.4840785264968872,
+      "max_in_klojen": 3.4105191230773926
+    }
+  }
+}

@@ -1,0 +1,499 @@
+{
+  "stage": "tahap8_sensitivity_analysis",
+  "generated_utc": "2026-12-15T15:31:15.389074+00:00",
+  "baseline": "WP-AHP",
+  "normalization_method": "OAT ±20% diterapkan sebelum normalisasi (w'_j = w_j*(1+delta), lalu w'' = w'/sum(w')); ambang kelas V baseline dikunci tetap.",
+  "scenarios": [
+    {
+      "scenario": "C1-minus20",
+      "criterion": "C1",
+      "delta_pre_norm_pct": -20.0,
+      "weight_initial": 0.2080030394991369,
+      "weight_pre_norm": 0.16640243159930954,
+      "weight_final_norm": 0.17362535178018668,
+      "actual_norm_weight_change_pct": -16.5275,
+      "weights_final_all": {
+        "C1": 0.17362535178018668,
+        "C2": 0.14166886186558172,
+        "C3": 0.31017271591013834,
+        "C4": 0.19450824868058236,
+        "C5": 0.18002482176351087
+      },
+      "valid_pixels": 87421,
+      "changed_pixels": 3592,
+      "changed_pct": 4.1089,
+      "upgraded_pixels": 1975,
+      "downgraded_pixels": 1617,
+      "changed_area_ha": 35.92,
+      "transition_matrix_3x3": [
+        [
+          5339,
+          135,
+          0
+        ],
+        [
+          374,
+          41672,
+          1840
+        ],
+        [
+          0,
+          1243,
+          36818
+        ]
+      ],
+      "class_raster": "data/processed/wp/sensitivity/wp-sens-C1-minus20-class.tif",
+      "class_raster_sha256": "2f019d9c4bfe9fffeb83bfce6336b3c1c3d56800799512e142b020ad72940aca"
+    },
+    {
+      "scenario": "C1-plus20",
+      "criterion": "C1",
+      "delta_pre_norm_pct": 20.0,
+      "weight_initial": 0.2080030394991369,
+      "weight_pre_norm": 0.24960364739896426,
+      "weight_final_norm": 0.2396346982767594,
+      "actual_norm_weight_change_pct": 15.2073,
+      "weights_final_all": {
+        "C1": 0.2396346982767594,
+        "C2": 0.13035260354279155,
+        "C3": 0.2853966675132021,
+        "C4": 0.17897127351894498,
+        "C5": 0.16564475714830212
+      },
+      "valid_pixels": 87421,
+      "changed_pixels": 1365,
+      "changed_pct": 1.5614,
+      "upgraded_pixels": 613,
+      "downgraded_pixels": 752,
+      "changed_area_ha": 13.65,
+      "transition_matrix_3x3": [
+        [
+          5214,
+          260,
+          0
+        ],
+        [
+          72,
+          43461,
+          353
+        ],
+        [
+          0,
+          680,
+          37381
+        ]
+      ],
+      "class_raster": "data/processed/wp/sensitivity/wp-sens-C1-plus20-class.tif",
+      "class_raster_sha256": "0c0cd4dccf029bebe997b5ed747cc49903f5464e40c439e502ab878bca1882e3"
+    },
+    {
+      "scenario": "C2-minus20",
+      "criterion": "C2",
+      "delta_pre_norm_pct": -20.0,
+      "weight_initial": 0.13577535109149685,
+      "weight_pre_norm": 0.10862028087319749,
+      "weight_final_norm": 0.11165220432157784,
+      "actual_norm_weight_change_pct": -17.767,
+      "weights_final_all": {
+        "C1": 0.21380903896555362,
+        "C2": 0.11165220432157784,
+        "C3": 0.3055670367126663,
+        "C4": 0.19162004301730787,
+        "C5": 0.1773516769828944
+      },
+      "valid_pixels": 87421,
+      "changed_pixels": 2507,
+      "changed_pct": 2.8677,
+      "upgraded_pixels": 1426,
+      "downgraded_pixels": 1081,
+      "changed_area_ha": 25.07,
+      "transition_matrix_3x3": [
+        [
+          5254,
+          220,
+          0
+        ],
+        [
+          275,
+          42405,
+          1206
+        ],
+        [
+          0,
+          806,
+          37255
+        ]
+      ],
+      "class_raster": "data/processed/wp/sensitivity/wp-sens-C2-minus20-class.tif",
+      "class_raster_sha256": "d35c2bf14ebef98449e87ee095a0250ca3d785ac9ed86f3a63ac95d045d04550"
+    },
+    {
+      "scenario": "C2-plus20",
+      "criterion": "C2",
+      "delta_pre_norm_pct": 20.0,
+      "weight_initial": 0.13577535109149685,
+      "weight_pre_norm": 0.1629304213097962,
+      "weight_final_norm": 0.1586230025376489,
+      "actual_norm_weight_change_pct": 16.8275,
+      "weights_final_all": {
+        "C1": 0.2025040283887519,
+        "C2": 0.1586230025376489,
+        "C3": 0.28941038309936795,
+        "C4": 0.18148826082737496,
+        "C5": 0.16797432514685642
+      },
+      "valid_pixels": 87421,
+      "changed_pixels": 2510,
+      "changed_pct": 2.8712,
+      "upgraded_pixels": 1462,
+      "downgraded_pixels": 1048,
+      "changed_area_ha": 25.1,
+      "transition_matrix_3x3": [
+        [
+          5332,
+          142,
+          0
+        ],
+        [
+          114,
+          42452,
+          1320
+        ],
+        [
+          0,
+          934,
+          37127
+        ]
+      ],
+      "class_raster": "data/processed/wp/sensitivity/wp-sens-C2-plus20-class.tif",
+      "class_raster_sha256": "781397b2bbce2815d498232de694687ef57d92501d261f411db3f0a532e5541c"
+    },
+    {
+      "scenario": "C3-minus20",
+      "criterion": "C3",
+      "delta_pre_norm_pct": -20.0,
+      "weight_initial": 0.29726934237433617,
+      "weight_pre_norm": 0.23781547389946894,
+      "weight_final_norm": 0.2528482824269786,
+      "actual_norm_weight_change_pct": -14.943,
+      "weights_final_all": {
+        "C1": 0.22115134231837383,
+        "C2": 0.1443579921713481,
+        "C3": 0.2528482824269786,
+        "C4": 0.1982003657722322,
+        "C5": 0.18344201731106724
+      },
+      "valid_pixels": 87421,
+      "changed_pixels": 1936,
+      "changed_pct": 2.2146,
+      "upgraded_pixels": 858,
+      "downgraded_pixels": 1078,
+      "changed_area_ha": 19.36,
+      "transition_matrix_3x3": [
+        [
+          5357,
+          117,
+          0
+        ],
+        [
+          661,
+          42484,
+          741
+        ],
+        [
+          0,
+          417,
+          37644
+        ]
+      ],
+      "class_raster": "data/processed/wp/sensitivity/wp-sens-C3-minus20-class.tif",
+      "class_raster_sha256": "9ce19eb04ee91237e8e3a7a95b459c1ed11de22ca30838dbf165ee8bd4229fc2"
+    },
+    {
+      "scenario": "C3-plus20",
+      "criterion": "C3",
+      "delta_pre_norm_pct": 20.0,
+      "weight_initial": 0.29726934237433617,
+      "weight_pre_norm": 0.3567232108492034,
+      "weight_final_norm": 0.3367048075087242,
+      "actual_norm_weight_change_pct": 13.2659,
+      "weights_final_all": {
+        "C1": 0.1963304356031725,
+        "C2": 0.12815598218254823,
+        "C3": 0.3367048075087242,
+        "C4": 0.17595536043706617,
+        "C5": 0.16285341426848896
+      },
+      "valid_pixels": 87421,
+      "changed_pixels": 2183,
+      "changed_pct": 2.4971,
+      "upgraded_pixels": 1149,
+      "downgraded_pixels": 1034,
+      "changed_area_ha": 21.83,
+      "transition_matrix_3x3": [
+        [
+          5060,
+          414,
+          0
+        ],
+        [
+          213,
+          42938,
+          735
+        ],
+        [
+          0,
+          821,
+          37240
+        ]
+      ],
+      "class_raster": "data/processed/wp/sensitivity/wp-sens-C3-plus20-class.tif",
+      "class_raster_sha256": "b834aef1eb9774c8ca59d45c07fb5affe19549ddfe133b050deed79b438b6a32"
+    },
+    {
+      "scenario": "C4-minus20",
+      "criterion": "C4",
+      "delta_pre_norm_pct": -20.0,
+      "weight_initial": 0.18641658729393934,
+      "weight_pre_norm": 0.1491332698351515,
+      "weight_final_norm": 0.15490878317543577,
+      "actual_norm_weight_change_pct": -16.9018,
+      "weights_final_all": {
+        "C1": 0.21605841393553774,
+        "C2": 0.14103354969719717,
+        "C3": 0.30878175039997874,
+        "C4": 0.15490878317543577,
+        "C5": 0.17921750279185047
+      },
+      "valid_pixels": 87421,
+      "changed_pixels": 1859,
+      "changed_pct": 2.1265,
+      "upgraded_pixels": 860,
+      "downgraded_pixels": 999,
+      "changed_area_ha": 18.59,
+      "transition_matrix_3x3": [
+        [
+          4885,
+          589,
+          0
+        ],
+        [
+          310,
+          43305,
+          271
+        ],
+        [
+          0,
+          689,
+          37372
+        ]
+      ],
+      "class_raster": "data/processed/wp/sensitivity/wp-sens-C4-minus20-class.tif",
+      "class_raster_sha256": "79976cb1fa0f391eb5254d741f2135b32295a676b187952918b0c129bdbf63c8"
+    },
+    {
+      "scenario": "C4-plus20",
+      "criterion": "C4",
+      "delta_pre_norm_pct": 20.0,
+      "weight_initial": 0.18641658729393934,
+      "weight_pre_norm": 0.2236999047527272,
+      "weight_final_norm": 0.215659406632282,
+      "actual_norm_weight_change_pct": 15.6868,
+      "weights_final_all": {
+        "C1": 0.2005267374864544,
+        "C2": 0.13089514581621653,
+        "C3": 0.2865845207099332,
+        "C4": 0.215659406632282,
+        "C5": 0.1663341893551139
+      },
+      "valid_pixels": 87421,
+      "changed_pixels": 2567,
+      "changed_pct": 2.9364,
+      "upgraded_pixels": 1580,
+      "downgraded_pixels": 987,
+      "changed_area_ha": 25.67,
+      "transition_matrix_3x3": [
+        [
+          5432,
+          42,
+          0
+        ],
+        [
+          874,
+          41474,
+          1538
+        ],
+        [
+          0,
+          113,
+          37948
+        ]
+      ],
+      "class_raster": "data/processed/wp/sensitivity/wp-sens-C4-plus20-class.tif",
+      "class_raster_sha256": "b3e49af9d09d012d0938a57ae4f659fc72405dd6960297a7d891b394fc2ba2d2"
+    },
+    {
+      "scenario": "C5-minus20",
+      "criterion": "C5",
+      "delta_pre_norm_pct": -20.0,
+      "weight_initial": 0.17253567974109074,
+      "weight_pre_norm": 0.1380285437928726,
+      "weight_final_norm": 0.1429617441330667,
+      "actual_norm_weight_change_pct": -17.1408,
+      "weights_final_all": {
+        "C1": 0.21543715882708084,
+        "C2": 0.1406280213420768,
+        "C3": 0.3078938782901174,
+        "C4": 0.19307919740765825,
+        "C5": 0.1429617441330667
+      },
+      "valid_pixels": 87421,
+      "changed_pixels": 2831,
+      "changed_pct": 3.2384,
+      "upgraded_pixels": 1109,
+      "downgraded_pixels": 1722,
+      "changed_area_ha": 28.31,
+      "transition_matrix_3x3": [
+        [
+          5435,
+          39,
+          0
+        ],
+        [
+          107,
+          42709,
+          1070
+        ],
+        [
+          0,
+          1615,
+          36446
+        ]
+      ],
+      "class_raster": "data/processed/wp/sensitivity/wp-sens-C5-minus20-class.tif",
+      "class_raster_sha256": "2883c9820e1b74ac7d9074b50dfcdb1f82af2c3579befed88906f04620522316"
+    },
+    {
+      "scenario": "C5-plus20",
+      "criterion": "C5",
+      "delta_pre_norm_pct": 20.0,
+      "weight_initial": 0.17253567974109074,
+      "weight_pre_norm": 0.20704281568930888,
+      "weight_final_norm": 0.20013667232902713,
+      "actual_norm_weight_change_pct": 15.9973,
+      "weights_final_all": {
+        "C1": 0.2010648668058568,
+        "C2": 0.13124641326620393,
+        "C3": 0.2873535928796298,
+        "C4": 0.1801984547192822,
+        "C5": 0.20013667232902713
+      },
+      "valid_pixels": 87421,
+      "changed_pixels": 2138,
+      "changed_pct": 2.4456,
+      "upgraded_pixels": 1030,
+      "downgraded_pixels": 1108,
+      "changed_area_ha": 21.38,
+      "transition_matrix_3x3": [
+        [
+          5207,
+          267,
+          0
+        ],
+        [
+          174,
+          42949,
+          763
+        ],
+        [
+          0,
+          934,
+          37127
+        ]
+      ],
+      "class_raster": "data/processed/wp/sensitivity/wp-sens-C5-plus20-class.tif",
+      "class_raster_sha256": "fa19d8041cba508091d50a69e8c95dbc6f3d862e2f8574716b2d770271c93209"
+    }
+  ],
+  "ranking": [
+    {
+      "criterion": "C2",
+      "ahp_weight_initial": 0.13577535109149685,
+      "minus20_changed_pct": 2.8677,
+      "plus20_changed_pct": 2.8712,
+      "mean_changed_pct": 2.8695,
+      "max_changed_pct": 2.8712,
+      "sensitivity_rank": 1
+    },
+    {
+      "criterion": "C5",
+      "ahp_weight_initial": 0.17253567974109074,
+      "minus20_changed_pct": 3.2384,
+      "plus20_changed_pct": 2.4456,
+      "mean_changed_pct": 2.842,
+      "max_changed_pct": 3.2384,
+      "sensitivity_rank": 2
+    },
+    {
+      "criterion": "C1",
+      "ahp_weight_initial": 0.2080030394991369,
+      "minus20_changed_pct": 4.1089,
+      "plus20_changed_pct": 1.5614,
+      "mean_changed_pct": 2.8352,
+      "max_changed_pct": 4.1089,
+      "sensitivity_rank": 3
+    },
+    {
+      "criterion": "C4",
+      "ahp_weight_initial": 0.18641658729393934,
+      "minus20_changed_pct": 2.1265,
+      "plus20_changed_pct": 2.9364,
+      "mean_changed_pct": 2.5314,
+      "max_changed_pct": 2.9364,
+      "sensitivity_rank": 4
+    },
+    {
+      "criterion": "C3",
+      "ahp_weight_initial": 0.29726934237433617,
+      "minus20_changed_pct": 2.2146,
+      "plus20_changed_pct": 2.4971,
+      "mean_changed_pct": 2.3559,
+      "max_changed_pct": 2.4971,
+      "sensitivity_rank": 5
+    }
+  ],
+  "most_sensitive_criterion": "C2",
+  "aggregate_frequency": {
+    "raster": "data/processed/wp/sensitivity/wp-sensitivity-change-frequency.tif",
+    "sha256": "fb483ef96b663e9cb02abb268a6866328b84158edf479897eb2b469bc5944a75",
+    "proportion_raster": "data/processed/wp/sensitivity/wp-sensitivity-change-proportion.tif",
+    "proportion_sha256": "51fed9303b8cca79bc93380a27469d90b2aff4a3357615b554425e103019a959",
+    "stable_high_raster": "data/processed/wp/sensitivity/wp-stable-high-zones.tif",
+    "stable_high_sha256": "4d02ba62eafc69de4e8d0a5d47eea3c52f70e9f88987a0f36ef72becd71ad0c2",
+    "histogram_0_to_10": {
+      "0": 78191,
+      "1": 3288,
+      "2": 1606,
+      "3": 1467,
+      "4": 1758,
+      "5": 1111,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0
+    },
+    "never_changed_pixels": 78191,
+    "never_changed_pct": 89.44,
+    "any_changed_pixels": 9230,
+    "any_changed_pct": 10.56,
+    "stable_high_pixels": 34954,
+    "stable_high_area_ha": 349.54,
+    "stable_high_pct_of_baseline_high": 91.84,
+    "stable_medium_pixels": 38526,
+    "sensitive_medium_pixels": 5360,
+    "frequently_changing_ge4_pixels": 2869
+  },
+  "scenarios_csv": "data/processed/wp/sensitivity/sensitivity_10_scenarios.csv",
+  "ranking_csv": "data/processed/wp/sensitivity/sensitivity_ranking.csv"
+}

@@ -1,0 +1,30 @@
+{
+  "nama": "Erai Bagusalim",
+  "slug": "erai",
+  "surveyor_code": "A",
+  "jumlah_pengiriman_asli": 25,
+  "jumlah_foto_cocok": 25,
+  "lolos_struktur": 25,
+  "kandidat_wp_inklusif_t41": 24,
+  "kandidat_wp_ketat_t41": 5,
+  "kandidat_uji_citra_tier1": 0,
+  "kandidat_uji_citra_tier2": 0,
+  "perlu_pemeriksaan_t41": 25,
+  "konfirmasi_foto_manusia": 0,
+  "gps_track_asli_tersedia": 0,
+  "waktu_mulai": "2026-12-15T11:20:52.819000+07:00",
+  "waktu_selesai": "2026-12-15T12:19:20.387000+07:00",
+  "akurasi_gps_median_m": 32.07,
+  "akurasi_gps_max_m": 100.0,
+  "target_25_valid_terpenuhi": false,
+  "status_bukti": "MENUNGGU_KONFIRMASI_FOTO_DAN_GPS_TRACK",
+  "daftar_kekurangan": [
+    "Konfirmasi manual foto kertas NIM & tanggal masih 0/25 (target minimal 25 terverifikasi).",
+    "File GPS track perjalanan asli (.gpx/.kml) belum tersedia di data/raw/survey/gps-tracks/.",
+    "Terdapat 25 titik dengan catatan pemeriksaan atribut/GPS/identitas pada Tahap 4.1."
+  ],
+  "outputs": {
+    "csv": "individual/erai/survey/survei_individu_erai.csv",
+    "gpkg": "individual/erai/survey/survei_individu_erai.gpkg"
+  }
+}

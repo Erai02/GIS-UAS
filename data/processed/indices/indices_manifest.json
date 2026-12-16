@@ -1,0 +1,83 @@
+{
+  "stage": "tahap5_spectral_indices",
+  "generated_utc": "2026-12-15T14:07:09.385583+00:00",
+  "input_signature": "b161e44c03cb69ea285917726c38c500963721d38d0309cea2849a9057a749b3",
+  "crs": "EPSG:32749",
+  "resolution_m": 10.0,
+  "nodata": -9999.0,
+  "note": "Ambang indeks spektral bukan ground truth independen.",
+  "indices": {
+    "NDVI": {
+      "path": "data/processed/indices/ndvi_10m.tif",
+      "sha256": "b260426c6a2bdec5d2566580e7e4eca18b9c3825913e5e023e45b2fb416ffd7e",
+      "formula": "(B08 - B04) / (B08 + B04)",
+      "source_bands": [
+        "B08",
+        "B04"
+      ],
+      "unit": "dimensionless",
+      "theoretical_range": [
+        -1.0,
+        1.0
+      ],
+      "purpose": "Indeks kerapatan vegetasi hijau (Rouse et al., 1974).",
+      "valid_pixels_in_klojen": 87421,
+      "nodata_pixels_in_klojen": 0,
+      "min_in_klojen": -0.3467601537704468,
+      "p05_in_klojen": 0.03410344198346138,
+      "median_in_klojen": 0.17342042922973633,
+      "mean_in_klojen": 0.239143505692482,
+      "std_in_klojen": 0.19083702564239502,
+      "p95_in_klojen": 0.6626817584037781,
+      "max_in_klojen": 0.9149966835975647
+    },
+    "NDBI": {
+      "path": "data/processed/indices/ndbi_10m.tif",
+      "sha256": "64dd47fda6ca393edd8b5221fcc275cf6577f391afe5d66901bcce99832b4436",
+      "formula": "(B11 - B08) / (B11 + B08)",
+      "source_bands": [
+        "B11",
+        "B08"
+      ],
+      "unit": "dimensionless",
+      "theoretical_range": [
+        -1.0,
+        1.0
+      ],
+      "purpose": "Indeks area terbangun / kedap air berbasis SWIR-1 20m yang diselaraskan ke 10m (Zha et al., 2003).",
+      "valid_pixels_in_klojen": 87421,
+      "nodata_pixels_in_klojen": 0,
+      "min_in_klojen": -0.4402421712875366,
+      "p05_in_klojen": -0.15597927570343018,
+      "median_in_klojen": 0.1273205280303955,
+      "mean_in_klojen": 0.10093732923269272,
+      "std_in_klojen": 0.1278313249349594,
+      "p95_in_klojen": 0.2618735730648041,
+      "max_in_klojen": 0.5474386811256409
+    },
+    "NDWI": {
+      "path": "data/processed/indices/ndwi_10m.tif",
+      "sha256": "2c537877466ccf1e64a313737e20738c898a9f5564633443e04f2fa33cba96af",
+      "formula": "(B03 - B08) / (B03 + B08)",
+      "source_bands": [
+        "B03",
+        "B08"
+      ],
+      "unit": "dimensionless",
+      "theoretical_range": [
+        -1.0,
+        1.0
+      ],
+      "purpose": "Indeks badan air permukaan / kelembapan (McFeeters, 1996).",
+      "valid_pixels_in_klojen": 87421,
+      "nodata_pixels_in_klojen": 0,
+      "min_in_klojen": -0.8235294222831726,
+      "p05_in_klojen": -0.6064537167549133,
+      "median_in_klojen": -0.25537464022636414,
+      "mean_in_klojen": -0.28789862990379333,
+      "std_in_klojen": 0.15967077016830444,
+      "p95_in_klojen": -0.07383596897125244,
+      "max_in_klojen": 0.5264995694160461
+    }
+  }
+}

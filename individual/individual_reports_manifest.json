@@ -1,0 +1,165 @@
+{
+  "generated_utc": "2026-12-15T19:37:40.500048+00:00",
+  "reports": [
+    {
+      "slug": "erai",
+      "name": "Erai Bagusalim",
+      "nim_confirmed": "0088",
+      "docx": "individual/erai/laporan-individu-erai.docx",
+      "docx_bytes": 729144,
+      "pdf": "individual/erai/laporan-individu-erai.pdf",
+      "pdf_bytes": 627784,
+      "isolated_weight_10m": {
+        "purpose": "Eksperimen pembanding tambahan (bobot personal NIM pada grid kelompok 10 m) untuk mengisolasi pengaruh bobot murni vs pengaruh resolusi/buffer/GLCM.",
+        "n_valid_10m_pixels": 87421,
+        "personal_weights": {
+          "C1": 0.041667,
+          "C2": 0.041667,
+          "C3": 0.375,
+          "C4": 0.375,
+          "C5": 0.166667
+        },
+        "isolated_weight_locked_group_thresholds": {
+          "changed_pixels": 23914,
+          "changed_pct": 27.35,
+          "class_pct": {
+            "Rendah": 14.53,
+            "Sedang": 33.33,
+            "Tinggi": 52.14
+          }
+        },
+        "isolated_weight_own_equal_interval": {
+          "changed_pixels": 29149,
+          "changed_pct": 33.34,
+          "class_pct": {
+            "Rendah": 9.96,
+            "Sedang": 18.04,
+            "Tinggi": 72.0
+          }
+        },
+        "full_personal_experiment_30m_glcm7_buf250_changed_pct": 39.17
+      },
+      "map_3sel_png": "individual/erai/03-peta-3sel-manual-erai.png"
+    },
+    {
+      "slug": "firman",
+      "name": "Firman Fadilah Noor",
+      "nim_confirmed": "0083",
+      "docx": "individual/firman/laporan-individu-firman.docx",
+      "docx_bytes": 718293,
+      "pdf": "individual/firman/laporan-individu-firman.pdf",
+      "pdf_bytes": 624378,
+      "isolated_weight_10m": {
+        "purpose": "Eksperimen pembanding tambahan (bobot personal NIM pada grid kelompok 10 m) untuk mengisolasi pengaruh bobot murni vs pengaruh resolusi/buffer/GLCM.",
+        "n_valid_10m_pixels": 87421,
+        "personal_weights": {
+          "C1": 0.052632,
+          "C2": 0.052632,
+          "C3": 0.473684,
+          "C4": 0.210526,
+          "C5": 0.210526
+        },
+        "isolated_weight_locked_group_thresholds": {
+          "changed_pixels": 17183,
+          "changed_pct": 19.66,
+          "class_pct": {
+            "Rendah": 6.75,
+            "Sedang": 46.5,
+            "Tinggi": 46.75
+          }
+        },
+        "isolated_weight_own_equal_interval": {
+          "changed_pixels": 17986,
+          "changed_pct": 20.57,
+          "class_pct": {
+            "Rendah": 5.2,
+            "Sedang": 37.83,
+            "Tinggi": 56.97
+          }
+        },
+        "full_personal_experiment_30m_glcm7_buf250_changed_pct": 30.75
+      },
+      "map_3sel_png": "individual/firman/03-peta-3sel-manual-firman.png"
+    },
+    {
+      "slug": "hafiz",
+      "name": "Hafiz Fiqul Ahmad",
+      "nim_confirmed": "0153",
+      "docx": "individual/hafiz/laporan-individu-hafiz.docx",
+      "docx_bytes": 730744,
+      "pdf": "individual/hafiz/laporan-individu-hafiz.pdf",
+      "pdf_bytes": 634155,
+      "isolated_weight_10m": {
+        "purpose": "Eksperimen pembanding tambahan (bobot personal NIM pada grid kelompok 10 m) untuk mengisolasi pengaruh bobot murni vs pengaruh resolusi/buffer/GLCM.",
+        "n_valid_10m_pixels": 87421,
+        "personal_weights": {
+          "C1": 0.058824,
+          "C2": 0.117647,
+          "C3": 0.352941,
+          "C4": 0.235294,
+          "C5": 0.235294
+        },
+        "isolated_weight_locked_group_thresholds": {
+          "changed_pixels": 11549,
+          "changed_pct": 13.21,
+          "class_pct": {
+            "Rendah": 7.93,
+            "Sedang": 47.04,
+            "Tinggi": 45.02
+          }
+        },
+        "isolated_weight_own_equal_interval": {
+          "changed_pixels": 13035,
+          "changed_pct": 14.91,
+          "class_pct": {
+            "Rendah": 6.62,
+            "Sedang": 39.33,
+            "Tinggi": 54.04
+          }
+        },
+        "full_personal_experiment_30m_glcm7_buf250_changed_pct": 26.97
+      },
+      "map_3sel_png": "individual/hafiz/03-peta-3sel-manual-hafiz.png"
+    },
+    {
+      "slug": "farah",
+      "name": "Farah Aufa Huwaidah",
+      "nim_confirmed": "0197",
+      "docx": "individual/farah/laporan-individu-farah.docx",
+      "docx_bytes": 737809,
+      "pdf": "individual/farah/laporan-individu-farah.pdf",
+      "pdf_bytes": 623643,
+      "isolated_weight_10m": {
+        "purpose": "Eksperimen pembanding tambahan (bobot personal NIM pada grid kelompok 10 m) untuk mengisolasi pengaruh bobot murni vs pengaruh resolusi/buffer/GLCM.",
+        "n_valid_10m_pixels": 87421,
+        "personal_weights": {
+          "C1": 0.041667,
+          "C2": 0.083333,
+          "C3": 0.416667,
+          "C4": 0.333333,
+          "C5": 0.125
+        },
+        "isolated_weight_locked_group_thresholds": {
+          "changed_pixels": 19543,
+          "changed_pct": 22.36,
+          "class_pct": {
+            "Rendah": 11.96,
+            "Sedang": 37.94,
+            "Tinggi": 50.09
+          }
+        },
+        "isolated_weight_own_equal_interval": {
+          "changed_pixels": 22205,
+          "changed_pct": 25.4,
+          "class_pct": {
+            "Rendah": 8.22,
+            "Sedang": 26.27,
+            "Tinggi": 65.51
+          }
+        },
+        "full_personal_experiment_30m_glcm7_buf250_changed_pct": 25.16
+      },
+      "map_3sel_png": "individual/farah/03-peta-3sel-manual-farah.png"
+    }
+  ]
+}

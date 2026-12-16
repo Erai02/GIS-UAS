@@ -1,0 +1,9 @@
+{
+  "project": "maps/klojen-tahap8.qgz",
+  "epsg": 32749,
+  "total_groups": 26,
+  "new_tahap8_groups": 9,
+  "total_layers": 68,
+  "all_valid_after_reopen": true,
+  "no_embedded_db_password": true
+}

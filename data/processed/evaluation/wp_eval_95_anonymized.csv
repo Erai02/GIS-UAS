@@ -1,0 +1,96 @@
+﻿kode_anonim,kelurahan_spasial,x_utm,y_utm,C1_skor,C2_skor,C3_skor,C4_skor,C5_skor,wp_ahp_S,wp_ahp_V,wp_ahp_class_code,wp_ahp_class,wp_entropy_class_code,wp_entropy_class,sens_change_freq,aktual_kode,kesesuaian_aktual_survei,ahp_sesuai,entropy_sesuai,selisih_kelas_ahp,akurasi_gps_m,kualitas_gps,status_bukti_foto
+WP-001,Oro-Oro Dowo,679100.5125493575,9119115.618062671,5,1,5,1,5,2.976922,9.953787366647815e-06,2,Sedang,1,Rendah,0,3,tinggi,False,False,-1,68.4,rendah_>50m,menunggu_konfirmasi_manusia
+WP-002,Oro-Oro Dowo,679089.2921395209,9119122.076747108,4,1,5,1,2,2.426337,8.112821710787425e-06,2,Sedang,1,Rendah,2,2,sedang,True,False,0,26.4,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-003,Oro-Oro Dowo,679095.4475142439,9119117.296916436,4,1,5,1,5,2.841907,9.502344728616671e-06,2,Sedang,1,Rendah,0,2,sedang,True,False,0,33.22,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-004,Oro-Oro Dowo,679093.5932422924,9119122.39162752,5,1,5,1,5,2.976922,9.953787366647815e-06,2,Sedang,1,Rendah,0,2,sedang,True,False,0,44.01,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-005,Oro-Oro Dowo,679098.206838519,9119118.060241817,4,1,5,1,5,2.841907,9.502344728616671e-06,2,Sedang,1,Rendah,0,2,sedang,True,False,0,41.76,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-006,Oro-Oro Dowo,679001.5322347634,9118869.930792136,5,1,3,4,4,3.186634,1.0654990360352723e-05,2,Sedang,2,Sedang,0,3,tinggi,False,False,-1,32.82,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-007,Oro-Oro Dowo,678998.4534767295,9118872.044217955,5,1,4,1,4,2.680641,8.963126963356629e-06,2,Sedang,1,Rendah,0,2,sedang,True,False,0,48.21,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-008,Oro-Oro Dowo,679000.453200432,9118875.907221764,5,1,3,4,4,3.186634,1.0654990360352723e-05,2,Sedang,2,Sedang,0,2,sedang,True,True,0,48.47,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-009,Klojen,680304.5341401802,9117849.291513,5,1,4,1,4,2.680641,8.963126963356629e-06,2,Sedang,1,Rendah,0,3,tinggi,False,False,-1,6.2,sangat_baik_<=10m,menunggu_konfirmasi_manusia
+WP-010,Oro-Oro Dowo,678996.5640038967,9118868.180780824,5,1,4,1,5,2.785859,9.314938314428274e-06,2,Sedang,1,Rendah,0,2,sedang,True,False,0,22.52,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-011,Oro-Oro Dowo,679005.3497113286,9118859.4091597,5,1,4,4,5,3.60739,1.2061850801357294e-05,3,Tinggi,2,Sedang,3,2,sedang,False,True,1,33.36,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-012,Oro-Oro Dowo,678918.9411478211,9118670.408252597,2,1,3,4,5,2.737032,9.151678708365431e-06,2,Sedang,2,Sedang,0,2,sedang,True,True,0,33.12,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-013,Oro-Oro Dowo,678913.0199227722,9118706.70702437,2,1,4,1,5,2.30243,7.698520169117403e-06,1,Rendah,1,Rendah,1,2,sedang,False,False,-1,57.41,rendah_>50m,menunggu_konfirmasi_manusia
+WP-014,Kiduldalem,680434.9784868717,9117603.691659153,4,4,4,4,2,3.549127,1.1867040696427765e-05,2,Sedang,3,Tinggi,2,2,sedang,True,False,0,17.59,baik_10-20m,menunggu_konfirmasi_manusia
+WP-015,Oro-Oro Dowo,678909.0568812343,9118680.179542702,2,1,4,4,2,2.545432,8.511034891650313e-06,2,Sedang,1,Rendah,0,2,sedang,True,False,0,40.21,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-016,Oro-Oro Dowo,678906.3852420786,9118673.664872652,2,1,4,4,5,2.981401,9.968761846474283e-06,2,Sedang,2,Sedang,0,2,sedang,True,True,0,35.64,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-017,Oro-Oro Dowo,678901.3450241386,9118681.647591095,2,1,4,4,2,2.545432,8.511034891650313e-06,2,Sedang,1,Rendah,0,2,sedang,True,False,0,8.79,sangat_baik_<=10m,menunggu_konfirmasi_manusia
+WP-018,Kiduldalem,680407.3227402554,9117719.153893176,3,4,4,1,5,3.02384,1.0110663945731403e-05,2,Sedang,2,Sedang,0,3,tinggi,False,False,-1,6.58,sangat_baik_<=10m,menunggu_konfirmasi_manusia
+WP-019,Klojen,680421.1094932668,9117887.317023726,5,1,3,4,4,3.186634,1.0654990360352723e-05,2,Sedang,2,Sedang,0,3,tinggi,False,False,-1,25.02,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-020,Gading Kasri,678714.526036271,9118331.239013553,4,2,4,1,5,2.921958,9.770006650258648e-06,2,Sedang,2,Sedang,0,2,sedang,True,True,0,5.82,sangat_baik_<=10m,menunggu_konfirmasi_manusia
+WP-021,Gading Kasri,678722.1110803783,9118325.568836397,3,2,4,4,4,3.429256,1.1466232833819506e-05,2,Sedang,2,Sedang,0,2,sedang,True,True,0,6.24,sangat_baik_<=10m,menunggu_konfirmasi_manusia
+WP-022,Gading Kasri,678729.4861019766,9118350.645164756,3,2,4,1,5,2.75224,9.202529585952356e-06,2,Sedang,2,Sedang,0,2,sedang,True,True,0,46.9,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-023,Gading Kasri,678684.5530982713,9118419.391069349,5,2,4,4,2,3.383816,1.1314296501436686e-05,2,Sedang,2,Sedang,0,2,sedang,True,True,0,98.4,rendah_>50m,menunggu_konfirmasi_manusia
+WP-024,Kiduldalem,680333.9431440267,9117814.447543465,4,4,4,1,5,3.210306,1.0734141419019787e-05,2,Sedang,2,Sedang,0,3,tinggi,False,False,-1,14.17,baik_10-20m,menunggu_konfirmasi_manusia
+WP-025,Gading Kasri,678730.6562850403,9118339.802163824,3,2,4,4,4,3.429256,1.1466232833819506e-05,2,Sedang,2,Sedang,0,2,sedang,True,True,0,5.63,sangat_baik_<=10m,menunggu_konfirmasi_manusia
+WP-026,Kiduldalem,680202.1865184174,9117840.406924218,4,4,4,1,5,3.210306,1.0734141419019787e-05,2,Sedang,2,Sedang,0,3,tinggi,False,False,-1,40.46,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-027,Oro-Oro Dowo,679035.1339532749,9119396.5679065,5,1,5,1,2,2.541608,8.498250122362999e-06,2,Sedang,1,Rendah,0,2,sedang,True,False,0,9.01,sangat_baik_<=10m,menunggu_konfirmasi_manusia
+WP-028,Klojen,680250.0541852136,9118067.825415753,4,1,5,4,5,3.679967,1.2304522103179712e-05,3,Tinggi,2,Sedang,0,2,sedang,False,True,1,12.61,baik_10-20m,menunggu_konfirmasi_manusia
+WP-029,Penanggungan,679134.2216500419,9119529.115066044,5,3,4,1,2,2.761096,9.232141223285223e-06,2,Sedang,2,Sedang,0,3,tinggi,False,False,-1,31.71,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-030,Klojen,680382.2509274166,9118347.443285394,5,1,4,4,2,3.079883,1.0298052517378598e-05,2,Sedang,2,Sedang,0,1,rendah,False,False,1,7.32,sangat_baik_<=10m,menunggu_konfirmasi_manusia
+WP-031,Penanggungan,679129.5310742321,9119513.871235956,4,3,4,4,5,3.997761,1.3367114889059437e-05,3,Tinggi,3,Tinggi,0,3,tinggi,True,True,0,43.12,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-032,Klojen,680306.3183034403,9118494.395448094,5,1,5,4,5,3.854797,1.2889092130537652e-05,3,Tinggi,2,Sedang,0,2,sedang,False,True,1,12.82,baik_10-20m,menunggu_konfirmasi_manusia
+WP-033,Klojen,680215.834879711,9118391.456389757,5,1,4,4,5,3.60739,1.2061850801357294e-05,3,Tinggi,2,Sedang,3,2,sedang,False,True,1,27.77,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-034,Klojen,679611.1477960647,9117983.312426226,4,1,3,4,5,3.161514,1.0570996252000198e-05,2,Sedang,2,Sedang,0,2,sedang,True,True,0,41.71,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-035,Klojen,679618.8708838336,9117984.719691366,4,1,3,4,5,3.161514,1.0570996252000198e-05,2,Sedang,2,Sedang,0,2,sedang,True,True,0,29.44,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-036,Klojen,679606.5068711998,9117980.676432213,4,1,4,4,5,3.443781,1.1514799358049572e-05,2,Sedang,2,Sedang,0,2,sedang,True,True,0,30.98,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-037,Klojen,680332.0050144056,9118438.221140925,4,1,5,1,5,2.841907,9.502344728616671e-06,2,Sedang,1,Rendah,0,3,tinggi,False,False,-1,10.12,baik_10-20m,menunggu_konfirmasi_manusia
+WP-038,Oro-Oro Dowo,679583.1284666955,9117979.33096006,4,1,4,4,2,2.940199,9.8309961273048e-06,2,Sedang,2,Sedang,0,3,tinggi,False,False,-1,21.94,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-039,Kauman,679912.2973353828,9117913.66330988,5,2,4,4,5,3.963379,1.325215190856177e-05,3,Tinggi,3,Tinggi,0,2,sedang,False,False,1,42.01,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-040,Klojen,679902.9620555826,9117922.769146165,4,1,4,1,5,2.65951,8.892469944262645e-06,2,Sedang,1,Rendah,0,2,sedang,True,False,0,23.17,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-041,Kiduldalem,680154.9059194863,9117816.815896308,5,4,4,4,5,4.354497,1.4559915646430914e-05,3,Tinggi,3,Tinggi,0,3,tinggi,True,True,0,60.0,rendah_>50m,menunggu_konfirmasi_manusia
+WP-042,Klojen,680080.0102769639,9117947.06354448,4,1,4,1,5,2.65951,8.892469944262645e-06,2,Sedang,1,Rendah,0,3,tinggi,False,False,-1,44.54,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-043,Klojen,680108.3945089922,9117931.799441364,4,1,4,1,2,2.270611,7.592128604751331e-06,1,Rendah,1,Rendah,0,3,tinggi,False,False,-2,74.42,rendah_>50m,menunggu_konfirmasi_manusia
+WP-044,Klojen,680020.9934259998,9118384.706792211,5,1,4,4,2,3.079883,1.0298052517378598e-05,2,Sedang,2,Sedang,0,1,rendah,False,False,1,5.49,sangat_baik_<=10m,menunggu_konfirmasi_manusia
+WP-045,Klojen,680161.5007425463,9117923.0732264,5,1,4,1,5,2.785859,9.314938314428274e-06,2,Sedang,1,Rendah,0,3,tinggi,False,False,-1,20.62,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-046,Klojen,680163.052662882,9117953.038791282,5,1,3,4,5,3.311713,1.107320897642901e-05,2,Sedang,2,Sedang,0,3,tinggi,False,False,-1,100.0,rendah_>50m,menunggu_konfirmasi_manusia
+WP-047,Klojen,679963.9789970713,9118520.52365991,5,1,4,1,5,2.785859,9.314938314428274e-06,2,Sedang,1,Rendah,0,2,sedang,True,False,0,7.09,sangat_baik_<=10m,menunggu_konfirmasi_manusia
+WP-048,Klojen,680087.4240248272,9117926.020830331,3,1,4,1,5,2.505036,8.375963362532886e-06,2,Sedang,1,Rendah,0,2,sedang,True,False,0,62.91,rendah_>50m,menunggu_konfirmasi_manusia
+WP-049,Kiduldalem,680131.2935606388,9117839.913518265,4,4,4,1,5,3.210306,1.0734141419019787e-05,2,Sedang,2,Sedang,0,2,sedang,True,True,0,83.36,rendah_>50m,menunggu_konfirmasi_manusia
+WP-050,Kiduldalem,680303.2878746417,9117813.020704214,4,4,4,1,4,3.089058,1.0328728879747243e-05,2,Sedang,2,Sedang,0,3,tinggi,False,False,-1,35.93,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-051,Samaan,679902.6521636845,9118736.982300272,4,5,4,4,2,3.658302,1.223208309778431e-05,3,Tinggi,3,Tinggi,1,3,tinggi,True,True,0,4.73,sangat_baik_<=10m,menunggu_konfirmasi_manusia
+WP-052,Kiduldalem,680333.2641147253,9117810.026362935,4,4,4,1,5,3.210306,1.0734141419019787e-05,2,Sedang,2,Sedang,0,3,tinggi,False,False,-1,81.72,rendah_>50m,menunggu_konfirmasi_manusia
+WP-053,Klojen,679992.5253419953,9118852.974768596,4,1,4,4,2,2.940199,9.8309961273048e-06,2,Sedang,2,Sedang,0,3,tinggi,False,False,-1,23.86,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-054,Klojen,680417.7435313445,9117900.380800636,5,1,4,4,3,3.303059,1.1044272849218714e-05,2,Sedang,2,Sedang,0,3,tinggi,False,False,-1,15.93,baik_10-20m,menunggu_konfirmasi_manusia
+WP-055,Klojen,680417.6275807291,9117898.943501445,5,1,4,4,4,3.471144,1.160629265554787e-05,2,Sedang,2,Sedang,0,3,tinggi,False,False,-1,17.75,baik_10-20m,menunggu_konfirmasi_manusia
+WP-056,Klojen,680414.7384638402,9117865.44411414,5,1,4,1,5,2.785859,9.314938314428274e-06,2,Sedang,1,Rendah,0,3,tinggi,False,False,-1,12.48,baik_10-20m,menunggu_konfirmasi_manusia
+WP-057,Samaan,680098.910530033,9119101.728418276,5,5,5,4,5,4.796278,1.6037077418619376e-05,3,Tinggi,3,Tinggi,0,3,tinggi,True,True,0,7.86,sangat_baik_<=10m,menunggu_konfirmasi_manusia
+WP-058,Kiduldalem,680435.3153290624,9117716.388531923,4,4,3,4,5,3.816278,1.276029825460457e-05,3,Tinggi,3,Tinggi,0,3,tinggi,True,True,0,32.07,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-059,Kiduldalem,680441.436471096,9117730.85243898,4,4,3,4,4,3.672143,1.2278360788408357e-05,3,Tinggi,3,Tinggi,0,3,tinggi,True,True,0,48.92,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-060,Kiduldalem,680227.4737785973,9117850.481648928,4,1,4,1,5,2.65951,8.892469944262645e-06,2,Sedang,1,Rendah,0,2,sedang,True,False,0,26.88,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-061,Rampal Celaket,680066.5576529509,9119005.747849409,5,3,4,4,2,3.575325,1.195463740643798e-05,2,Sedang,3,Tinggi,4,3,tinggi,False,True,-1,6.32,sangat_baik_<=10m,menunggu_konfirmasi_manusia
+WP-062,Rampal Celaket,680135.6105955527,9118930.822090711,5,3,4,4,4,4.029526,1.34733261552057e-05,3,Tinggi,3,Tinggi,0,2,sedang,False,False,1,18.97,baik_10-20m,menunggu_konfirmasi_manusia
+WP-063,Kauman,679662.6006869033,9117555.985693255,5,2,4,4,2,3.383816,1.1314296501436686e-05,2,Sedang,2,Sedang,0,2,sedang,True,True,0,12.28,baik_10-20m,menunggu_konfirmasi_manusia
+WP-064,Kauman,679658.8334766261,9117551.24492743,5,2,4,4,2,3.383816,1.1314296501436686e-05,2,Sedang,2,Sedang,0,2,sedang,True,True,0,14.52,baik_10-20m,menunggu_konfirmasi_manusia
+WP-065,Rampal Celaket,680325.4186929669,9118779.548850773,4,3,4,1,5,3.087329,1.0322947339014764e-05,2,Sedang,2,Sedang,0,2,sedang,True,True,0,8.14,sangat_baik_<=10m,menunggu_konfirmasi_manusia
+WP-066,Kauman,679666.5929012963,9117533.96121985,5,2,4,4,2,3.383816,1.1314296501436686e-05,2,Sedang,2,Sedang,0,2,sedang,True,True,0,12.14,baik_10-20m,menunggu_konfirmasi_manusia
+WP-067,Rampal Celaket,680327.9025034775,9118933.489698006,5,3,5,4,5,4.474894,1.496248175649948e-05,3,Tinggi,3,Tinggi,0,3,tinggi,True,True,0,34.53,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-068,Rampal Celaket,680248.6307573321,9118849.971162071,5,3,4,4,2,3.575325,1.195463740643798e-05,2,Sedang,3,Tinggi,4,2,sedang,True,False,0,27.71,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-069,Klojen,680162.1133686523,9118857.834063346,4,1,4,1,5,2.65951,8.892469944262645e-06,2,Sedang,1,Rendah,0,2,sedang,True,False,0,30.9,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-070,Klojen,680128.5012836899,9118750.135271871,4,1,5,1,5,2.841907,9.502344728616671e-06,2,Sedang,1,Rendah,0,3,tinggi,False,False,-1,32.1,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-071,Klojen,680212.9609572028,9118556.699261405,5,1,5,4,3,3.529593,1.1801725341550164e-05,2,Sedang,2,Sedang,1,3,tinggi,False,False,-1,28.86,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-072,Klojen,680110.059245701,9118686.836334322,5,1,3,4,4,3.186634,1.0654990360352723e-05,2,Sedang,2,Sedang,0,2,sedang,True,True,0,25.5,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-073,Klojen,680366.0733163519,9118688.8090895,5,1,4,1,2,2.378484,7.952819640857284e-06,2,Sedang,1,Rendah,5,2,sedang,True,False,0,30.43,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-074,Klojen,680118.9351275538,9118338.642918732,4,1,4,4,4,3.313714,1.1079902530745894e-05,2,Sedang,2,Sedang,0,3,tinggi,False,False,-1,22.07,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-075,Klojen,680071.7420772075,9118365.151648508,5,1,4,4,4,3.471144,1.160629265554787e-05,2,Sedang,2,Sedang,0,3,tinggi,False,False,-1,20.23,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-076,Klojen,680264.1486745719,9118007.715538591,5,1,5,1,4,2.864488,9.577847638059806e-06,2,Sedang,1,Rendah,0,1,rendah,False,True,1,38.1,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-077,Klojen,680267.9253574725,9117903.518418718,5,1,5,1,4,2.864488,9.577847638059806e-06,2,Sedang,1,Rendah,0,1,rendah,False,True,1,39.99,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-078,Klojen,680268.6792324032,9117982.481525768,5,1,5,1,3,2.725779,9.114052674900796e-06,2,Sedang,1,Rendah,0,1,rendah,False,True,1,26.4,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-079,Kiduldalem,680156.829762783,9117857.176079888,4,4,4,1,2,2.740865,9.164493400100394e-06,2,Sedang,2,Sedang,0,2,sedang,True,True,0,39.91,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-080,Kiduldalem,680112.8333318543,9117799.840010244,4,4,4,4,5,4.157004,1.3899567330074484e-05,3,Tinggi,3,Tinggi,0,2,sedang,False,False,1,4.44,sangat_baik_<=10m,menunggu_konfirmasi_manusia
+WP-081,Klojen,680106.459858966,9117916.544756982,4,1,3,1,5,2.441525,8.163604378057296e-06,2,Sedang,1,Rendah,1,2,sedang,True,False,0,45.75,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-082,Klojen,680368.4731307912,9118710.14476285,5,1,4,4,2,3.079883,1.0298052517378598e-05,2,Sedang,2,Sedang,0,3,tinggi,False,False,-1,40.0,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-083,Kauman,679977.8357734256,9117786.88154262,5,2,5,1,4,3.147165,1.052301955536917e-05,2,Sedang,2,Sedang,0,2,sedang,True,True,0,33.83,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-084,Kiduldalem,680010.1398397133,9117759.215151694,4,4,4,1,5,3.210306,1.0734141419019787e-05,2,Sedang,2,Sedang,0,3,tinggi,False,False,-1,26.97,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-085,Kiduldalem,679954.040889893,9117708.12029117,5,4,4,1,5,3.362823,1.1244104934088678e-05,2,Sedang,2,Sedang,0,1,rendah,False,False,1,39.96,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-086,Oro-Oro Dowo,679555.720008461,9117962.517883165,5,1,4,4,5,3.60739,1.2061850801357294e-05,3,Tinggi,2,Sedang,3,3,tinggi,True,False,0,40.0,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-087,Oro-Oro Dowo,679553.9555934191,9117962.414250009,5,1,4,4,5,3.60739,1.2061850801357294e-05,3,Tinggi,2,Sedang,3,1,rendah,False,False,2,23.96,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-088,Kauman,679388.8936011087,9117454.87517712,5,2,4,4,2,3.383816,1.1314296501436686e-05,2,Sedang,2,Sedang,0,2,sedang,True,True,0,32.0,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-089,Kauman,679414.3297575079,9117446.922478566,5,2,4,4,5,3.963379,1.325215190856177e-05,3,Tinggi,3,Tinggi,0,3,tinggi,True,True,0,39.9,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-090,Kauman,679432.7633219413,9117452.490155889,5,2,4,4,2,3.383816,1.1314296501436686e-05,2,Sedang,2,Sedang,0,2,sedang,True,True,0,4.34,sangat_baik_<=10m,menunggu_konfirmasi_manusia
+WP-091,Kauman,679703.5734009868,9117183.224142555,5,2,5,1,4,3.147165,1.052301955536917e-05,2,Sedang,2,Sedang,0,3,tinggi,False,False,-1,39.55,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-092,Kiduldalem,679692.1746182805,9117200.19047128,5,4,5,1,4,3.457737,1.156146398932625e-05,2,Sedang,2,Sedang,1,3,tinggi,False,False,-1,38.92,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-093,Kauman,679638.033354435,9117197.860738495,4,2,5,4,2,3.451894,1.1541927824889925e-05,2,Sedang,2,Sedang,0,3,tinggi,False,False,-1,39.99,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-094,Kauman,679555.8734151494,9117163.6792503,5,2,4,4,5,3.963379,1.325215190856177e-05,3,Tinggi,3,Tinggi,0,3,tinggi,True,True,0,21.96,sedang_20-50m,menunggu_konfirmasi_manusia
+WP-095,Kauman,679553.1641487891,9117147.653466808,5,2,4,4,5,3.963379,1.325215190856177e-05,3,Tinggi,3,Tinggi,0,2,sedang,False,False,1,24.0,sedang_20-50m,menunggu_konfirmasi_manusia

@@ -1,0 +1,45 @@
+{
+  "path" : "tiles/49/M/FM/2026/10/11/0",
+  "timestamp" : "2026-10-11T02:50:04.240Z",
+  "utmZone" : 49,
+  "latitudeBand" : "M",
+  "gridSquare" : "FM",
+  "datastrip" : {
+    "id" : "S2B_OPER_MSI_L2A_DS_2BPS_20261011T052453_S20261011T024748_N05.13",
+    "path" : "products/2026/10/11/S2B_MSIL2A_20261011T022619_N0513_R046_T49MFM_20261011T052453/datastrip/0"
+  },
+  "tileGeometry" : {
+    "type" : "Polygon",
+    "crs" : {
+      "type" : "name",
+      "properties" : {
+        "name" : "urn:ogc:def:crs:EPSG:8.8.1:32749"
+      }
+    },
+    "coordinates" : [ [ [ 600000.0, 9200020.0 ], [ 709800.0, 9200020.0 ], [ 709800.0, 9090220.0 ], [ 600000.0, 9090220.0 ], [ 600000.0, 9200020.0 ] ] ]
+  },
+  "tileDataGeometry" : {
+    "type" : "Polygon",
+    "crs" : {
+      "type" : "name",
+      "properties" : {
+        "name" : "urn:ogc:def:crs:EPSG:8.8.1:32749"
+      }
+    },
+    "coordinates" : [ [ [ 676763.2335466951, 9200019.0 ], [ 709799.0, 9200019.0 ], [ 709799.0, 9090221.0 ], [ 651624.2209388259, 9090221.0 ], [ 660038.3672653867, 9124627.063898169 ], [ 676763.2335466951, 9200019.0 ] ] ]
+  },
+  "tileOrigin" : {
+    "type" : "Point",
+    "crs" : {
+      "type" : "name",
+      "properties" : {
+        "name" : "urn:ogc:def:crs:EPSG:8.8.1:32749"
+      }
+    },
+    "coordinates" : [ 600000.0, 9200020.0 ]
+  },
+  "dataCoveragePercentage" : 41.29,
+  "cloudyPixelPercentage" : 0.0,
+  "productName" : "S2B_MSIL2A_20261011T022619_N0513_R046_T49MFM_20261011T052453",
+  "productPath" : "products/2026/10/11/S2B_MSIL2A_20261011T022619_N0513_R046_T49MFM_20261011T052453"
+}

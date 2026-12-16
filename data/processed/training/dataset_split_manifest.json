@@ -1,0 +1,83 @@
+{
+  "stage": "tahap5_training_samples",
+  "generated_utc": "2026-12-15T14:14:08.028262+00:00",
+  "input_signature": "bd88c82677948f9b57c406df1238251c6155142a92e7fdeb71207a8b7f58a46f",
+  "csv_path": "data/processed/training/training_samples.csv",
+  "csv_sha256": "528ee3c97d0eb11c92668a6d80517ecfd5df9cf8346ba1333dceed9641e7e703",
+  "gpkg_path": "data/processed/training/training_samples.gpkg",
+  "gpkg_sha256": "be9ca29bebdcfa4347d2375b52c13c1c89878ada12f00e1d3e7f3ed77ae71a5d",
+  "reference_source": {
+    "name": "ESA WorldCover 10m 2021 v200",
+    "citation": "Zanaga et al. (2022), DOI: 10.5281/zenodo.7254221",
+    "license": "CC-BY 4.0",
+    "temporal_note": "Referensi tahun 2021 dibandingkan citra Sentinel-2B 11 Oktober 2026; digunakan secara transparan sebagai weak reference label, bukan ground truth lapangan."
+  },
+  "class_schema": {
+    "1": "area terbangun atau permukaan kedap air",
+    "2": "vegetasi",
+    "3": "lahan terbuka"
+  },
+  "water_class_decision": "Kelas badan air (WC=80) tidak ditambahkan karena terdapat 0 piksel WC=80 di dalam poligon Kecamatan Klojen dan 0 titik survei badan air.",
+  "total_samples": 2113,
+  "class_distribution": {
+    "1": 1000,
+    "2": 1000,
+    "3": 113
+  },
+  "distinct_spatial_blocks": 270,
+  "block_size_m": 500.0,
+  "n_folds": 5,
+  "cv_method": "StratifiedGroupKFold_500m_spatial_blocks",
+  "fold_class_distribution": {
+    "0": {
+      "1": 200,
+      "2": 200,
+      "3": 22
+    },
+    "1": {
+      "1": 199,
+      "2": 200,
+      "3": 22
+    },
+    "2": {
+      "1": 199,
+      "2": 199,
+      "3": 23
+    },
+    "3": {
+      "1": 202,
+      "2": 201,
+      "3": 23
+    },
+    "4": {
+      "1": 200,
+      "2": 200,
+      "3": 23
+    }
+  },
+  "spatial_leakage_audit": {
+    "exclusion_rule": "max(60 m, GPS_accuracy + 30 m) di sekitar seluruh 101 titik survei lapangan",
+    "min_distance_to_any_survey_point_m": 66.49,
+    "blocks_disjoint_across_folds": true,
+    "survey_points_used_for_training": 0
+  },
+  "feature_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "NDVI",
+    "NDBI",
+    "NDWI",
+    "GLCM_contrast",
+    "GLCM_dissimilarity",
+    "GLCM_homogeneity",
+    "GLCM_asm",
+    "GLCM_energy",
+    "GLCM_correlation",
+    "GLCM_glcm_entropy"
+  ],
+  "random_seed": 42
+}

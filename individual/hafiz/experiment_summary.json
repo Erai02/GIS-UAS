@@ -1,0 +1,386 @@
+{
+  "stage": "tahap14_individual_experiment",
+  "generated_utc": "2026-12-15T19:34:13.800907+00:00",
+  "elapsed_seconds": 12.53,
+  "status": "BERHASIL",
+  "member": {
+    "slug": "hafiz",
+    "name": "Hafiz Fiqul Ahmad",
+    "surveyor_code": "C",
+    "nim_source": "Menunggu konfirmasi NIM resmi anggota"
+  },
+  "cache_key": {
+    "version": "tahap14-v2",
+    "slug": "hafiz",
+    "nim_trailing4": "0153",
+    "params": {
+      "d1": 0,
+      "d2": 1,
+      "d3": 5,
+      "d4": 3,
+      "K": 53,
+      "raw_weights": {
+        "C1": 1,
+        "C2": 2,
+        "C3": 6,
+        "C4": 4,
+        "C5": 4
+      },
+      "raw_weights_list": [
+        1,
+        2,
+        6,
+        4,
+        4
+      ],
+      "normalized_weights": {
+        "C1": 0.058823529411764705,
+        "C2": 0.11764705882352941,
+        "C3": 0.35294117647058826,
+        "C4": 0.23529411764705882,
+        "C5": 0.23529411764705882
+      },
+      "normalized_weights_list": [
+        0.058823529411764705,
+        0.11764705882352941,
+        0.35294117647058826,
+        0.23529411764705882,
+        0.23529411764705882
+      ],
+      "weights_sum": 1.0,
+      "buffer_m": 250,
+      "raster_resolution_m": 30,
+      "glcm_window_size": 3,
+      "sensitivity_criterion": "C4",
+      "sensitivity_deltas_pct": [
+        -30,
+        -20,
+        -10,
+        0,
+        10,
+        20,
+        30
+      ],
+      "moran_spatial_weight": {
+        "type": "KNN",
+        "k": 6
+      },
+      "manual_three_cells_1based": {
+        "row": 4,
+        "cols": [
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "input_fingerprints": {
+      "reclass_config": "10254317c6d6ac19",
+      "boundary_gpkg": "34dcd7beab791862",
+      "osm_gpkg": "298712e09a963230",
+      "pop_gpkg": "57f83cc4d927583d",
+      "group_wp_class": "a62790fce3b552fa",
+      "group_lc_c4": "missing"
+    }
+  },
+  "personal_parameters": {
+    "d1": 0,
+    "d2": 1,
+    "d3": 5,
+    "d4": 3,
+    "K": 53,
+    "raw_weights": {
+      "C1": 1,
+      "C2": 2,
+      "C3": 6,
+      "C4": 4,
+      "C5": 4
+    },
+    "raw_weights_list": [
+      1,
+      2,
+      6,
+      4,
+      4
+    ],
+    "normalized_weights": {
+      "C1": 0.058823529411764705,
+      "C2": 0.11764705882352941,
+      "C3": 0.35294117647058826,
+      "C4": 0.23529411764705882,
+      "C5": 0.23529411764705882
+    },
+    "normalized_weights_list": [
+      0.058823529411764705,
+      0.11764705882352941,
+      0.35294117647058826,
+      0.23529411764705882,
+      0.23529411764705882
+    ],
+    "weights_sum": 1.0,
+    "buffer_m": 250,
+    "raster_resolution_m": 30,
+    "glcm_window_size": 3,
+    "sensitivity_criterion": "C4",
+    "sensitivity_deltas_pct": [
+      -30,
+      -20,
+      -10,
+      0,
+      10,
+      20,
+      30
+    ],
+    "moran_spatial_weight": {
+      "type": "KNN",
+      "k": 6
+    },
+    "manual_three_cells_1based": {
+      "row": 4,
+      "cols": [
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "glcm_and_svm": {
+    "glcm_window": 3,
+    "glcm_compute_seconds": 6.97,
+    "reused_group_model": false,
+    "retrained_on_independent_training_samples": 474,
+    "survey_points_used_for_training": 0,
+    "spatial_cv_oa": 0.9304,
+    "spatial_cv_kappa": 0.8053,
+    "spatial_cv_macro_f1": 0.877,
+    "agreement_with_group_w5_svm_pct": 92.43,
+    "class_pixels_10m": {
+      "1": 76489,
+      "2": 10395,
+      "3": 537
+    },
+    "output_raster": "individual/hafiz/landcover_personal_svm_w3_10m.tif"
+  },
+  "buffer_and_grid": {
+    "buffer_m": 250,
+    "resolution_m": 30,
+    "n_poi_in_buffer": 985,
+    "n_roads_in_buffer": 2341,
+    "n_intersections_in_buffer": 2246,
+    "pct_klojen_within_personal_buffer_of_poi": 98.66,
+    "valid_pixels_personal_grid": 9715,
+    "valid_area_ha_personal_grid": 874.35
+  },
+  "wp_personal": {
+    "thresholds_V": {
+      "t1": 6.715603163386747e-05,
+      "t2": 0.00010357564168879231
+    },
+    "sum_S": 33888.65577521195,
+    "sum_V": 1.0,
+    "class_stats": {
+      "Rendah": {
+        "code": 1,
+        "pixels": 523,
+        "area_ha": 47.07,
+        "pct": 5.38
+      },
+      "Sedang": {
+        "code": 2,
+        "pixels": 3819,
+        "area_ha": 343.71,
+        "pct": 39.31
+      },
+      "Tinggi": {
+        "code": 3,
+        "pixels": 5373,
+        "area_ha": 483.57,
+        "pct": 55.31
+      }
+    }
+  },
+  "sensitivity_personal": [
+    {
+      "delta_pct": -30,
+      "criterion": "C4",
+      "weight_new_norm": 0.177215,
+      "mean_S": 3.483907,
+      "mean_V": 0.0001029336078229542,
+      "changed_cells": 369,
+      "changed_pct": 3.7983,
+      "changed_area_ha": 33.21,
+      "n_rendah": 462,
+      "n_sedang": 4122,
+      "n_tinggi": 5131
+    },
+    {
+      "delta_pct": -20,
+      "criterion": "C4",
+      "weight_new_norm": 0.197531,
+      "mean_S": 3.485231,
+      "mean_V": 0.0001029336078229542,
+      "changed_cells": 294,
+      "changed_pct": 3.0262,
+      "changed_area_ha": 26.46,
+      "n_rendah": 476,
+      "n_sedang": 4091,
+      "n_tinggi": 5148
+    },
+    {
+      "delta_pct": -10,
+      "criterion": "C4",
+      "weight_new_norm": 0.216867,
+      "mean_S": 3.486698,
+      "mean_V": 0.0001029336078229542,
+      "changed_cells": 140,
+      "changed_pct": 1.4411,
+      "changed_area_ha": 12.6,
+      "n_rendah": 495,
+      "n_sedang": 3953,
+      "n_tinggi": 5267
+    },
+    {
+      "delta_pct": 0,
+      "criterion": "C4",
+      "weight_new_norm": 0.235294,
+      "mean_S": 3.488282,
+      "mean_V": 0.0001029336078229542,
+      "changed_cells": 0,
+      "changed_pct": 0.0,
+      "changed_area_ha": 0.0,
+      "n_rendah": 523,
+      "n_sedang": 3819,
+      "n_tinggi": 5373
+    },
+    {
+      "delta_pct": 10,
+      "criterion": "C4",
+      "weight_new_norm": 0.252874,
+      "mean_S": 3.489959,
+      "mean_V": 0.0001029336078229542,
+      "changed_cells": 40,
+      "changed_pct": 0.4117,
+      "changed_area_ha": 3.6,
+      "n_rendah": 531,
+      "n_sedang": 3811,
+      "n_tinggi": 5373
+    },
+    {
+      "delta_pct": 20,
+      "criterion": "C4",
+      "weight_new_norm": 0.269663,
+      "mean_S": 3.49171,
+      "mean_V": 0.00010293360782295418,
+      "changed_cells": 212,
+      "changed_pct": 2.1822,
+      "changed_area_ha": 19.08,
+      "n_rendah": 554,
+      "n_sedang": 3659,
+      "n_tinggi": 5502
+    },
+    {
+      "delta_pct": 30,
+      "criterion": "C4",
+      "weight_new_norm": 0.285714,
+      "mean_S": 3.49352,
+      "mean_V": 0.00010293360782295418,
+      "changed_cells": 282,
+      "changed_pct": 2.9027,
+      "changed_area_ha": 25.38,
+      "n_rendah": 584,
+      "n_sedang": 3605,
+      "n_tinggi": 5526
+    }
+  ],
+  "moran_personal": {
+    "weights_method": {
+      "type": "KNN",
+      "k": 6
+    },
+    "moran_i": 0.633023,
+    "expected_i": -0.000103,
+    "z_score_rand": 112.8114,
+    "p_value_perm": 0.001,
+    "significant": true,
+    "n_observations": 9715
+  },
+  "comparison_vs_group": {
+    "alignment_method": "Resampling nearest-neighbor dari grid personal 30 m ke grid pembanding kanonis 10 m (n=86,819 piksel bersama).",
+    "n_compared_10m_pixels": 86819,
+    "changed_pixels": 23415,
+    "changed_pct": 26.97,
+    "transition_matrix_group_rows_personal_cols": [
+      [
+        3613,
+        1660,
+        128
+      ],
+      [
+        1009,
+        27156,
+        15355
+      ],
+      [
+        17,
+        5246,
+        32635
+      ]
+    ],
+    "top3_most_changed_kelurahan": [
+      {
+        "kelurahan": "Samaan",
+        "pixels_10m": 5082,
+        "changed_pixels": 1836,
+        "changed_pct": 36.13
+      },
+      {
+        "kelurahan": "Gading Kasri",
+        "pixels_10m": 8567,
+        "changed_pixels": 3008,
+        "changed_pct": 35.11
+      },
+      {
+        "kelurahan": "Oro-Oro Dowo",
+        "pixels_10m": 13462,
+        "changed_pixels": 4112,
+        "changed_pct": 30.55
+      }
+    ]
+  },
+  "manual_wp_3sel_mode": "alternatif_valid_dalam_klojen_memerlukan_persetujuan_dosen",
+  "manual_ahp_3x3_cr": 0.112827,
+  "survey_evidence": {
+    "nama": "Hafiz Fiqul Ahmad",
+    "slug": "hafiz",
+    "surveyor_code": "C",
+    "jumlah_pengiriman_asli": 25,
+    "jumlah_foto_cocok": 25,
+    "lolos_struktur": 25,
+    "kandidat_wp_inklusif_t41": 25,
+    "kandidat_wp_ketat_t41": 16,
+    "kandidat_uji_citra_tier1": 9,
+    "kandidat_uji_citra_tier2": 13,
+    "perlu_pemeriksaan_t41": 25,
+    "konfirmasi_foto_manusia": 0,
+    "gps_track_asli_tersedia": 0,
+    "waktu_mulai": "2026-12-15T10:30:06.047000+07:00",
+    "waktu_selesai": "2026-12-15T12:32:57.919000+07:00",
+    "akurasi_gps_median_m": 14.17,
+    "akurasi_gps_max_m": 40.46,
+    "target_25_valid_terpenuhi": false,
+    "status_bukti": "MENUNGGU_KONFIRMASI_FOTO_DAN_GPS_TRACK",
+    "daftar_kekurangan": [
+      "Konfirmasi manual foto kertas NIM & tanggal masih 0/25 (target minimal 25 terverifikasi).",
+      "File GPS track perjalanan asli (.gpx/.kml) belum tersedia di data/raw/survey/gps-tracks/.",
+      "Terdapat 25 titik dengan catatan pemeriksaan atribut/GPS/identitas pada Tahap 4.1."
+    ],
+    "outputs": {
+      "csv": "individual/hafiz/survey/survei_individu_hafiz.csv",
+      "gpkg": "individual/hafiz/survey/survei_individu_hafiz.gpkg"
+    }
+  },
+  "figures": {
+    "sensitivity": "individual/hafiz/figures/01-sensitivitas-personal.png",
+    "comparison_map": "individual/hafiz/figures/02-peta-personal-vs-kelompok.png"
+  }
+}

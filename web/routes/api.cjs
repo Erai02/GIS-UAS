@@ -1,11 +1,14 @@
 'use strict';
 const express = require('express');
 const { createRateLimiter, requireAdminAuth } = require('../middleware/security.cjs');
+const { ComputeService } = require('../services/computeService.cjs');
 
 function createApiRouter(dataService, env) {
   const router = express.Router();
   const feedbackLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, maxRequests: 25 });
+  const computeLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, maxRequests: 60 });
   const adminGuard = requireAdminAuth(env);
+  const computeService = new ComputeService();
 
   const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
@@ -140,6 +143,24 @@ function createApiRouter(dataService, env) {
 
   router.patch('/admin/feedback/:id', adminGuard, wrap(async (req, res) => {
     res.json(await dataService.updateAdminFeedbackStatus(req.params.id, req.body || {}));
+  }));
+
+  // Backend ML & GIS computation endpoints (read-only on baseline models/rasters)
+  router.get('/compute/status', wrap(async (req, res) => {
+    res.json(await computeService.getStatus());
+  }));
+
+  router.post('/compute/ml/predict', computeLimiter, wrap(async (req, res) => {
+    res.json(await computeService.predictLandcover(req.body || {}));
+  }));
+
+  router.post('/compute/gis/wp-simulate', computeLimiter, wrap(async (req, res) => {
+    res.json(await computeService.simulateWeightedProduct(req.body || {}));
+  }));
+
+  // Isolated retraining protected by admin auth (never overwrites baseline models)
+  router.post('/compute/ml/retrain', adminGuard, computeLimiter, wrap(async (req, res) => {
+    res.json(await computeService.retrainModels(req.body || {}));
   }));
 
   return router;

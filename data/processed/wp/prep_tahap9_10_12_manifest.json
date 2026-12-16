@@ -1,0 +1,17 @@
+{
+  "stage": "tahap8_prep_tahap9_10_12",
+  "generated_utc": "2026-12-15T15:31:20.178718+00:00",
+  "moran_lisa_cells_csv_gz": "data/processed/wp/prep_tahap9_moran_cells.csv.gz",
+  "moran_lisa_cell_count": 87421,
+  "pca_kelurahan_csv": "data/processed/wp/prep_tahap9_pca_kelurahan.csv",
+  "pca_kelurahan_gpkg": "data/processed/wp/prep_tahap9_pca_kelurahan.gpkg",
+  "pca_kelurahan_count": 11,
+  "wp_eval_95_csv": "data/processed/wp/prep_tahap10_wp_eval_95.csv",
+  "wp_eval_95_count": 95,
+  "kandidat_15_csv": "data/processed/wp/prep_tahap12_kandidat_15_lokasi.csv",
+  "kandidat_15_gpkg": "data/processed/wp/prep_tahap12_kandidat_15_lokasi.gpkg",
+  "kandidat_15_geojson_4326": "data/processed/wp/prep_tahap12_kandidat_15_lokasi_4326.geojson",
+  "kandidat_15_count": 15,
+  "kandidat_15_distinct_kelurahan": 8,
+  "kandidat_15_min_spacing_m": 361.4
+}

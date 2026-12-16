@@ -1,0 +1,32 @@
+column,role,nonempty,distinct
+start,auxiliary,101,101
+end,auxiliary,101,101
+today,auxiliary,101,1
+Nama Surveyor,form,101,4
+NIM surveyor,form,101,6
+Kode titik survei,form,101,101
+Nama jalan atau lokasi,form,101,33
+Kelurahan lokasi survei,form,101,5
+Koordinat lokasi survei,form,101,101
+_Koordinat lokasi survei_latitude,auxiliary,101,101
+_Koordinat lokasi survei_longitude,auxiliary,101,100
+_Koordinat lokasi survei_altitude,auxiliary,101,77
+_Koordinat lokasi survei_precision,auxiliary,101,101
+Foto lokasi survei,form,101,101
+Foto lokasi survei_URL,auxiliary,101,101
+Jenis pusat aktivitas terdekat (C1),form,101,9
+Kepadatan bangunan sekitar lokasi (pendukung C2),form,101,3
+Jenis jalan pada lokasi survei (C3),form,101,2
+Jenis tutupan lahan dominan pada titik survei (C4),form,101,4
+Apakah lokasi berada dekat persimpangan jalan? (C5),form,101,3
+Apakah tersedia ruang berhenti yang aman bagi kendaraan?,form,101,3
+Tingkat kesesuaian lokasi sebagai titik jemput transportasi daring,form,101,3
+_id,auxiliary,101,101
+_uuid,auxiliary,101,101
+_submission_time,auxiliary,101,101
+_validation_status,auxiliary,0,1
+_status,auxiliary,101,1
+_submitted_by,auxiliary,0,1
+__version__,auxiliary,101,1
+meta/rootUuid,auxiliary,101,101
+_index,auxiliary,101,101

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="openstreetmap-cgimap 2.1.1 (2193209 spike-08.openstreetmap.org)" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
+ <node id="2423853904" visible="true" version="4" changeset="162731098" timestamp="2025-02-20T09:05:50Z" user="celmap" uid="19418664" lat="-7.9476964" lon="112.6062687"/>
+ <node id="2423853905" visible="true" version="6" changeset="111131230" timestamp="2021-09-13T08:41:26Z" user="Plekhanov" uid="10409550" lat="-7.9504291" lon="112.6086856"/>
+ <node id="2423853906" visible="true" version="5" changeset="104027666" timestamp="2021-05-03T06:04:39Z" user="Pannonia" uid="9388988" lat="-7.9512530" lon="112.6083130"/>
+ <node id="2423853907" visible="true" version="5" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9518136" lon="112.6081384"/>
+ <node id="2423853908" visible="true" version="5" changeset="162731098" timestamp="2025-02-20T09:05:50Z" user="celmap" uid="19418664" lat="-7.9540023" lon="112.6081825"/>
+ <node id="2423853909" visible="true" version="7" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9534662" lon="112.6073568"/>
+ <node id="2423853911" visible="true" version="5" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9525133" lon="112.6068042"/>
+ <node id="2423853912" visible="true" version="6" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9513701" lon="112.6065892"/>
+ <node id="2423853915" visible="true" version="4" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9503845" lon="112.6063814"/>
+ <node id="2583203233" visible="true" version="4" changeset="170261809" timestamp="2025-08-10T19:31:37Z" user="celmap" uid="19418664" lat="-7.9479298" lon="112.6068598"/>
+ <node id="2583203234" visible="true" version="2" changeset="170261809" timestamp="2025-08-10T19:31:37Z" user="celmap" uid="19418664" lat="-7.9482637" lon="112.6068540"/>
+ <node id="2596829343" visible="true" version="5" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9530097" lon="112.6068814"/>
+ <node id="2688160558" visible="true" version="3" changeset="158062532" timestamp="2024-10-18T18:02:54Z" user="celmap" uid="19418664" lat="-7.9510422" lon="112.6088565"/>
+ <node id="2688160596" visible="true" version="4" changeset="158062532" timestamp="2024-10-18T18:02:54Z" user="celmap" uid="19418664" lat="-7.9512079" lon="112.6088624"/>
+ <node id="2688160602" visible="true" version="6" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9499300" lon="112.6069753"/>
+ <node id="2688160608" visible="true" version="5" changeset="111131230" timestamp="2021-09-13T08:41:26Z" user="Plekhanov" uid="10409550" lat="-7.9503099" lon="112.6086904"/>
+ <node id="2688160636" visible="true" version="4" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9534619" lon="112.6069434"/>
+ <node id="2688160638" visible="true" version="5" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9540895" lon="112.6072799"/>
+ <node id="3078337247" visible="true" version="3" changeset="158062532" timestamp="2024-10-18T18:02:54Z" user="celmap" uid="19418664" lat="-7.9504392" lon="112.6088345"/>
+ <node id="3078337249" visible="true" version="6" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9491665" lon="112.6068472"/>
+ <node id="3340993424" visible="true" version="3" changeset="162731098" timestamp="2025-02-20T09:05:50Z" user="celmap" uid="19418664" lat="-7.9484361" lon="112.6061084"/>
+ <node id="3340993425" visible="true" version="6" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9484282" lon="112.6059736"/>
+ <node id="3340993426" visible="true" version="3" changeset="104027666" timestamp="2021-05-03T06:04:39Z" user="Pannonia" uid="9388988" lat="-7.9488430" lon="112.6068485"/>
+ <node id="3340993427" visible="true" version="4" changeset="111131230" timestamp="2021-09-13T08:41:26Z" user="Plekhanov" uid="10409550" lat="-7.9489881" lon="112.6068467"/>
+ <node id="3340993429" visible="true" version="5" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9495386" lon="112.6068442"/>
+ <node id="3340993455" visible="true" version="4" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9515192" lon="112.6081632"/>
+ <node id="3340993487" visible="true" version="4" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9537560" lon="112.6081838"/>
+ <node id="3340993490" visible="true" version="2" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9542464" lon="112.6078861"/>
+ <node id="3340993491" visible="true" version="3" changeset="162731098" timestamp="2025-02-20T09:05:50Z" user="celmap" uid="19418664" lat="-7.9542133" lon="112.6081343"/>
+ <node id="3340997762" visible="true" version="6" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9498634" lon="112.6067239"/>
+ <node id="3979164128" visible="true" version="3" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9542386" lon="112.6080517"/>
+ <node id="3979164129" visible="true" version="3" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9531938" lon="112.6081516"/>
+ <node id="3979164132" visible="true" version="3" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9480244" lon="112.6061147"/>
+ <node id="8602274125" visible="true" version="2" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9525374" lon="112.6081604"/>
+ <node id="8602274126" visible="true" version="3" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9528070" lon="112.6081417"/>
+ <node id="8692559261" visible="true" version="2" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9495276" lon="112.6062049"/>
+ <node id="8692559262" visible="true" version="2" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9500002" lon="112.6063120"/>
+ <node id="13062817460" visible="true" version="1" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9503021" lon="112.6084854"/>
+ <node id="13062817461" visible="true" version="1" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9500985" lon="112.6076561"/>
+ <node id="13062817462" visible="true" version="1" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9495403" lon="112.6067864"/>
+ <node id="13062817463" visible="true" version="1" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9519228" lon="112.6067091"/>
+ <node id="13062817464" visible="true" version="1" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9541129" lon="112.6072911"/>
+ <node id="13062817465" visible="true" version="1" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9535531" lon="112.6081345"/>
+ <node id="13062817466" visible="true" version="1" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9533195" lon="112.6081607"/>
+ <node id="13062817467" visible="true" version="1" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9532684" lon="112.6081664"/>
+ <node id="13062817468" visible="true" version="1" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9520383" lon="112.6081430"/>
+ <node id="13062817469" visible="true" version="1" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9517360" lon="112.6081258"/>
+ <node id="13062817470" visible="true" version="1" changeset="170272026" timestamp="2025-08-11T03:57:58Z" user="celmap" uid="19418664" lat="-7.9516683" lon="112.6080932"/>
+ <node id="13509798727" visible="true" version="1" changeset="177853997" timestamp="2026-01-29T15:36:01Z" user="celmap" uid="19418664" lat="-7.9528450" lon="112.6054258"/>
+ <node id="13509798728" visible="true" version="1" changeset="177853997" timestamp="2026-01-29T15:36:01Z" user="celmap" uid="19418664" lat="-7.9544591" lon="112.6051713"/>
+ <node id="13509798729" visible="true" version="1" changeset="177853997" timestamp="2026-01-29T15:36:01Z" user="celmap" uid="19418664" lat="-7.9544440" lon="112.6055186"/>
+ <node id="13509798730" visible="true" version="1" changeset="177853997" timestamp="2026-01-29T15:36:01Z" user="celmap" uid="19418664" lat="-7.9528506" lon="112.6057822"/>
+ <way id="234079197" visible="true" version="14" changeset="177853997" timestamp="2026-01-29T15:36:01Z" user="celmap" uid="19418664">
+  <nd ref="2423853904"/>
+  <nd ref="2583203233"/>
+  <nd ref="2583203234"/>
+  <nd ref="3340993426"/>
+  <nd ref="3340993427"/>
+  <nd ref="3078337249"/>
+  <nd ref="3340993429"/>
+  <nd ref="13062817462"/>
+  <nd ref="3340997762"/>
+  <nd ref="2688160602"/>
+  <nd ref="13062817461"/>
+  <nd ref="13062817460"/>
+  <nd ref="2688160608"/>
+  <nd ref="2423853905"/>
+  <nd ref="3078337247"/>
+  <nd ref="2688160558"/>
+  <nd ref="2688160596"/>
+  <nd ref="2423853906"/>
+  <nd ref="3340993455"/>
+  <nd ref="13062817470"/>
+  <nd ref="13062817469"/>
+  <nd ref="2423853907"/>
+  <nd ref="13062817468"/>
+  <nd ref="8602274125"/>
+  <nd ref="8602274126"/>
+  <nd ref="3979164129"/>
+  <nd ref="13062817467"/>
+  <nd ref="13062817466"/>
+  <nd ref="13062817465"/>
+  <nd ref="3340993487"/>
+  <nd ref="2423853908"/>
+  <nd ref="3340993491"/>
+  <nd ref="3979164128"/>
+  <nd ref="3340993490"/>
+  <nd ref="13062817464"/>
+  <nd ref="2688160638"/>
+  <nd ref="2423853909"/>
+  <nd ref="2688160636"/>
+  <nd ref="2596829343"/>
+  <nd ref="2423853911"/>
+  <nd ref="13062817463"/>
+  <nd ref="2423853912"/>
+  <nd ref="2423853915"/>
+  <nd ref="8692559262"/>
+  <nd ref="8692559261"/>
+  <nd ref="3340993425"/>
+  <nd ref="3340993424"/>
+  <nd ref="3979164132"/>
+  <nd ref="2423853904"/>
+ </way>
+ <way id="1472402425" visible="true" version="1" changeset="177853997" timestamp="2026-01-29T15:36:01Z" user="celmap" uid="19418664">
+  <nd ref="13509798727"/>
+  <nd ref="13509798728"/>
+  <nd ref="13509798729"/>
+  <nd ref="13509798730"/>
+  <nd ref="13509798727"/>
+ </way>
+ <relation id="20149488" visible="true" version="1" changeset="177853997" timestamp="2026-01-29T15:36:01Z" user="celmap" uid="19418664">
+  <member type="way" ref="234079197" role="outer"/>
+  <member type="way" ref="1472402425" role="outer"/>
+  <tag k="amenity" v="university"/>
+  <tag k="education" v="university"/>
+  <tag k="name" v="Universitas Islam Negeri Maulana Malik Ibrahim Malang"/>
+  <tag k="operator:type" v="government"/>
+  <tag k="religion" v="muslim"/>
+  <tag k="type" v="multipolygon"/>
+  <tag k="website" v="https://uin-malang.ac.id/"/>
+  <tag k="wikidata" v="Q14917501"/>
+  <tag k="wikipedia" v="en:Maulana Malik Ibrahim State Islamic University Malang"/>
+ </relation>
+</osm>

@@ -215,3 +215,58 @@ test('Security: admin endpoint is protected and private files (.env) are never s
   const traversal = await fetch(`${baseUrl}/api/analysis/figures/tahap9/..%2F..%2F.env`);
   assert.equal(traversal.status, 404);
 });
+
+test('Backend compute API: status, live RF/SVM prediction, 87,421-cell WP simulation, and admin-protected retrain', async () => {
+  // 1. Compute status
+  const stRes = await fetch(`${baseUrl}/api/compute/status`);
+  assert.equal(stRes.status, 200);
+  const st = await stRes.json();
+  assert.equal(st.ok, true);
+  assert.equal(st.models.random_forest_ready, true);
+  assert.equal(st.models.svm_ready, true);
+  assert.equal(st.rasters.feature_stack_16_ready, true);
+  assert.equal(st.rasters.criteria_c1_c5_ready, true);
+
+  // 2. Live ML prediction by Klojen coordinate (KND_01)
+  const predRes = await fetch(`${baseUrl}/api/compute/ml/predict`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ lat: -7.96827, lon: 112.631478, model: 'both' }),
+  });
+  assert.equal(predRes.status, 200);
+  const pred = await predRes.json();
+  assert.equal(pred.ok, true);
+  assert.equal(pred.baseline_untouched, true);
+  assert.ok([1, 2, 3].includes(pred.predictions.random_forest.predicted_class_code));
+  assert.ok([1, 2, 3].includes(pred.predictions.svm.predicted_class_code));
+  assert.equal(Object.keys(pred.context.extracted_features).length, 16);
+
+  // 3. Reject out-of-Klojen coordinate
+  const badPred = await fetch(`${baseUrl}/api/compute/ml/predict`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ lat: -6.20, lon: 106.82, model: 'svm' }),
+  });
+  assert.equal(badPred.status, 400);
+
+  // 4. Live 87,421-pixel GIS Weighted Product simulation
+  const wpRes = await fetch(`${baseUrl}/api/compute/gis/wp-simulate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ weights: { C1: 0.30, C2: 0.15, C3: 0.25, C4: 0.15, C5: 0.15 } }),
+  });
+  assert.equal(wpRes.status, 200);
+  const wp = await wpRes.json();
+  assert.equal(wp.ok, true);
+  assert.equal(wp.baseline_untouched, true);
+  assert.equal(wp.valid_pixels, 87421);
+  assert.equal(wp.candidates_simulated_ranking.length, 15);
+
+  // 5. Retrain endpoint is admin-protected
+  const rtRes = await fetch(`${baseUrl}/api/compute/ml/retrain`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ target: 'svm', quick: true }),
+  });
+  assert.ok([401, 503].includes(rtRes.status), `Expected 401/503, got ${rtRes.status}`);
+});

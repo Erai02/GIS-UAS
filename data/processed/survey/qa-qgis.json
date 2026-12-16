@@ -1,0 +1,14 @@
+{
+  "layers": 18,
+  "features": {
+    "Kandidat lolos teknis (bukan bukti final)": 49,
+    "Perlu pemeriksaan": 52,
+    "Surveyor": 101,
+    "Kesesuaian aktual": 101,
+    "Tutupan lahan aktual": 101,
+    "Ketidakpastian GPS (m)": 101,
+    "Seluruh pengiriman (staging)": 101
+  },
+  "epsg": 32749,
+  "reopened": true
+}

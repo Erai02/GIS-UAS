@@ -1,0 +1,72 @@
+{
+ "currentVersion": 10.81,
+ "serviceDescription": "Geodatabase data batas wilayah administrasi nasional edisi Juni 2026",
+ "mapName": "Muka Utama Peta",
+ "description": "",
+ "copyrightText": "Badan Informasi Geospasial",
+ "supportsDynamicLayers": true,
+ "layers": [
+  {
+   "id": 0,
+   "name": "Area Batas Wilayah Administrasi Desa/Kelurahan",
+   "parentLayerId": -1,
+   "defaultVisibility": true,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  }
+ ],
+ "tables": [],
+ "spatialReference": {
+  "wkid": 4326,
+  "latestWkid": 4326
+ },
+ "singleFusedMapCache": false,
+ "initialExtent": {
+  "xmin": 92.66954500460005,
+  "ymin": -8.497749251291685,
+  "xmax": 143.32245347340012,
+  "ymax": 17.8380076078342,
+  "spatialReference": {
+   "wkid": 4326,
+   "latestWkid": 4326
+  }
+ },
+ "fullExtent": {
+  "xmin": 94.97194993500005,
+  "ymin": -11.007552181999927,
+  "xmax": 141.02004854300012,
+  "ymax": 6.076740868000075,
+  "spatialReference": {
+   "wkid": 4326,
+   "latestWkid": 4326
+  }
+ },
+ "minScale": 0,
+ "maxScale": 0,
+ "units": "esriDecimalDegrees",
+ "supportedImageFormatTypes": "PNG32,PNG24,PNG,JPG,DIB,TIFF,EMF,PS,PDF,GIF,SVG,SVGZ,BMP",
+ "documentInfo": {
+  "Title": "",
+  "Author": "",
+  "Comments": "Template Layout Kades Lurah",
+  "Subject": "Template Layout Kades Lurah",
+  "Category": "",
+  "AntialiasingMode": "None",
+  "TextAntialiasingMode": "Force",
+  "Keywords": "Batas,Desa,Kelurahan"
+ },
+ "capabilities": "Map,Query,Data",
+ "supportedQueryFormats": "JSON, geoJSON",
+ "exportTilesAllowed": false,
+ "referenceScale": 2500001,
+ "supportsDatumTransformation": true,
+ "maxRecordCount": 1000,
+ "maxImageHeight": 4096,
+ "maxImageWidth": 4096,
+ "supportedExtensions": "",
+ "resampling": false,
+ "serviceItemId": "8254536621ae45af8eb8948a6db324cc"
+}

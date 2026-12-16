@@ -1,0 +1,26 @@
+{
+  "source": "ESA WorldCover 10m 2021 v200",
+  "license": "CC-BY 4.0 (Zanaga et al., 2022, DOI: 10.5281/zenodo.7254221)",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S09E111_Map.tif",
+  "acquired_utc": "2026-12-15T14:05:22.077484+00:00",
+  "raw_window_path": "data/raw/landcover/esa-worldcover-2021/ESA_WorldCover_2021_klojen_window_4326.tif",
+  "raw_window_sha256": "eaa33747a7da48024f403195af9deb8d63d4850f01481c04725fcab85256382b",
+  "utm49s_path": "data/processed/training/esa_worldcover_2021_klojen_10m_utm49s.tif",
+  "utm49s_sha256": "b292c0c2f1c8675b0bac2ad77fe63961f8b930ebb76f5977ec43fabca16a441d",
+  "resampling": "nearest",
+  "classes_inside_klojen": {
+    "10": 8931,
+    "30": 741,
+    "40": 102,
+    "50": 77643,
+    "60": 4
+  },
+  "classes_full_window": {
+    "10": 128675,
+    "30": 23135,
+    "40": 29350,
+    "50": 460979,
+    "60": 299,
+    "80": 142
+  }
+}

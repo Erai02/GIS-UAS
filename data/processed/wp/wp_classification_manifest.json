@@ -1,0 +1,208 @@
+{
+  "stage": "tahap8_wp_classification",
+  "generated_utc": "2026-12-15T15:31:14.654113+00:00",
+  "primary_method": "equal_interval_on_baseline_wp_ahp_V",
+  "rationale": "Equal Interval pada rentang [V_min, V_max] baseline WP-AHP dipilih sebagai metode utama karena (1) membagi rentang kesesuaian relatif menjadi 3 interval sama lebar tanpa memaksa 33% wilayah urban padat masuk kelas Rendah seperti pada Quantile, dan (2) ambang baseline (t1_V, t2_V) dapat dikunci tetap untuk WP-Entropy maupun 10 skenario sensitivitas sehingga perpindahan kelas murni mencerminkan perubahan bobot.",
+  "baseline_thresholds_V": {
+    "t1_rendah_sedang": 7.920499883070435e-06,
+    "t2_sedang_tinggi": 1.1978788650844906e-05
+  },
+  "baseline_thresholds_S_equiv": {
+    "t1_S": 2.368818229608632,
+    "t2_S": 3.5825482411029874
+  },
+  "method_diagnostics_on_ahp": {
+    "equal_interval": {
+      "thresholds_V": [
+        7.920499883070435e-06,
+        1.1978788650844906e-05
+      ],
+      "stats": {
+        "1": {
+          "class_code": 1,
+          "class_name": "Rendah",
+          "pixels": 5474,
+          "area_m2": 547400.0,
+          "area_ha": 54.74,
+          "pct": 6.26
+        },
+        "2": {
+          "class_code": 2,
+          "class_name": "Sedang",
+          "pixels": 43886,
+          "area_m2": 4388600.0,
+          "area_ha": 438.86,
+          "pct": 50.2
+        },
+        "3": {
+          "class_code": 3,
+          "class_name": "Tinggi",
+          "pixels": 38061,
+          "area_m2": 3806100.0,
+          "area_ha": 380.61,
+          "pct": 43.54
+        }
+      }
+    },
+    "quantile": {
+      "thresholds_V": [
+        1.0734141419019787e-05,
+        1.2590704863249722e-05
+      ],
+      "stats": {
+        "1": {
+          "class_code": 1,
+          "class_name": "Rendah",
+          "pixels": 29110,
+          "area_m2": 2911000.0,
+          "area_ha": 291.1,
+          "pct": 33.3
+        },
+        "2": {
+          "class_code": 2,
+          "class_name": "Sedang",
+          "pixels": 28979,
+          "area_m2": 2897900.0,
+          "area_ha": 289.79,
+          "pct": 33.15
+        },
+        "3": {
+          "class_code": 3,
+          "class_name": "Tinggi",
+          "pixels": 29332,
+          "area_m2": 2933200.0,
+          "area_ha": 293.32,
+          "pct": 33.55
+        }
+      }
+    },
+    "natural_breaks_1d": {
+      "thresholds_V": [
+        9.64411863823233e-06,
+        1.2373190619598936e-05
+      ],
+      "stats": {
+        "1": {
+          "class_code": 1,
+          "class_name": "Rendah",
+          "pixels": 16313,
+          "area_m2": 1631300.0,
+          "area_ha": 163.13,
+          "pct": 18.66
+        },
+        "2": {
+          "class_code": 2,
+          "class_name": "Sedang",
+          "pixels": 40647,
+          "area_m2": 4064700.0,
+          "area_ha": 406.47,
+          "pct": 46.5
+        },
+        "3": {
+          "class_code": 3,
+          "class_name": "Tinggi",
+          "pixels": 30461,
+          "area_m2": 3046100.0,
+          "area_ha": 304.61,
+          "pct": 34.84
+        }
+      }
+    }
+  },
+  "wp_ahp": {
+    "raster": "data/processed/wp/ahp/wp-ahp-class.tif",
+    "sha256": "a62790fce3b552fa2f9b32991a488bf2c0ff9cf021ae27c906120366d177ac99",
+    "stats": {
+      "1": {
+        "class_code": 1,
+        "class_name": "Rendah",
+        "pixels": 5474,
+        "area_m2": 547400.0,
+        "area_ha": 54.74,
+        "pct": 6.26
+      },
+      "2": {
+        "class_code": 2,
+        "class_name": "Sedang",
+        "pixels": 43886,
+        "area_m2": 4388600.0,
+        "area_ha": 438.86,
+        "pct": 50.2
+      },
+      "3": {
+        "class_code": 3,
+        "class_name": "Tinggi",
+        "pixels": 38061,
+        "area_m2": 3806100.0,
+        "area_ha": 380.61,
+        "pct": 43.54
+      }
+    }
+  },
+  "wp_entropy_fixed_threshold": {
+    "raster": "data/processed/wp/entropy/wp-entropy-class.tif",
+    "sha256": "b753511e677bd795c55aaebb18f69128f1044ebf915384d09a82dfc8287f1b45",
+    "note": "Menggunakan ambang V baseline WP-AHP yang tetap agar perbandingan langsung adil pada skala V yang sama.",
+    "stats": {
+      "1": {
+        "class_code": 1,
+        "class_name": "Rendah",
+        "pixels": 8950,
+        "area_m2": 895000.0,
+        "area_ha": 89.5,
+        "pct": 10.24
+      },
+      "2": {
+        "class_code": 2,
+        "class_name": "Sedang",
+        "pixels": 38733,
+        "area_m2": 3873300.0,
+        "area_ha": 387.33,
+        "pct": 44.31
+      },
+      "3": {
+        "class_code": 3,
+        "class_name": "Tinggi",
+        "pixels": 39738,
+        "area_m2": 3973800.0,
+        "area_ha": 397.38,
+        "pct": 45.46
+      }
+    }
+  },
+  "wp_entropy_own_threshold": {
+    "raster": "data/processed/wp/entropy/wp-entropy-class-own-threshold.tif",
+    "sha256": "0afdfc380b5787442f7ca876f924bf48b89aabf1384c35f826b9f25abc258beb",
+    "thresholds_V": [
+      8.568584374240234e-06,
+      1.3056990133578754e-05
+    ],
+    "note": "Keluaran tambahan menggunakan Equal Interval milik distribusi V WP-Entropy sendiri.",
+    "stats": {
+      "1": {
+        "class_code": 1,
+        "class_name": "Rendah",
+        "pixels": 15135,
+        "area_m2": 1513500.0,
+        "area_ha": 151.35,
+        "pct": 17.31
+      },
+      "2": {
+        "class_code": 2,
+        "class_name": "Sedang",
+        "pixels": 42853,
+        "area_m2": 4285300.0,
+        "area_ha": 428.53,
+        "pct": 49.02
+      },
+      "3": {
+        "class_code": 3,
+        "class_name": "Tinggi",
+        "pixels": 29433,
+        "area_m2": 2943300.0,
+        "area_ha": 294.33,
+        "pct": 33.67
+      }
+    }
+  }
+}

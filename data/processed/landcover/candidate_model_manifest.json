@@ -1,0 +1,337 @@
+{
+  "stage": "tahap5_landcover_prediction",
+  "generated_utc": "2026-12-15T14:16:31.015350+00:00",
+  "input_signature": "509e7b3bc3dd10b1869ca5c0fe518e3bb53bf7778efcc225a4b19d478dbd424d",
+  "scene_id": "S2B_T49MFM_20261011T024748_L2A",
+  "sensing_date": "2026-10-11",
+  "temporal_disclaimer": "Hasil klasifikasi merupakan estimasi tutupan lahan pada tanggal akuisisi citra Sentinel-2B 11 Oktober 2026, bukan jaminan kondisi pada tanggal lain.",
+  "crs": "EPSG:32749",
+  "resolution_m": 10.0,
+  "grid_shape": [
+    569,
+    321
+  ],
+  "transform": [
+    10.0,
+    0.0,
+    677630.0,
+    0.0,
+    -10.0,
+    9121010.0
+  ],
+  "nodata": 0,
+  "class_schema": {
+    "1": "area terbangun atau permukaan kedap air",
+    "2": "vegetasi",
+    "3": "lahan terbuka"
+  },
+  "candidate_model": {
+    "key": "svm",
+    "label": "Support Vector Machine (RBF)",
+    "version": "tahap5-svm-v1",
+    "status": "kandidat_menunggu_evaluasi_independen_tahap10",
+    "selection_basis": "Dipilih berbasis evaluasi pengembangan 5-fold Spatial Block CV: SVM (Macro-F1=0.7676, Kappa=0.8275, OA=0.9072) > RF (Macro-F1=0.7454, Kappa=0.7749, OA=0.8784). Data uji lapangan independen tidak digunakan dalam pemilihan ini.",
+    "dev_cv_metrics": {
+      "overall_accuracy": 0.9072,
+      "cohen_kappa": 0.8275,
+      "macro_f1": 0.7676,
+      "weighted_f1": 0.901,
+      "confusion_matrix_labels": [
+        1,
+        2,
+        3
+      ],
+      "confusion_matrix": [
+        [
+          949,
+          42,
+          9
+        ],
+        [
+          61,
+          930,
+          9
+        ],
+        [
+          61,
+          14,
+          38
+        ]
+      ],
+      "per_class": {
+        "1": {
+          "name": "area terbangun atau permukaan kedap air",
+          "support": 1000,
+          "precision_users_acc": 0.8861,
+          "recall_producers_acc": 0.949,
+          "f1": 0.9165
+        },
+        "2": {
+          "name": "vegetasi",
+          "support": 1000,
+          "precision_users_acc": 0.9432,
+          "recall_producers_acc": 0.93,
+          "f1": 0.9366
+        },
+        "3": {
+          "name": "lahan terbuka",
+          "support": 113,
+          "precision_users_acc": 0.6786,
+          "recall_producers_acc": 0.3363,
+          "f1": 0.4497
+        }
+      }
+    },
+    "parameters": {
+      "C": 10.0,
+      "gamma": "scale",
+      "class_weight": null
+    },
+    "raster_path": "data/processed/landcover/landcover-kandidat-c4.tif",
+    "raster_sha256": "a54db772c0474733442e5d9f7253dc68e7b21bf6c84bbefef6889daa4b8bcc50",
+    "limitations": [
+      "Label pelatihan berasal dari weak reference ESA WorldCover 2021 (selisih temporal 5 tahun terhadap citra Okt 2026).",
+      "Kelas lahan terbuka (kode 3) sangat jarang pada wilayah urban padat Klojen (hanya 4 px pada WorldCover 2021 di dalam Klojen; pelatihan mengambil sampel dari jendela Malang 7,2x8,9 km pada scene yang sama).",
+      "Status kandidat dapat diperbarui pada Tahap 10 setelah uji akurasi lapangan independen dan uji McNemar."
+    ]
+  },
+  "comparison": {
+    "agreement_pixels": 78298,
+    "disagreement_pixels": 9123,
+    "agreement_pct": 89.56,
+    "rf_dev_cv": {
+      "overall_accuracy": 0.8784,
+      "cohen_kappa": 0.7749,
+      "macro_f1": 0.7454,
+      "weighted_f1": 0.8738,
+      "confusion_matrix_labels": [
+        1,
+        2,
+        3
+      ],
+      "confusion_matrix": [
+        [
+          909,
+          71,
+          20
+        ],
+        [
+          84,
+          907,
+          9
+        ],
+        [
+          61,
+          12,
+          40
+        ]
+      ],
+      "per_class": {
+        "1": {
+          "name": "area terbangun atau permukaan kedap air",
+          "support": 1000,
+          "precision_users_acc": 0.8624,
+          "recall_producers_acc": 0.909,
+          "f1": 0.8851
+        },
+        "2": {
+          "name": "vegetasi",
+          "support": 1000,
+          "precision_users_acc": 0.9162,
+          "recall_producers_acc": 0.907,
+          "f1": 0.9116
+        },
+        "3": {
+          "name": "lahan terbuka",
+          "support": 113,
+          "precision_users_acc": 0.5797,
+          "recall_producers_acc": 0.354,
+          "f1": 0.4396
+        }
+      }
+    },
+    "svm_dev_cv": {
+      "overall_accuracy": 0.9072,
+      "cohen_kappa": 0.8275,
+      "macro_f1": 0.7676,
+      "weighted_f1": 0.901,
+      "confusion_matrix_labels": [
+        1,
+        2,
+        3
+      ],
+      "confusion_matrix": [
+        [
+          949,
+          42,
+          9
+        ],
+        [
+          61,
+          930,
+          9
+        ],
+        [
+          61,
+          14,
+          38
+        ]
+      ],
+      "per_class": {
+        "1": {
+          "name": "area terbangun atau permukaan kedap air",
+          "support": 1000,
+          "precision_users_acc": 0.8861,
+          "recall_producers_acc": 0.949,
+          "f1": 0.9165
+        },
+        "2": {
+          "name": "vegetasi",
+          "support": 1000,
+          "precision_users_acc": 0.9432,
+          "recall_producers_acc": 0.93,
+          "f1": 0.9366
+        },
+        "3": {
+          "name": "lahan terbuka",
+          "support": 113,
+          "precision_users_acc": 0.6786,
+          "recall_producers_acc": 0.3363,
+          "f1": 0.4497
+        }
+      }
+    }
+  },
+  "area_stats": {
+    "random_forest": {
+      "valid_pixels": 87421,
+      "valid_area_m2": 8742100.0,
+      "valid_area_ha": 874.21,
+      "nodata_pixels_in_klojen": 0,
+      "unpredicted_area_in_klojen_m2": 0.0,
+      "nodata_pixels_full_grid": 95228,
+      "classes": {
+        "1": {
+          "class_code": 1,
+          "class_name": "area terbangun atau permukaan kedap air",
+          "pixels": 66693,
+          "area_m2": 6669300.0,
+          "area_ha": 666.93,
+          "pct_valid_area": 76.29
+        },
+        "2": {
+          "class_code": 2,
+          "class_name": "vegetasi",
+          "pixels": 19848,
+          "area_m2": 1984800.0,
+          "area_ha": 198.48,
+          "pct_valid_area": 22.7
+        },
+        "3": {
+          "class_code": 3,
+          "class_name": "lahan terbuka",
+          "pixels": 880,
+          "area_m2": 88000.0,
+          "area_ha": 8.8,
+          "pct_valid_area": 1.01
+        }
+      }
+    },
+    "svm": {
+      "valid_pixels": 87421,
+      "valid_area_m2": 8742100.0,
+      "valid_area_ha": 874.21,
+      "nodata_pixels_in_klojen": 0,
+      "unpredicted_area_in_klojen_m2": 0.0,
+      "nodata_pixels_full_grid": 95228,
+      "classes": {
+        "1": {
+          "class_code": 1,
+          "class_name": "area terbangun atau permukaan kedap air",
+          "pixels": 72524,
+          "area_m2": 7252400.0,
+          "area_ha": 725.24,
+          "pct_valid_area": 82.96
+        },
+        "2": {
+          "class_code": 2,
+          "class_name": "vegetasi",
+          "pixels": 14438,
+          "area_m2": 1443800.0,
+          "area_ha": 144.38,
+          "pct_valid_area": 16.52
+        },
+        "3": {
+          "class_code": 3,
+          "class_name": "lahan terbuka",
+          "pixels": 459,
+          "area_m2": 45900.0,
+          "area_ha": 4.59,
+          "pct_valid_area": 0.53
+        }
+      }
+    },
+    "candidate": {
+      "valid_pixels": 87421,
+      "valid_area_m2": 8742100.0,
+      "valid_area_ha": 874.21,
+      "nodata_pixels_in_klojen": 0,
+      "unpredicted_area_in_klojen_m2": 0.0,
+      "nodata_pixels_full_grid": 95228,
+      "classes": {
+        "1": {
+          "class_code": 1,
+          "class_name": "area terbangun atau permukaan kedap air",
+          "pixels": 72524,
+          "area_m2": 7252400.0,
+          "area_ha": 725.24,
+          "pct_valid_area": 82.96
+        },
+        "2": {
+          "class_code": 2,
+          "class_name": "vegetasi",
+          "pixels": 14438,
+          "area_m2": 1443800.0,
+          "area_ha": 144.38,
+          "pct_valid_area": 16.52
+        },
+        "3": {
+          "class_code": 3,
+          "class_name": "lahan terbuka",
+          "pixels": 459,
+          "area_m2": 45900.0,
+          "area_ha": 4.59,
+          "pct_valid_area": 0.53
+        }
+      }
+    }
+  },
+  "rasters": {
+    "random_forest": {
+      "path": "data/processed/landcover/landcover-random-forest.tif",
+      "sha256": "f46359d82d1a8aee6f6fd155299e567ba45b9021144d8bcf78fc1bbbb676dd72"
+    },
+    "svm": {
+      "path": "data/processed/landcover/landcover-svm.tif",
+      "sha256": "a54db772c0474733442e5d9f7253dc68e7b21bf6c84bbefef6889daa4b8bcc50"
+    },
+    "confidence_rf": {
+      "path": "data/processed/landcover/confidence-random-forest.tif",
+      "sha256": "7b4c3b48773e252172483a86b89e3167171f99c6afd1eb90f14e5853b8f3435a",
+      "note": "Skor probabilitas pohon RF belum dikalibrasi; bukan probabilitas terkalibrasi."
+    },
+    "confidence_svm": {
+      "path": "data/processed/landcover/confidence-svm.tif",
+      "sha256": "ccde16df4ce2d3f31b20cbc3e47986cec69b2512625f59cdf249856d302844dd",
+      "note": "Skor Platt-scaling SVM belum dikalibrasi secara eksternal."
+    },
+    "difference_rf_vs_svm": {
+      "path": "data/processed/landcover/landcover-diff-rf-vs-svm.tif",
+      "sha256": "9c436703fdc19e0ba1028cd23ab88c941b219480d4653c0d1cf46d3135d2819e"
+    },
+    "candidate_c4": {
+      "path": "data/processed/landcover/landcover-kandidat-c4.tif",
+      "sha256": "a54db772c0474733442e5d9f7253dc68e7b21bf6c84bbefef6889daa4b8bcc50"
+    }
+  }
+}

@@ -1,0 +1,353 @@
+{
+ "currentVersion": 10.81,
+ "id": 0,
+ "name": "Area Batas Wilayah Administrasi Desa/Kelurahan",
+ "type": "Feature Layer",
+ "description": "",
+ "geometryType": "esriGeometryPolygon",
+ "sourceSpatialReference": {
+  "wkid": 4326,
+  "latestWkid": 4326,
+  "vcsWkid": 105790,
+  "latestVcsWkid": 3855
+ },
+ "copyrightText": "",
+ "parentLayer": null,
+ "subLayers": [],
+ "minScale": 0,
+ "maxScale": 0,
+ "drawingInfo": {
+  "renderer": {
+   "type": "simple",
+   "symbol": {
+    "type": "esriSFS",
+    "style": "esriSFSSolid",
+    "color": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "outline": {
+     "type": "esriSLS",
+     "style": "esriSLSSolid",
+     "color": [
+      0,
+      0,
+      0,
+      255
+     ],
+     "width": 0.4
+    }
+   },
+   "label": "",
+   "description": ""
+  },
+  "transparency": 0,
+  "labelingInfo": null
+ },
+ "defaultVisibility": true,
+ "extent": {
+  "xmin": 94.97194993500005,
+  "ymin": -11.007552181999927,
+  "xmax": 141.02004854300012,
+  "ymax": 6.076740868000075,
+  "spatialReference": {
+   "wkid": 4326,
+   "latestWkid": 4326
+  }
+ },
+ "hasAttachments": false,
+ "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+ "displayField": "NAMOBJ",
+ "typeIdField": null,
+ "subtypeFieldName": null,
+ "subtypeField": null,
+ "defaultSubtypeCode": null,
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID",
+   "alias": "OBJECTID",
+   "domain": null
+  },
+  {
+   "name": "SHAPE",
+   "type": "esriFieldTypeGeometry",
+   "alias": "SHAPE",
+   "domain": null
+  },
+  {
+   "name": "NAMOBJ",
+   "type": "esriFieldTypeString",
+   "alias": "Nama Objek",
+   "length": 250,
+   "domain": null
+  },
+  {
+   "name": "FCODE",
+   "type": "esriFieldTypeString",
+   "alias": "Feature Code",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "REMARK",
+   "type": "esriFieldTypeString",
+   "alias": "Catatan",
+   "length": 250,
+   "domain": null
+  },
+  {
+   "name": "METADATA",
+   "type": "esriFieldTypeString",
+   "alias": "METADATA",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "SRS_ID",
+   "type": "esriFieldTypeString",
+   "alias": "Spatial Reference Spatial Identifier",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "KDBBPS",
+   "type": "esriFieldTypeString",
+   "alias": "Kode BPS Kabupaten/Kota",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "KDCBPS",
+   "type": "esriFieldTypeString",
+   "alias": "Kode BPS Kecamatan/Distrik",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "KDCPUM",
+   "type": "esriFieldTypeString",
+   "alias": "Kode PUM Kecamatan/Distrik",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "KDEBPS",
+   "type": "esriFieldTypeString",
+   "alias": "Kode BPS Kelurahan/Desa",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "KDEPUM",
+   "type": "esriFieldTypeString",
+   "alias": "Kode PUM Kelurahan/Desa",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "KDPBPS",
+   "type": "esriFieldTypeString",
+   "alias": "Kode BPS Provinsi",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "KDPKAB",
+   "type": "esriFieldTypeString",
+   "alias": "Kode PUM Kabupaten/Kota",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "KDPPUM",
+   "type": "esriFieldTypeString",
+   "alias": "Kode PUM Provinsi",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "LUASWH",
+   "type": "esriFieldTypeDouble",
+   "alias": "Luas Wilayah Menurut Peraturan (HA)",
+   "domain": null
+  },
+  {
+   "name": "TIPADM",
+   "type": "esriFieldTypeInteger",
+   "alias": "Tipe Administrasi",
+   "domain": {
+    "type": "codedValue",
+    "name": "TAD_1_1",
+    "description": "Tipe Administrasi",
+    "codedValues": [
+     {
+      "name": "Desa",
+      "code": 1
+     },
+     {
+      "name": "Kelurahan",
+      "code": 2
+     },
+     {
+      "name": "Kecamatan",
+      "code": 3
+     },
+     {
+      "name": "Kabupaten",
+      "code": 4
+     },
+     {
+      "name": "Kota",
+      "code": 5
+     },
+     {
+      "name": "Provinsi",
+      "code": 6
+     },
+     {
+      "name": "Lainnya",
+      "code": 999
+     }
+    ],
+    "mergePolicy": "esriMPTDefaultValue",
+    "splitPolicy": "esriSPTDefaultValue"
+   }
+  },
+  {
+   "name": "WADMKC",
+   "type": "esriFieldTypeString",
+   "alias": "Nama wilayah administrasi Kecamatan/Distrik",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "WADMKD",
+   "type": "esriFieldTypeString",
+   "alias": "Nama wilayah administrasi Kelurahan/Desa",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "WADMKK",
+   "type": "esriFieldTypeString",
+   "alias": "Nama wilayah administrasi Kabupaten/Kota",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "WADMPR",
+   "type": "esriFieldTypeString",
+   "alias": "Nama wilayah administrasi Provinsi",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "WIADKC",
+   "type": "esriFieldTypeString",
+   "alias": "Nama wilayah induk administrasi Kecamatan/Distrik",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "WIADKK",
+   "type": "esriFieldTypeString",
+   "alias": "Nama wilayah induk administrasi Kabupaten/Kota",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "WIADPR",
+   "type": "esriFieldTypeString",
+   "alias": "Nama wilayah induk administrasi Provinsi",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "WIADKD",
+   "type": "esriFieldTypeString",
+   "alias": "Nama wilayah induk administrasi Kelurahan/Desa",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "UUPP",
+   "type": "esriFieldTypeString",
+   "alias": "Referensi Peraturan",
+   "length": 150,
+   "domain": null
+  },
+  {
+   "name": "Status",
+   "type": "esriFieldTypeString",
+   "alias": "Status",
+   "length": 20,
+   "domain": null
+  },
+  {
+   "name": "SHAPE_Length",
+   "type": "esriFieldTypeDouble",
+   "alias": "SHAPE_Length",
+   "domain": null
+  },
+  {
+   "name": "SHAPE_Area",
+   "type": "esriFieldTypeDouble",
+   "alias": "SHAPE_Area",
+   "domain": null
+  }
+ ],
+ "geometryField": {
+  "name": "SHAPE",
+  "type": "esriFieldTypeGeometry",
+  "alias": "SHAPE"
+ },
+ "indexes": [
+  {
+   "name": "FDO_OBJECTID",
+   "fields": "OBJECTID",
+   "isAscending": true,
+   "isUnique": true,
+   "description": ""
+  },
+  {
+   "name": "FDO_SHAPE",
+   "fields": "SHAPE",
+   "isAscending": true,
+   "isUnique": false,
+   "description": ""
+  }
+ ],
+ "subtypes": [],
+ "relationships": [],
+ "canModifyLayer": true,
+ "canScaleSymbols": false,
+ "hasLabels": true,
+ "capabilities": "Map,Query,Data",
+ "maxRecordCount": 1000,
+ "supportsStatistics": true,
+ "supportsAdvancedQueries": true,
+ "hasZ": true,
+ "supportedQueryFormats": "JSON, geoJSON",
+ "isDataVersioned": false,
+ "ownershipBasedAccessControlForFeatures": {"allowOthersToQuery": true},
+ "useStandardizedQueries": true,
+ "advancedQueryCapabilities": {
+  "useStandardizedQueries": true,
+  "supportsStatistics": true,
+  "supportsHavingClause": true,
+  "supportsCountDistinct": true,
+  "supportsOrderBy": true,
+  "supportsDistinct": true,
+  "supportsPagination": true,
+  "supportsTrueCurve": true,
+  "supportsReturningQueryExtent": true,
+  "supportsQueryWithDistance": true,
+  "supportsSqlExpression": true
+ },
+ "supportsDatumTransformation": true,
+ "supportsCoordinatesQuantization": true,
+ "serviceItemId": "8254536621ae45af8eb8948a6db324cc"
+}

@@ -1,0 +1,40 @@
+{
+  "project": "maps/klojen-peta-final.qgz",
+  "paper_size": "A3 Portrait (297 x 420 mm)",
+  "dpi": 300,
+  "crs": "EPSG:32749",
+  "maps": [
+    {
+      "layout": "01_Peta_Kesesuaian_WP_AHP_A3",
+      "pdf": "maps/final/01-peta-kesesuaian-A3.pdf",
+      "pdf_bytes": 5611149,
+      "png": "maps/final/01-peta-kesesuaian-A3.png",
+      "png_bytes": 1925341,
+      "scale": "1:17400"
+    },
+    {
+      "layout": "02_Peta_Sensitivitas_WP_A3",
+      "pdf": "maps/final/02-peta-sensitivitas-A3.pdf",
+      "pdf_bytes": 5290641,
+      "png": "maps/final/02-peta-sensitivitas-A3.png",
+      "png_bytes": 1805490,
+      "scale": "1:17400"
+    },
+    {
+      "layout": "03_Peta_LISA_FDR_A3",
+      "pdf": "maps/final/03-peta-LISA-A3.pdf",
+      "pdf_bytes": 5262423,
+      "png": "maps/final/03-peta-LISA-A3.png",
+      "png_bytes": 1850313,
+      "scale": "1:17400"
+    },
+    {
+      "layout": "04_Peta_Tutupan_Lahan_SVM_A3",
+      "pdf": "maps/final/04-peta-tutupan-lahan-A3.pdf",
+      "pdf_bytes": 4934378,
+      "png": "maps/final/04-peta-tutupan-lahan-A3.png",
+      "png_bytes": 1812814,
+      "scale": "1:17400"
+    }
+  ]
+}

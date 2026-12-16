@@ -1,0 +1,52 @@
+{
+  "generated_utc": "2026-12-15T15:31:13.751792+00:00",
+  "criteria_order": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5"
+  ],
+  "primary_baseline": "WP-AHP",
+  "secondary_comparison": "WP-Entropy",
+  "rationale": "Bobot AHP kelompok ditetapkan sebagai baseline operasional sementara karena merepresentasikan preferensi pakar/pengguna transportasi daring terhadap objek penelitian, sedangkan bobot Shannon Entropy menjadi skenario pembanding objektif berbasis dispersi data raster.",
+  "scenarios": {
+    "ahp": {
+      "label": "AHP Kelompok (Agregasi Geometrik 4 Narasumber)",
+      "status": "baseline_operasional_sementara_menunggu_konfirmasi_dosen",
+      "cr_group": 0.09131932695337511,
+      "weights": {
+        "C1": 0.2080030394991369,
+        "C2": 0.13577535109149685,
+        "C3": 0.29726934237433617,
+        "C4": 0.18641658729393934,
+        "C5": 0.17253567974109074
+      },
+      "weights_list": [
+        0.2080030394991369,
+        0.13577535109149685,
+        0.29726934237433617,
+        0.18641658729393934,
+        0.17253567974109074
+      ]
+    },
+    "entropy": {
+      "label": "Shannon Entropy (87.421 sel raster valid)",
+      "status": "skenario_pembanding_objektif",
+      "weights": {
+        "C1": 0.14952402583240745,
+        "C2": 0.3653725078619279,
+        "C3": 0.11519374353568566,
+        "C4": 0.2112763180228614,
+        "C5": 0.1586334047471176
+      },
+      "weights_list": [
+        0.14952402583240745,
+        0.3653725078619279,
+        0.11519374353568566,
+        0.2112763180228614,
+        0.1586334047471176
+      ]
+    }
+  }
+}

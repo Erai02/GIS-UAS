@@ -1,34 +1,58 @@
-# Local-only configuration and runtimes
+# ========================================================================
+# Local-only credentials, secrets, runtimes, caches, and active clusters
+# NEVER commit these even in a Private repository!
+# ========================================================================
 .env
 .env.*
 !.env.example
 !.env.production.example
 !web/.env.production.example
+*.pw
+*.pgpass
+pgpass.conf
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+*secret*.json
+*token*.json
+*credentials*.json
+
 .venv/
+venv/
 node_modules/
 __pycache__/
 *.py[cod]
-*.pem
-*.key
-*.pgpass
-pgpass.conf
-# Research data, dumps, evidence, and unreviewed outputs are private by default.
-/data/
-/database/backup/
-/individual/
-/evidence/
-/maps/
-/reports/
+.pytest_cache/
+.mypy_cache/
+*.tmp
+*.bak
+*.log
+.DS_Store
+Thumbs.db
+
+# Active local PostgreSQL cluster & Windows installers (NEVER commit)
+/data/local-pg/
+/data/local-installers/
+
+# Transient / isolated experiment, demo, and scratch outputs
+/models/retrained/
+/models/active_model_config.json
+/data/processed/landcover_experiments/
+/data/processed/demo_dosen/
+/data/processed/survey/.ai-audit-tasks/
+
+# Historical database backups — keep ONLY latest full research dump & latest public WebGIS dump
+/database/backup/*
+!/database/backup/uas_gis_klojen_full_portable.dump
+!/database/backup/uas_gis_klojen_full_portable.sha256
+!/database/backup/uas_gis_klojen_full_portable.json
+!/database/backup/webgis_public_latest.dump
+!/database/backup/webgis_public_latest.sha256
+!/database/backup/webgis_public_latest.json
+
+# Submission staging & duplicate ZIP archives (avoid ZIP duplication in Git)
 /submission/
-*.dump
-*.backup
-*.gpkg
-*.gpx
-*.jpg
-*.jpeg
-*.heic
-*.png
-*.joblib
-*.tif
-*.tiff
-*.xlsx
+*.zip
+*.zip.sha256

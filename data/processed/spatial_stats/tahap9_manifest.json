@@ -1,0 +1,162 @@
+{
+  "stage": "tahap9_spatial_statistics_pca",
+  "generated_utc": "2026-12-15T16:12:00.849252+00:00",
+  "elapsed_seconds": 52.59,
+  "cache_key": {
+    "version": "tahap9-v1",
+    "cells_sha256": "146e33afe554a2ca829d002e7c4e19d59e7cebdc9f2bbe02b7b8b7e1b81ccffe",
+    "ref_v_tif_sha256": "73b0a0b0708f699094586649e9f22bef1310d019e9297c0eaf795d72b3486cda",
+    "pca_csv_sha256": "d16ca11d2aaf59d164befff395840d9947ab93c02a6df5a50f0c835d2ef1fdd0",
+    "weights_mode": "queen",
+    "permutations": 999,
+    "seed": 42,
+    "alpha": 0.05,
+    "pca_indicators": [
+      "mean_c1_dist_m",
+      "kepadatan_jiwa_per_km2",
+      "mean_c3_dist_m",
+      "pct_terbangun",
+      "mean_c5_dist_m"
+    ]
+  },
+  "global_moran_summary": {
+    "moran_i": 0.852645,
+    "expected_i": -1.1e-05,
+    "z_score_randomization": 501.3034,
+    "z_score_permutation": 500.5371,
+    "p_value_permutation_two_sided": 0.001,
+    "significant": true
+  },
+  "lisa_summary": {
+    "n_tested": 87421,
+    "n_significant_raw": 36902,
+    "pct_significant_raw": 42.2118,
+    "n_significant_fdr": 27037,
+    "pct_significant_fdr": 30.9274,
+    "clusters_fdr": {
+      "0": {
+        "code": 0,
+        "label": "Tidak signifikan",
+        "pixels": 60384,
+        "area_ha": 603.84,
+        "pct": 69.0726
+      },
+      "1": {
+        "code": 1,
+        "label": "High-High",
+        "pixels": 14325,
+        "area_ha": 143.25,
+        "pct": 16.3862
+      },
+      "2": {
+        "code": 2,
+        "label": "Low-Low",
+        "pixels": 12595,
+        "area_ha": 125.95,
+        "pct": 14.4073
+      },
+      "3": {
+        "code": 3,
+        "label": "High-Low",
+        "pixels": 45,
+        "area_ha": 0.45,
+        "pct": 0.0515
+      },
+      "4": {
+        "code": 4,
+        "label": "Low-High",
+        "pixels": 72,
+        "area_ha": 0.72,
+        "pct": 0.0824
+      }
+    },
+    "clusters_raw": {
+      "0": {
+        "code": 0,
+        "label": "Tidak signifikan",
+        "pixels": 50519,
+        "area_ha": 505.19,
+        "pct": 57.7882
+      },
+      "1": {
+        "code": 1,
+        "label": "High-High",
+        "pixels": 20283,
+        "area_ha": 202.83,
+        "pct": 23.2015
+      },
+      "2": {
+        "code": 2,
+        "label": "Low-Low",
+        "pixels": 16286,
+        "area_ha": 162.86,
+        "pct": 18.6294
+      },
+      "3": {
+        "code": 3,
+        "label": "High-Low",
+        "pixels": 167,
+        "area_ha": 1.67,
+        "pct": 0.191
+      },
+      "4": {
+        "code": 4,
+        "label": "Low-High",
+        "pixels": 166,
+        "area_ha": 1.66,
+        "pct": 0.1899
+      }
+    }
+  },
+  "pca_summary": {
+    "n_kelurahan": 11,
+    "indicators": [
+      "mean_c1_dist_m",
+      "kepadatan_jiwa_per_km2",
+      "mean_c3_dist_m",
+      "pct_terbangun",
+      "mean_c5_dist_m"
+    ],
+    "explained_variance_ratio": [
+      0.497924,
+      0.252885,
+      0.158713,
+      0.061092,
+      0.029386
+    ],
+    "cumulative_explained_variance": [
+      0.497924,
+      0.750809,
+      0.909522,
+      0.970614,
+      1.0
+    ],
+    "selected_k": 3
+  },
+  "outputs": {
+    "moran_json": "data/processed/spatial_stats/moran_global.json",
+    "lisa_json": "data/processed/spatial_stats/lisa_summary.json",
+    "pca_json": "data/processed/spatial_stats/pca_clustering_summary.json",
+    "lisa_cells_gz": "data/processed/spatial_stats/lisa_cells_results.csv.gz",
+    "lisa_kelurahan_csv": "data/processed/spatial_stats/lisa_kelurahan_ringkasan.csv",
+    "pca_scores_csv": "data/processed/spatial_stats/pca_kelurahan_results.csv",
+    "pca_loadings_csv": "data/processed/spatial_stats/pca_loadings_eigenvectors.csv",
+    "pca_lisa_comparison_csv": "data/processed/spatial_stats/pca_lisa_comparison_11_kelurahan.csv",
+    "kelurahan_gpkg": "data/processed/spatial_stats/tahap9_kelurahan_pca_lisa.gpkg",
+    "rasters": {
+      "moran_spatial_lag": "data/processed/spatial_stats/moran-spatial-lag.tif",
+      "lisa_local_I": "data/processed/spatial_stats/lisa-local-I.tif",
+      "lisa_pvalue": "data/processed/spatial_stats/lisa-pvalue.tif",
+      "lisa_qvalue_fdr": "data/processed/spatial_stats/lisa-qvalue-fdr.tif",
+      "lisa_cluster_raw": "data/processed/spatial_stats/lisa-cluster-raw.tif",
+      "lisa_cluster_fdr": "data/processed/spatial_stats/lisa-cluster-fdr.tif"
+    },
+    "figures": {
+      "moran_scatterplot": "evidence/tahap9/01-moran-scatterplot.png",
+      "lisa_maps": "evidence/tahap9/02-lisa-fdr-vs-raw.png",
+      "pca_scree": "evidence/tahap9/03-pca-scree-variance.png",
+      "pca_biplot": "evidence/tahap9/04-pca-biplot-loadings.png",
+      "pca_vs_lisa": "evidence/tahap9/05-pca-vs-lisa-kelurahan.png"
+    }
+  }
+}

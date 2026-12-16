@@ -1,0 +1,82 @@
+{
+  "nama": "Erai Bagusalim",
+  "sumber_matriks": "Submatriks 3×3 nyata (C1, C3, C4) dari matriks rata-rata geometrik 4 narasumber Tahap 4 (tidak membuat jawaban narasumber baru).",
+  "criteria_codes": [
+    "C1",
+    "C3",
+    "C4"
+  ],
+  "criteria_names": [
+    "C1 (Jarak pusat aktivitas)",
+    "C3 (Aksesibilitas jalan)",
+    "C4 (Kesesuaian tutupan lahan)"
+  ],
+  "matrix_3x3": [
+    [
+      1.0,
+      1.316074,
+      0.588566
+    ],
+    [
+      0.759836,
+      1.0,
+      1.316074
+    ],
+    [
+      1.699044,
+      0.759836,
+      1.0
+    ]
+  ],
+  "col_sums": [
+    3.45888,
+    3.07591,
+    2.90464
+  ],
+  "normalized_matrix": [
+    [
+      0.289111,
+      0.427865,
+      0.20263
+    ],
+    [
+      0.219677,
+      0.325107,
+      0.453094
+    ],
+    [
+      0.491212,
+      0.247028,
+      0.344277
+    ]
+  ],
+  "weights_manual_method": {
+    "C1": 0.306535,
+    "C3": 0.332626,
+    "C4": 0.360839
+  },
+  "weighted_sum_Aw": [
+    0.956673,
+    1.040433,
+    1.134397
+  ],
+  "consistency_ratios_Aw_div_w": [
+    3.120924,
+    3.127938,
+    3.143776
+  ],
+  "lambda_max_manual": 3.130879,
+  "CI_manual": 0.06544,
+  "RI": 0.58,
+  "CR_manual": 0.112827,
+  "passes_cr_0_1": false,
+  "eigenvector_verification": {
+    "weights": {
+      "C1": 0.30539,
+      "C3": 0.332529,
+      "C4": 0.36208
+    },
+    "lambda_max": 3.130852,
+    "CR": 0.112803
+  }
+}

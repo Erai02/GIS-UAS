@@ -1,0 +1,47 @@
+{
+  "item": "S2B_T49MFM_20261011T024748_L2A",
+  "acquired_utc": "2026-12-15T14:03:42.848504+00:00",
+  "method": "rasterio COG windowed read matching existing SCL_window_20m.tif grid",
+  "bands": {
+    "B11": {
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B11.tif",
+      "path": "data/processed/sentinel-native-windows/S2B_T49MFM_20261011T024748_L2A/B11_window_20m.tif",
+      "shape": [
+        445,
+        361
+      ],
+      "dtype": "uint16",
+      "crs": "EPSG:32749",
+      "nodata": 0,
+      "scale": 0.0001,
+      "offset": -0.1,
+      "sha256": "77c79de9eb424dab8773f3a1b9165092d570f4535481d8318a6f4fd228859ca3",
+      "bytes": 264180,
+      "dn_min": 1132,
+      "dn_max": 13873,
+      "refl_min": 0.013200000000000003,
+      "refl_max": 1.2872999999999999,
+      "nodata_count": 0
+    },
+    "B12": {
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B12.tif",
+      "path": "data/processed/sentinel-native-windows/S2B_T49MFM_20261011T024748_L2A/B12_window_20m.tif",
+      "shape": [
+        445,
+        361
+      ],
+      "dtype": "uint16",
+      "crs": "EPSG:32749",
+      "nodata": 0,
+      "scale": 0.0001,
+      "offset": -0.1,
+      "sha256": "dfc3676f921ce804c621abf3781607de970168af668ead23f414397474ed470a",
+      "bytes": 270062,
+      "dn_min": 1096,
+      "dn_max": 14609,
+      "refl_min": 0.009599999999999997,
+      "refl_max": 1.3609,
+      "nodata_count": 0
+    }
+  }
+}

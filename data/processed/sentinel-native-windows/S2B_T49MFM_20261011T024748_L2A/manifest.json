@@ -1,0 +1,3153 @@
+{
+  "item": "S2B_T49MFM_20261011T024748_L2A",
+  "acquired_utc": "2026-12-15T04:44:45.426002+00:00",
+  "sensing_utc": "2026-10-11T02:50:04.240000Z",
+  "bbox_wgs84": [
+    112.59,
+    -8.015,
+    112.655,
+    -7.935
+  ],
+  "epsg": 32749,
+  "bounds_native": [
+    675220.0,
+    9113660.0,
+    682440.0,
+    9122560.0
+  ],
+  "stac_cloud_pct": 6.74407,
+  "qa_SCL": {
+    "pixels": 160645,
+    "counts": {
+      "0": 0,
+      "1": 0,
+      "2": 51,
+      "3": 0,
+      "4": 20562,
+      "5": 139973,
+      "6": 0,
+      "7": 59,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0
+    },
+    "cloud_pct": 0.0,
+    "shadow_pct": 0.0
+  },
+  "source_metadata": [
+    {
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T49MFM_20261011T024748_L2A",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/item.json",
+      "bytes": 17710,
+      "sha256": "bddb257ab1fd1631185f7c3295cb2f9d8d62e8b6f253388159d614d3e58eff2f"
+    },
+    {
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/collection.json",
+      "bytes": 12048,
+      "sha256": "e4c1e0e6400683f377c9d44ff373a45867e74495570f6b008ea7d241a026ab10"
+    },
+    {
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/metadata.xml",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/metadata.xml",
+      "bytes": 280005,
+      "sha256": "cc73d365cb56810b0982463bc3d3f5b89d084e7a48bb0c91688331adcd253585"
+    },
+    {
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/product_metadata.xml",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/product_metadata.xml",
+      "bytes": 53799,
+      "sha256": "4f9fea4d9689ac12873a31f1a586471c14e173562fd3818c1622238b37ba8c7c"
+    },
+    {
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/tileInfo.json",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/tileInfo.json",
+      "bytes": 1563,
+      "sha256": "1f9f9ab93e29e68f1df8951fe4c905ea7d47998bf8fdd7116aa3c9da4dad740b"
+    }
+  ],
+  "source_cog_ranges": [
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": "header-prefix",
+      "first_byte": 0,
+      "last_byte": 65535,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/0-65535.bin",
+      "bytes": 65536,
+      "sha256": "a4b08a5c3baf03e310c9c5e82cc1c1897fb337fee3ba56ccf5229e9ce0b7c7d5"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 67608369,
+      "last_byte": 67739440,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/67608369-67739440.bin",
+      "bytes": 131072,
+      "sha256": "58629442f829a9e048eaed8f24bbbbcf7f68584f159e4e7c871c23891185b74f"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 67739441,
+      "last_byte": 67870512,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/67739441-67870512.bin",
+      "bytes": 131072,
+      "sha256": "a355e75943f07125eb4ae19fa18be15069004aa3154db57391025b0423880bed"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 67870513,
+      "last_byte": 68001584,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/67870513-68001584.bin",
+      "bytes": 131072,
+      "sha256": "f0e43596ae20918f9746cc6b3f4ce3c356ff3326a6c80e1530f6cc61dd10fceb"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 68001585,
+      "last_byte": 68132656,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/68001585-68132656.bin",
+      "bytes": 131072,
+      "sha256": "30bb23fe4d2db87ce78bf17244209855304a2a8f68fdc8764cff23c8e25f0f62"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 68132657,
+      "last_byte": 68263728,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/68132657-68263728.bin",
+      "bytes": 131072,
+      "sha256": "3e1bc81db3b4500a797c6efd6a0cc11e1f113f95b8cc103702758e5cad044a03"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 68263729,
+      "last_byte": 68394800,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/68263729-68394800.bin",
+      "bytes": 131072,
+      "sha256": "94ab86e56b3fe41fecc53f6373a3dda834a711fef2a97e7182e275a61213f690"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 68394801,
+      "last_byte": 68525872,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/68394801-68525872.bin",
+      "bytes": 131072,
+      "sha256": "fccfe4477c979b79e1e68b502111e47555628203e61cb282500225ed3afe52de"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 68525873,
+      "last_byte": 68656944,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/68525873-68656944.bin",
+      "bytes": 131072,
+      "sha256": "89ffe8f23621c3ecc1923213fada5765cf20416c866342c3f4fa21d2cfb93ec4"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 68656945,
+      "last_byte": 68788016,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/68656945-68788016.bin",
+      "bytes": 131072,
+      "sha256": "37a5257376a5795a3d6f73fa16965dd14456be1c189625fb734d189964e29cfd"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 68788017,
+      "last_byte": 68919088,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/68788017-68919088.bin",
+      "bytes": 131072,
+      "sha256": "0e9251e9fe89fa93481f0a15d20d0843136692285d8c268c80d488617dc31daa"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 68919089,
+      "last_byte": 69050160,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/68919089-69050160.bin",
+      "bytes": 131072,
+      "sha256": "6846ea31dc7606a3e0cb8f5dc6f4bb1e0bbf0b191fca9560567cc98a7043f2ab"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 69050161,
+      "last_byte": 69181232,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/69050161-69181232.bin",
+      "bytes": 131072,
+      "sha256": "a87b6852c8cedff38bd0bf262c104bff41effaa9813e360c401adda6869c741c"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 69181233,
+      "last_byte": 69199874,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/69181233-69199874.bin",
+      "bytes": 18642,
+      "sha256": "bccec34bae64efb1de595f14c8084d78c4a3a33fd87b690c2b2206eda60ce971"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 69199883,
+      "last_byte": 69330954,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/69199883-69330954.bin",
+      "bytes": 131072,
+      "sha256": "a097dbcc7ad0861b88856762956523248c00165d91ee68b36cc96cde85bdb1c5"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 69330955,
+      "last_byte": 69462026,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/69330955-69462026.bin",
+      "bytes": 131072,
+      "sha256": "daa979e2c1c9064a20a94ac77862631bd91b91ee3578d94c9bf0257ee62b0d55"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 69462027,
+      "last_byte": 69593098,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/69462027-69593098.bin",
+      "bytes": 131072,
+      "sha256": "6c850bdd58e5b05128087128eb626dec8085b301d19b72cfb684006b4f3fabce"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 69593099,
+      "last_byte": 69724170,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/69593099-69724170.bin",
+      "bytes": 131072,
+      "sha256": "18b4e114b59b468cf909ee4bb11416c95844517a29111a8d5d23e332673f1c6a"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 69724171,
+      "last_byte": 69855242,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/69724171-69855242.bin",
+      "bytes": 131072,
+      "sha256": "df8f29128df40715ce59832308f805bcb5b2171d0eb544f68cb8f1fbfc08fa0f"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 69855243,
+      "last_byte": 69986314,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/69855243-69986314.bin",
+      "bytes": 131072,
+      "sha256": "64b03d66e7a31229307d4c87b04ba8c741e6a9784452bb158a9c7f345ba2f148"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 69986315,
+      "last_byte": 70117386,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/69986315-70117386.bin",
+      "bytes": 131072,
+      "sha256": "c1ad191f1abb4d50da10993c62ca3746b2569ff8fa2258c02ec49c43e269c44d"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 70117387,
+      "last_byte": 70248458,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/70117387-70248458.bin",
+      "bytes": 131072,
+      "sha256": "7ad4181280d5c5f97d55f8913121182508d8e4c26ac3eef1d1354dc7a00ea5cb"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 70248459,
+      "last_byte": 70379530,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/70248459-70379530.bin",
+      "bytes": 131072,
+      "sha256": "c7b7b68f4a8e75d9a02e7d1da34acae9a9e4486bcacac5eebcc625580f8107bd"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 70379531,
+      "last_byte": 70510602,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/70379531-70510602.bin",
+      "bytes": 131072,
+      "sha256": "682ffc0121959e2c8591b8af27021a76af2b7317e3fccfa117807bc4d2e9e28c"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 70510603,
+      "last_byte": 70641674,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/70510603-70641674.bin",
+      "bytes": 131072,
+      "sha256": "474360c16bb2b9a5f278cf7e51a124c9824bc1d1d46bf061e0d2c31f0aee1134"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 70641675,
+      "last_byte": 70736375,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/70641675-70736375.bin",
+      "bytes": 94701,
+      "sha256": "7eed006dae3ded9734f60949d83dd700337db006699479c53c4850376961cdca"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 75411579,
+      "last_byte": 75542650,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/75411579-75542650.bin",
+      "bytes": 131072,
+      "sha256": "61a2c278d2df298c74aca7d6069a66cb6b1cffdb90fe7f628aa34c0e93144d02"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 75542651,
+      "last_byte": 75673722,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/75542651-75673722.bin",
+      "bytes": 131072,
+      "sha256": "3d88939a972d4ab02e5959d516e64470da4bd8c17076c4bab3c23005b0a446df"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 75673723,
+      "last_byte": 75804794,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/75673723-75804794.bin",
+      "bytes": 131072,
+      "sha256": "9d1f1af2c08d3f62c3a98df5662f8d861ebb368c0ad9cd106800a2e1af01bb6f"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 75804795,
+      "last_byte": 75935866,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/75804795-75935866.bin",
+      "bytes": 131072,
+      "sha256": "9d55fa34e5d972a73ff71d4d04e7b4acb272dec8b4c842c389a31675804099ad"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 75935867,
+      "last_byte": 76066938,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/75935867-76066938.bin",
+      "bytes": 131072,
+      "sha256": "afc38c6b055426b5cef24d46b63eb8bc2a1ef8722b2ee9b03e06dc82694e046f"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 76066939,
+      "last_byte": 76198010,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/76066939-76198010.bin",
+      "bytes": 131072,
+      "sha256": "2c9f112a3d4c78ac5776036349ba82859f0e949d9ccebe533bf786468af2255d"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 76198011,
+      "last_byte": 76329082,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/76198011-76329082.bin",
+      "bytes": 131072,
+      "sha256": "3d7da8cf4b4ed14ecaa9ee8391a482d4d3d7a85bcb2f7e70a161f09cb373c781"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 76329083,
+      "last_byte": 76460154,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/76329083-76460154.bin",
+      "bytes": 131072,
+      "sha256": "79ee7734aa984b978064216c9973714d0f98a9469ff464165b00c089c7d5bd55"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 76460155,
+      "last_byte": 76591226,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/76460155-76591226.bin",
+      "bytes": 131072,
+      "sha256": "bfb0fc65a81548eb4771a4f2b42ef1c37fdc553da8f56a630ec5d74e9e5a45db"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 76591227,
+      "last_byte": 76722298,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/76591227-76722298.bin",
+      "bytes": 131072,
+      "sha256": "b735b8e7997617870418add129b3b417e58029022e480e6cb99e601ac34dffdd"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 76722299,
+      "last_byte": 76853370,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/76722299-76853370.bin",
+      "bytes": 131072,
+      "sha256": "2d8ee4fb68b5ef07423138dd6c4582a08da6a13a21b146c1af975c40779185f6"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 76853371,
+      "last_byte": 76960801,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/76853371-76960801.bin",
+      "bytes": 107431,
+      "sha256": "ae7723343241ec79db5aa0b6d930561b4dff53858e6b538e6ce4b51f8cca4dad"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 76960810,
+      "last_byte": 77091881,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/76960810-77091881.bin",
+      "bytes": 131072,
+      "sha256": "89db6dad0da03522151c310a5b88371216d66c7f9c357ff462f51e7f524ae4e5"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 77091882,
+      "last_byte": 77222953,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/77091882-77222953.bin",
+      "bytes": 131072,
+      "sha256": "10c452397fb76acccfea1e7263d519231df7c02c73a313b6465ba4af2b68f195"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 77222954,
+      "last_byte": 77354025,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/77222954-77354025.bin",
+      "bytes": 131072,
+      "sha256": "7f9201b4aa94b5648f73485b8e4f4763e9c9333447c131b95c9f346033bdb1b9"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 77354026,
+      "last_byte": 77485097,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/77354026-77485097.bin",
+      "bytes": 131072,
+      "sha256": "4f47ea03502c37cd4ed8826bf5405843d46cb42c4c29ea8bf3c3d08caa9d7a49"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 77485098,
+      "last_byte": 77616169,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/77485098-77616169.bin",
+      "bytes": 131072,
+      "sha256": "306f6fabf77f097d80c93c915ce698a2d4329f709bfc07401f4fd1bbb72a7633"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 77616170,
+      "last_byte": 77747241,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/77616170-77747241.bin",
+      "bytes": 131072,
+      "sha256": "ffa3d48699d80cfab8372a1f6431a366e7b162b18c2a767303121080f630767e"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 77747242,
+      "last_byte": 77878313,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/77747242-77878313.bin",
+      "bytes": 131072,
+      "sha256": "d4a1eb570d61dd93e5c1512f14337bdf18e05373d2594946a732e266d3524301"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 77878314,
+      "last_byte": 78009385,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/77878314-78009385.bin",
+      "bytes": 131072,
+      "sha256": "3e7e956c4048528d1ca756364d3036a115b581711a9e7500a4f4f8f802005777"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 78009386,
+      "last_byte": 78140457,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/78009386-78140457.bin",
+      "bytes": 131072,
+      "sha256": "9c75346c6b503eba3a5f8d4dd7ed5dd867d15150d1c6bbc279af51923e6d8aa3"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 78140458,
+      "last_byte": 78271529,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/78140458-78271529.bin",
+      "bytes": 131072,
+      "sha256": "ca251ec3783cfea98c7ea0de9b31b753b775e1d7e5cd404e8f89296cc24d9748"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 78271530,
+      "last_byte": 78402601,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/78271530-78402601.bin",
+      "bytes": 131072,
+      "sha256": "1d8a17374ef6d720cdd3f9a3c3bc81011a4de5d3fb1ddfe0c5de2938cda27b02"
+    },
+    {
+      "band": "B02",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 78402602,
+      "last_byte": 78492596,
+      "etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B02/78402602-78492596.bin",
+      "bytes": 89995,
+      "sha256": "13830002e6ca794da0aad5d40a4da9b7542da6b047abf52013c9cecdf9f1053f"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": "header-prefix",
+      "first_byte": 0,
+      "last_byte": 65535,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/0-65535.bin",
+      "bytes": 65536,
+      "sha256": "431b2cf7a32e4546ea0aaaa0d15374a844759d8180eb62797bf570daade50369"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 68061757,
+      "last_byte": 68192828,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/68061757-68192828.bin",
+      "bytes": 131072,
+      "sha256": "79d40e8db248c17817ce3be9674372226360522b3e4e9e87bdf7a577adb001cd"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 68192829,
+      "last_byte": 68323900,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/68192829-68323900.bin",
+      "bytes": 131072,
+      "sha256": "e9e395dfbae137a60921908c05135505c53cac6ad2c935f9c94cbd0fa00ac4ae"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 68323901,
+      "last_byte": 68454972,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/68323901-68454972.bin",
+      "bytes": 131072,
+      "sha256": "e870a50323576a15be9026a0e55696f15c0df3300d84a5bfe50c013f904ac7b4"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 68454973,
+      "last_byte": 68586044,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/68454973-68586044.bin",
+      "bytes": 131072,
+      "sha256": "bec05201dae3da07f1eb900c9fbaf0d405698852652a985701ba6dd1cc90dd7f"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 68586045,
+      "last_byte": 68717116,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/68586045-68717116.bin",
+      "bytes": 131072,
+      "sha256": "4b066ac8677f9af9371dff6f70362cf265a8db712a78f6e05d3f96d7836e89f9"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 68717117,
+      "last_byte": 68848188,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/68717117-68848188.bin",
+      "bytes": 131072,
+      "sha256": "d29670e9088988782ad102e4e6c84f9a7f22074814d824de0089e99a085dc899"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 68848189,
+      "last_byte": 68979260,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/68848189-68979260.bin",
+      "bytes": 131072,
+      "sha256": "09ce8f005af8c8a5b49079af94bece3170e63f530d8ae52e6deb4aea51e2a2e5"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 68979261,
+      "last_byte": 69110332,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/68979261-69110332.bin",
+      "bytes": 131072,
+      "sha256": "abca3207064dc8d57037bf56d1eed88df269c355d722a972f081d5a5910cfb79"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 69110333,
+      "last_byte": 69241404,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/69110333-69241404.bin",
+      "bytes": 131072,
+      "sha256": "75d9d6ebad19ba9585d328deae7e3fefc7d3788bae3e920540015bb7e9fc92e0"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 69241405,
+      "last_byte": 69372476,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/69241405-69372476.bin",
+      "bytes": 131072,
+      "sha256": "24022da464dd86ceacb3359093259622a85558a7f3d0e446afc111f2cd829b0d"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 69372477,
+      "last_byte": 69503548,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/69372477-69503548.bin",
+      "bytes": 131072,
+      "sha256": "4b69f6d279bcbf6525df1caec96f51b89900848458d3513b08c38268b819ebda"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 69503549,
+      "last_byte": 69634620,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/69503549-69634620.bin",
+      "bytes": 131072,
+      "sha256": "08140c2963a800709fd980724470c84ac1a5920a6366e8c79d6f2613b9fcbee0"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 69634621,
+      "last_byte": 69655083,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/69634621-69655083.bin",
+      "bytes": 20463,
+      "sha256": "9ad06d8f15fa1dd4d99cd6e2cca86ceff54f0cf91dfb00ffaa8196a69298cec1"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 69655092,
+      "last_byte": 69786163,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/69655092-69786163.bin",
+      "bytes": 131072,
+      "sha256": "53bbfa9465864e68fa73733fe246e6e0d246717b0c40d88d0fbb45cf0fb1fa5c"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 69786164,
+      "last_byte": 69917235,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/69786164-69917235.bin",
+      "bytes": 131072,
+      "sha256": "7d759058bcd183509aac394225f978753667565bb2789a0ac3e480cdcf326620"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 69917236,
+      "last_byte": 70048307,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/69917236-70048307.bin",
+      "bytes": 131072,
+      "sha256": "55971aaabdea74ef7cac9843061490d78d24ac9a57b048fbc37cd333115ca1b3"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 70048308,
+      "last_byte": 70179379,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/70048308-70179379.bin",
+      "bytes": 131072,
+      "sha256": "71b6c9788c07ab76e262554f37c1b2b5d37362ba809542127f030145f5156fab"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 70179380,
+      "last_byte": 70310451,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/70179380-70310451.bin",
+      "bytes": 131072,
+      "sha256": "673f2d636cd9f7825e559d78c5f79d259e84eb58aeb23ba6ace21dcbf377e9f9"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 70310452,
+      "last_byte": 70441523,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/70310452-70441523.bin",
+      "bytes": 131072,
+      "sha256": "8d0da7215bcb1b695ce07ddd343d3a5b78f25347d7718402c03ffe96428fe997"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 70441524,
+      "last_byte": 70572595,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/70441524-70572595.bin",
+      "bytes": 131072,
+      "sha256": "9b083abae9278d5aa82fbbef5e0c112bab1fc45d69fac76c66e7d68867b75203"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 70572596,
+      "last_byte": 70703667,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/70572596-70703667.bin",
+      "bytes": 131072,
+      "sha256": "2878634c6b7bd5c11c5df254dc4a16f43c7a1ede31b529eed8d08f3f3d178a6d"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 70703668,
+      "last_byte": 70834739,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/70703668-70834739.bin",
+      "bytes": 131072,
+      "sha256": "98b7271640192ecc2eb851c88b5db4aebfd79577af130971d7d7425d63cc6756"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 70834740,
+      "last_byte": 70965811,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/70834740-70965811.bin",
+      "bytes": 131072,
+      "sha256": "ffed5c3b874a6e28b0cae3afca6b945e81a48c06ac3488bcee0743d155eb83ce"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 70965812,
+      "last_byte": 71096883,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/70965812-71096883.bin",
+      "bytes": 131072,
+      "sha256": "9829d5772059d19700e64d1a44a966e634173a917e4ce6d1bda1839ac7300f14"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 71096884,
+      "last_byte": 71199236,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/71096884-71199236.bin",
+      "bytes": 102353,
+      "sha256": "a6dfb4926bce89af5da18bded559ac989dbe05b7bc6cac58c891c42c0a76b329"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 75979695,
+      "last_byte": 76110766,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/75979695-76110766.bin",
+      "bytes": 131072,
+      "sha256": "f30747c9175af977be29dd1a6cf5258cb9cf74bc779514bf085d790b75600fed"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 76110767,
+      "last_byte": 76241838,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/76110767-76241838.bin",
+      "bytes": 131072,
+      "sha256": "7755306235a0cac6de1eea8be88f9812016d9e46861a5ae15c4a34558489ed30"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 76241839,
+      "last_byte": 76372910,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/76241839-76372910.bin",
+      "bytes": 131072,
+      "sha256": "02403a87079e43702af5c4d0214a98d4865a89ded1d1a75621752f30328d44d2"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 76372911,
+      "last_byte": 76503982,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/76372911-76503982.bin",
+      "bytes": 131072,
+      "sha256": "2fbcb4e611792e7ce87f0b96fccddd5660bc0349d63d7999929cb37633ad73ed"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 76503983,
+      "last_byte": 76635054,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/76503983-76635054.bin",
+      "bytes": 131072,
+      "sha256": "d2f0ddadf8ee69aa7c2165454ef9004cc08cdc5520acd59c8ccd784606e9345e"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 76635055,
+      "last_byte": 76766126,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/76635055-76766126.bin",
+      "bytes": 131072,
+      "sha256": "1bce4e00eb94495734e0bb75e001c6bb29bb2b7dfb2b09e323cf5960a674838e"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 76766127,
+      "last_byte": 76897198,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/76766127-76897198.bin",
+      "bytes": 131072,
+      "sha256": "a5719d2b962fdc5f7bc6e1bd184c1c2e3ad4393ae2e3601220672a726a4328e9"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 76897199,
+      "last_byte": 77028270,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/76897199-77028270.bin",
+      "bytes": 131072,
+      "sha256": "1ea65a84d7432a77c1d231a6ee925fadf04945ad5f02b9887e132ef8610afe7d"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 77028271,
+      "last_byte": 77159342,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/77028271-77159342.bin",
+      "bytes": 131072,
+      "sha256": "5269fc3b5851812d26216ae2e4b18c1db7138760d7303509cd01b4768f12ea28"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 77159343,
+      "last_byte": 77290414,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/77159343-77290414.bin",
+      "bytes": 131072,
+      "sha256": "bf67262ef27c8a88b235ac802338dd9972d99c924beb21b9709f9bce96e88ebd"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 77290415,
+      "last_byte": 77421486,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/77290415-77421486.bin",
+      "bytes": 131072,
+      "sha256": "cc65a6577618b51706de9f3d396bd4b962b71699a2cc87ed57eec2e46d65409e"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 77421487,
+      "last_byte": 77535430,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/77421487-77535430.bin",
+      "bytes": 113944,
+      "sha256": "b94bf6f561bcac47b4a584a7d4b701702e6b03fdd5f866581bb9fcf0a80b7d70"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 77535439,
+      "last_byte": 77666510,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/77535439-77666510.bin",
+      "bytes": 131072,
+      "sha256": "97050dfbf6505dc803f322caa5c6a135ad9bcddd1241adaf6967468965ba5a9b"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 77666511,
+      "last_byte": 77797582,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/77666511-77797582.bin",
+      "bytes": 131072,
+      "sha256": "61953dce27e56672f892cfbf47d5a81f731723c63b0529606da29cee0401e722"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 77797583,
+      "last_byte": 77928654,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/77797583-77928654.bin",
+      "bytes": 131072,
+      "sha256": "561499983658c5f37611d02ff83152114f07860fefe5da36219dbe3a48df0247"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 77928655,
+      "last_byte": 78059726,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/77928655-78059726.bin",
+      "bytes": 131072,
+      "sha256": "80ee244b702b0b9c58fd2b840e8635fdc1fdfa1e4364babf0d7ffa3cfe091c00"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 78059727,
+      "last_byte": 78190798,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/78059727-78190798.bin",
+      "bytes": 131072,
+      "sha256": "95fc19bf9d92ae454b7ae911fe52458147705d5751d19c8f086b7799872f590e"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 78190799,
+      "last_byte": 78321870,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/78190799-78321870.bin",
+      "bytes": 131072,
+      "sha256": "1bbe83260f27fc71d9de97f75242a6cc4d8df16907a27012330bdbbfa9e252be"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 78321871,
+      "last_byte": 78452942,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/78321871-78452942.bin",
+      "bytes": 131072,
+      "sha256": "6d5002a656e8e3d70985d32b1b890b2dda0ac51ce34341bb4ae62f08a4cd9cf3"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 78452943,
+      "last_byte": 78584014,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/78452943-78584014.bin",
+      "bytes": 131072,
+      "sha256": "914234ed4f0582a7216116f5dc0fc9a3a2711a6054e254129f99c16eed663aa0"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 78584015,
+      "last_byte": 78715086,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/78584015-78715086.bin",
+      "bytes": 131072,
+      "sha256": "09368116b180cfd9fa7d30f03e47363fc4007cf6d75dd143e5ba1f73349e5397"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 78715087,
+      "last_byte": 78846158,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/78715087-78846158.bin",
+      "bytes": 131072,
+      "sha256": "872c6356e64fb9849ad2e513c23ed9005983be099712be1e8dcf8a89972f792e"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 78846159,
+      "last_byte": 78977230,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/78846159-78977230.bin",
+      "bytes": 131072,
+      "sha256": "f28ac9c9d85c76b8f73b03e316eb9a1de033272d2aea9e11dac6e24c7d82a31e"
+    },
+    {
+      "band": "B03",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 78977231,
+      "last_byte": 79076738,
+      "etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B03/78977231-79076738.bin",
+      "bytes": 99508,
+      "sha256": "a09582810e6c1b5194486e307dd27404258ea830c7b06dd3b477d7e281c9d1a8"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": "header-prefix",
+      "first_byte": 0,
+      "last_byte": 65535,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/0-65535.bin",
+      "bytes": 65536,
+      "sha256": "89cd20bb714c21047460b046460b56d7388dfae31ae445e122f55ea14f8261bc"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 70042386,
+      "last_byte": 70173457,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/70042386-70173457.bin",
+      "bytes": 131072,
+      "sha256": "d2ba90591581e81153314e11f3b1f181ef527441ee9a2c5be69404227507cbd0"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 70173458,
+      "last_byte": 70304529,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/70173458-70304529.bin",
+      "bytes": 131072,
+      "sha256": "74e969285e02f25d796022ef4297f7399cf12b85c2ea1d41f3c0c20c81a98e1e"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 70304530,
+      "last_byte": 70435601,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/70304530-70435601.bin",
+      "bytes": 131072,
+      "sha256": "645c9a4225986692474079e305a2b3cbd9e6aa9c5fc1f22d55350f2b68b73d13"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 70435602,
+      "last_byte": 70566673,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/70435602-70566673.bin",
+      "bytes": 131072,
+      "sha256": "8dd726b3e2230817f5314c8f3695193a9d0025c320ab0ff4514005806d0a0ef4"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 70566674,
+      "last_byte": 70697745,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/70566674-70697745.bin",
+      "bytes": 131072,
+      "sha256": "f9da493a6b4e76f3a37476130ab5ed0e787d1bb51998454f26990dbeca405628"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 70697746,
+      "last_byte": 70828817,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/70697746-70828817.bin",
+      "bytes": 131072,
+      "sha256": "36dcd12d81639e0881233172e5800d201e73713217b6b22976714a649bf77f33"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 70828818,
+      "last_byte": 70959889,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/70828818-70959889.bin",
+      "bytes": 131072,
+      "sha256": "81fcad58b962d799d980d9f7a222d8123486016c23ac6fbe2f5aefd6e07c4bbb"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 70959890,
+      "last_byte": 71090961,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/70959890-71090961.bin",
+      "bytes": 131072,
+      "sha256": "cdc778870fcf49939f8294e00dbdea86449c4f3b12afb4e00600c0d4b3129e7d"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 71090962,
+      "last_byte": 71222033,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/71090962-71222033.bin",
+      "bytes": 131072,
+      "sha256": "510dc32ed2fa2a1af4200ad4e0f6978ddfc8762f4b7e9a51b08088d53e40c3b5"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 71222034,
+      "last_byte": 71353105,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/71222034-71353105.bin",
+      "bytes": 131072,
+      "sha256": "c9c47e89a27dac36e8282c8a792925c43d398ff927c90dddb18d2468fb30730b"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 71353106,
+      "last_byte": 71484177,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/71353106-71484177.bin",
+      "bytes": 131072,
+      "sha256": "01f5f4e5f104187b711091fa292b579e70fe26f8d467b0edf653d51264455790"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 71484178,
+      "last_byte": 71615249,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/71484178-71615249.bin",
+      "bytes": 131072,
+      "sha256": "5ba766d4668f7cecb585531d5ad15a8a91501c8cef6f2875577f5e13e03b3d40"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 71615250,
+      "last_byte": 71660466,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/71615250-71660466.bin",
+      "bytes": 45217,
+      "sha256": "a9bb0a2717827949b92e0948c3ef9e6b76e011776338e3d4d4dc7b1a3aef3981"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 71660475,
+      "last_byte": 71791546,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/71660475-71791546.bin",
+      "bytes": 131072,
+      "sha256": "ea90f7ed4aa2b41d15653e20500b7601a7815bb46d9c1fb646a60dee97a5732b"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 71791547,
+      "last_byte": 71922618,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/71791547-71922618.bin",
+      "bytes": 131072,
+      "sha256": "f0641c6778d44cd679df7ff0fba4f613b99f354294b3af2dabb7e6f6acae0d15"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 71922619,
+      "last_byte": 72053690,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/71922619-72053690.bin",
+      "bytes": 131072,
+      "sha256": "6e39f51e7ca9cf61f49e6ef57c15c00b3473bda4b5238b1fd2ca04f1a5e1e156"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 72053691,
+      "last_byte": 72184762,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/72053691-72184762.bin",
+      "bytes": 131072,
+      "sha256": "091e5dc5a2c0a4d54134f208244aabd5c3d9908d18186ecd8db19f17627eb1d8"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 72184763,
+      "last_byte": 72315834,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/72184763-72315834.bin",
+      "bytes": 131072,
+      "sha256": "8d7727a5876191ac0993c4e7dbee4d12280c40477b40a35513f627c4a85e3309"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 72315835,
+      "last_byte": 72446906,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/72315835-72446906.bin",
+      "bytes": 131072,
+      "sha256": "0b0f6264e7b33df27dd155e123070f94b64ea9efdd5d782b7e06772b87e98098"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 72446907,
+      "last_byte": 72577978,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/72446907-72577978.bin",
+      "bytes": 131072,
+      "sha256": "e9d02c0f04c31b33d5ee75fc840373e36c34675f928184ce2b067c51790bf460"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 72577979,
+      "last_byte": 72709050,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/72577979-72709050.bin",
+      "bytes": 131072,
+      "sha256": "a62df1d832df3cb5a5c38bc70eb674241b101d16041b6d596f736567556cac21"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 72709051,
+      "last_byte": 72840122,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/72709051-72840122.bin",
+      "bytes": 131072,
+      "sha256": "7e2a826093ce126c87937b5b03c13ea486bc41bee62a0ccaf94b2618ea899d22"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 72840123,
+      "last_byte": 72971194,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/72840123-72971194.bin",
+      "bytes": 131072,
+      "sha256": "b3fba6457fe265ba0389e14dbbe9361041fcab5d2ffc22354719a3ff9432b6d4"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 72971195,
+      "last_byte": 73102266,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/72971195-73102266.bin",
+      "bytes": 131072,
+      "sha256": "9ecbf6135716e70fdcc6653f55882abcd26db5adc3640dbf486e4f6b9f13286e"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 73102267,
+      "last_byte": 73233338,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/73102267-73233338.bin",
+      "bytes": 131072,
+      "sha256": "bbdf7adb350ea1fa222c915a6c01149a87e66f53bb578c0cd6c78498c7bbed4c"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 73233339,
+      "last_byte": 73242832,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/73233339-73242832.bin",
+      "bytes": 9494,
+      "sha256": "14949f0c387bb73ec1795eab739b2de3f30dd3eef543ad54082fde30084dc9ad"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 78153827,
+      "last_byte": 78284898,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/78153827-78284898.bin",
+      "bytes": 131072,
+      "sha256": "2f2f7175350d6c48ba988846cbc63849702e2687bdb3b04d1a5c731a38bb2bf1"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 78284899,
+      "last_byte": 78415970,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/78284899-78415970.bin",
+      "bytes": 131072,
+      "sha256": "f8720bd5541280f6fb5a233662f5af5bd8e1fc96a730280945bdf480bc38ca36"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 78415971,
+      "last_byte": 78547042,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/78415971-78547042.bin",
+      "bytes": 131072,
+      "sha256": "2bcd0d1f0509ced211db15b9de8bfd01367d0bf21e2fe9506aed1eb5e877865c"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 78547043,
+      "last_byte": 78678114,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/78547043-78678114.bin",
+      "bytes": 131072,
+      "sha256": "3391ed5c372c8d4e478e20c51039b47f14291b84699fea2a83fc25089312566a"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 78678115,
+      "last_byte": 78809186,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/78678115-78809186.bin",
+      "bytes": 131072,
+      "sha256": "cd14fa76ee9b9742b7a6d4d48b990d765b59d7b7d59afcc0ff1b61bd9d54ef85"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 78809187,
+      "last_byte": 78940258,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/78809187-78940258.bin",
+      "bytes": 131072,
+      "sha256": "2e8e099d20553a30592ecd65c10c351e9481c86d0564b95f15452c7aa1e562e7"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 78940259,
+      "last_byte": 79071330,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/78940259-79071330.bin",
+      "bytes": 131072,
+      "sha256": "819794f6024be30c230d58f66625a54c9bae9cafcbc74f263a6ad5960ac6b6c9"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 79071331,
+      "last_byte": 79202402,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/79071331-79202402.bin",
+      "bytes": 131072,
+      "sha256": "68d1e494064cb6d22efd7cc254efd9a7032afa1e842241d05ba7553e8d11b1d1"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 79202403,
+      "last_byte": 79333474,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/79202403-79333474.bin",
+      "bytes": 131072,
+      "sha256": "ca9678f9689c21ebfc0587c565d2e95b818ef5e2f6c403da1579c65ad2c4298a"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 79333475,
+      "last_byte": 79464546,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/79333475-79464546.bin",
+      "bytes": 131072,
+      "sha256": "2edc0b35306528f9b539f99fdcffe9d35a93826898900a41ed8368337a7eec2f"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 79464547,
+      "last_byte": 79595618,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/79464547-79595618.bin",
+      "bytes": 131072,
+      "sha256": "ce43fe8a3027f20712c34bf93c8eed47cfa2f3d86390023a7f2111c6b6ecc9cf"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 79595619,
+      "last_byte": 79726690,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/79595619-79726690.bin",
+      "bytes": 131072,
+      "sha256": "a6274761fba6930794734693f039db9a1627bdb69fe29570610781310499a932"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 79726691,
+      "last_byte": 79746714,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/79726691-79746714.bin",
+      "bytes": 20024,
+      "sha256": "14e1e88bba6e72916f442eda15a0f0730ede8398020f744b4748fc0f5625d130"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 79746723,
+      "last_byte": 79877794,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/79746723-79877794.bin",
+      "bytes": 131072,
+      "sha256": "bc19cdb92090a08359bb6f5fbeebebb693dfd79ff199a0c66ed6043c59c12d6c"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 79877795,
+      "last_byte": 80008866,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/79877795-80008866.bin",
+      "bytes": 131072,
+      "sha256": "ab7c4cacb6cc0e54ac48d7e942040ffe13548fac5418430545c52306e1395e7d"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 80008867,
+      "last_byte": 80139938,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/80008867-80139938.bin",
+      "bytes": 131072,
+      "sha256": "aa40641fdb3970ef9e6a5e6c0436e6ceeca7aa0eb3c7d324f548f09cb62a68e8"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 80139939,
+      "last_byte": 80271010,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/80139939-80271010.bin",
+      "bytes": 131072,
+      "sha256": "0db1c64b6c521726281dacdde75f5a1363e155c7cae86880bff0442de12fc52c"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 80271011,
+      "last_byte": 80402082,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/80271011-80402082.bin",
+      "bytes": 131072,
+      "sha256": "565e1227f8fa5473e81b9c4b2d3a998ac336c74fd9ebbf65461f120ae4c1f9da"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 80402083,
+      "last_byte": 80533154,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/80402083-80533154.bin",
+      "bytes": 131072,
+      "sha256": "397f0b8e3f1d1141c5aa430d74055af7091d949d2af6d639252e4ae6d7b193e5"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 80533155,
+      "last_byte": 80664226,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/80533155-80664226.bin",
+      "bytes": 131072,
+      "sha256": "073eb10483f1594c9172b2fcc23ff427c9e3ae0b9501904918a29ed4c6d31edd"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 80664227,
+      "last_byte": 80795298,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/80664227-80795298.bin",
+      "bytes": 131072,
+      "sha256": "a457fcefc8ebeb352b216373ead60dd8dbadf02815a0d8e633fed31f495a54b0"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 80795299,
+      "last_byte": 80926370,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/80795299-80926370.bin",
+      "bytes": 131072,
+      "sha256": "2fa1299ef1feb9b72f2f3bb59d47d8e982a8e7f2f0951b764e76acbba6cfff93"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 80926371,
+      "last_byte": 81057442,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/80926371-81057442.bin",
+      "bytes": 131072,
+      "sha256": "f0b3128c76e2a7d9cfad468364f0f0c4a56c4d832a90e86f8e37c8eca0cf69d3"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 81057443,
+      "last_byte": 81188514,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/81057443-81188514.bin",
+      "bytes": 131072,
+      "sha256": "ca89ce6ef9bd197a29c8589bff856b3eaedee22dd708c305be51f77999b38d96"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 81188515,
+      "last_byte": 81319586,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/81188515-81319586.bin",
+      "bytes": 131072,
+      "sha256": "4b6f36063a53bfbc85a0d20370ab78990a25b5f4d566641e8199156f4938e1b2"
+    },
+    {
+      "band": "B04",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 81319587,
+      "last_byte": 81335615,
+      "etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B04/81319587-81335615.bin",
+      "bytes": 16029,
+      "sha256": "e649b169687562f8b207f2175e76dd6440b8a68dd4653d3a20505e9dac3c8238"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": "header-prefix",
+      "first_byte": 0,
+      "last_byte": 65535,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/0-65535.bin",
+      "bytes": 65536,
+      "sha256": "367ba1ff590d32dba73c2fbeef05bac85963a9eb394748fdbe1f37b77dea3cc9"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 72531103,
+      "last_byte": 72662174,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/72531103-72662174.bin",
+      "bytes": 131072,
+      "sha256": "805308ac85b5452d115b92c72e70d27f8a5bbe02bc9a4ffc72db0955b6ca859b"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 72662175,
+      "last_byte": 72793246,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/72662175-72793246.bin",
+      "bytes": 131072,
+      "sha256": "b906c3c2cc7538b6c854d05458150ae7e23b890d6499094deb3f3f966702a6e9"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 72793247,
+      "last_byte": 72924318,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/72793247-72924318.bin",
+      "bytes": 131072,
+      "sha256": "c40e6f68a67bab89844956a011232d26f33c729b1e5b61720608b35171c2afd5"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 72924319,
+      "last_byte": 73055390,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/72924319-73055390.bin",
+      "bytes": 131072,
+      "sha256": "ef40c4ce602664e2195a66382fd22791c713cdb544d31a55570ef5f37031c085"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 73055391,
+      "last_byte": 73186462,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/73055391-73186462.bin",
+      "bytes": 131072,
+      "sha256": "f2685a7f8c6b6be948320a2d10caa22b6d30ea7624ad524c5e47e30773a55f45"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 73186463,
+      "last_byte": 73317534,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/73186463-73317534.bin",
+      "bytes": 131072,
+      "sha256": "10b2fb318e1a074136e9a10625d25047b7e960c11e720c89df061df74a0884af"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 73317535,
+      "last_byte": 73448606,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/73317535-73448606.bin",
+      "bytes": 131072,
+      "sha256": "c05b73dbcbded5a7c4b3a5e400865c2ee995c504726e9e76dc6f2fc504775eb0"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 73448607,
+      "last_byte": 73579678,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/73448607-73579678.bin",
+      "bytes": 131072,
+      "sha256": "43cc3005ad9af7e957d9cfc70204d964b15e733c22363a6ecdbb12603302cc20"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 73579679,
+      "last_byte": 73710750,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/73579679-73710750.bin",
+      "bytes": 131072,
+      "sha256": "2fadbe5f81bed2b23b9fa6bc9d2c7e7bea730a29794120756eb048364a1f083c"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 73710751,
+      "last_byte": 73841822,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/73710751-73841822.bin",
+      "bytes": 131072,
+      "sha256": "8f9b792a51a22a2978a070415946d443f790831e21f4e9a6feb7b97befd5e580"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 73841823,
+      "last_byte": 73972894,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/73841823-73972894.bin",
+      "bytes": 131072,
+      "sha256": "43c6a067b540e72b99970c7a30a645aa9be7cbf6e6d2f869fb51688f49f2ec5a"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 73972895,
+      "last_byte": 74103966,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/73972895-74103966.bin",
+      "bytes": 131072,
+      "sha256": "6a622d3a66d74cbaf5d7faeb9f68ad8fa2e52ad9767f5a924ac27361a308d8bd"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 74103967,
+      "last_byte": 74165177,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/74103967-74165177.bin",
+      "bytes": 61211,
+      "sha256": "ecee2afcca65531cc8bbfad6742f586410444d3ee2164546b9a8ee8cfbba7f3d"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 74165186,
+      "last_byte": 74296257,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/74165186-74296257.bin",
+      "bytes": 131072,
+      "sha256": "ddf5fdbfe8d3bc2bb3fd224be6d856433f6adb936e662b4ef82fec8f8fec168f"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 74296258,
+      "last_byte": 74427329,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/74296258-74427329.bin",
+      "bytes": 131072,
+      "sha256": "d7ae6d2b7754cd2d979f5b2f46b825d2de884b8c28ef0f84baca06fcc620155d"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 74427330,
+      "last_byte": 74558401,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/74427330-74558401.bin",
+      "bytes": 131072,
+      "sha256": "47349b4a448cd36cf57dbe076cc35576e006676944906ec54aa9d0a2c96330fd"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 74558402,
+      "last_byte": 74689473,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/74558402-74689473.bin",
+      "bytes": 131072,
+      "sha256": "bbadf738994d89806178c5b9f27d647a7c0ef4ec85628503c1ac14ac6ad9e2fb"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 74689474,
+      "last_byte": 74820545,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/74689474-74820545.bin",
+      "bytes": 131072,
+      "sha256": "9978a408daaa41f0c888b6413af8008f7dedc3d8dcdd5812f4cbf50624fbbd23"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 74820546,
+      "last_byte": 74951617,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/74820546-74951617.bin",
+      "bytes": 131072,
+      "sha256": "34ecc21dffd11e5e2b943d76eb80bb67f4cd4c3a505c0fec731108a106399e53"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 74951618,
+      "last_byte": 75082689,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/74951618-75082689.bin",
+      "bytes": 131072,
+      "sha256": "8cbbe313b24d8c5f31ce741717d034629beffec09139c670880e2f0867f674e6"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 75082690,
+      "last_byte": 75213761,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/75082690-75213761.bin",
+      "bytes": 131072,
+      "sha256": "86e684c7405ff8ee6b4f9e537423d4a0210240d43b13f659d4b9f4106a7067da"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 75213762,
+      "last_byte": 75344833,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/75213762-75344833.bin",
+      "bytes": 131072,
+      "sha256": "530b29cd519e508aaf27df8a0d3f49a79edc1417a4ad9dc4e4b7636c82c3f96e"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 75344834,
+      "last_byte": 75475905,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/75344834-75475905.bin",
+      "bytes": 131072,
+      "sha256": "7e9da4d35f13250050afe52ff5ea1148c6b75c2a1d8fda274d2fc01309839fe5"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 75475906,
+      "last_byte": 75606977,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/75475906-75606977.bin",
+      "bytes": 131072,
+      "sha256": "a63452ddcdc5987fdb128657e166fcaed125550a57b5ea9778880fe72587d939"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 75606978,
+      "last_byte": 75738049,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/75606978-75738049.bin",
+      "bytes": 131072,
+      "sha256": "56a4cdaa3f43dbc6ca0aedc65a488ae69df91896c1dde39f5f42446a5c7426bd"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 75738050,
+      "last_byte": 75784047,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/75738050-75784047.bin",
+      "bytes": 45998,
+      "sha256": "bf81e7f5c87bc42073f5c457422fa0e72f2a2d88db56748ad6ab4ef2a850cf06"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 80956071,
+      "last_byte": 81087142,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/80956071-81087142.bin",
+      "bytes": 131072,
+      "sha256": "8e6a4c3039d45d4a3345a87bde7394651df0354c956d3f09662119f06ff83d09"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 81087143,
+      "last_byte": 81218214,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/81087143-81218214.bin",
+      "bytes": 131072,
+      "sha256": "7c8e4631999b51735ae46f7874cc050b328e49a6d02dc9c7b326bc170a817f05"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 81218215,
+      "last_byte": 81349286,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/81218215-81349286.bin",
+      "bytes": 131072,
+      "sha256": "da9406a1cb1d6bc17367f9073e39f3532d6cb5594141fd23c3e33fdf144053d6"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 81349287,
+      "last_byte": 81480358,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/81349287-81480358.bin",
+      "bytes": 131072,
+      "sha256": "c8734d1281ae68e1260e26bfe1c3e3e11d71be820222449cc8ffb64dfb3aef9f"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 81480359,
+      "last_byte": 81611430,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/81480359-81611430.bin",
+      "bytes": 131072,
+      "sha256": "559323eb220b448eec0d3e2e4a4e32b23c7e8e2bba4fd8d2a0040a67b6366fa3"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 81611431,
+      "last_byte": 81742502,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/81611431-81742502.bin",
+      "bytes": 131072,
+      "sha256": "7bde24029f1333181e42c4a7a6855c03948b6859b1433ff3749e14b0cf195d5d"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 81742503,
+      "last_byte": 81873574,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/81742503-81873574.bin",
+      "bytes": 131072,
+      "sha256": "bff257e14fde79ae753b49505e692d98d1ee72390d28c5f9718d7fe494eebc0b"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 81873575,
+      "last_byte": 82004646,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/81873575-82004646.bin",
+      "bytes": 131072,
+      "sha256": "1c3e7dc89933383db8271ddea5bf99e33cdd64e96350e544228aef9b7b8ab738"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 82004647,
+      "last_byte": 82135718,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/82004647-82135718.bin",
+      "bytes": 131072,
+      "sha256": "068f6bc493a07c7e0419b9ded6c7b48c4e78dad8940fe87eb729f8cbaa184919"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 82135719,
+      "last_byte": 82266790,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/82135719-82266790.bin",
+      "bytes": 131072,
+      "sha256": "21f4446cd8a58e6c22eceaabd185ba6989a7d5e231198d0d330de7cf75feea29"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 82266791,
+      "last_byte": 82397862,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/82266791-82397862.bin",
+      "bytes": 131072,
+      "sha256": "7ccf9db39fcc597812ff35a19aee0821cc045a92f5778d2c32992e4654576d6d"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 82397863,
+      "last_byte": 82528934,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/82397863-82528934.bin",
+      "bytes": 131072,
+      "sha256": "070aee4cd36a21e6f82f0dbc7a0a9411e1023383f8a744653d4f399e548e5268"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 82528935,
+      "last_byte": 82579420,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/82528935-82579420.bin",
+      "bytes": 50486,
+      "sha256": "262c38c997950259b41e78f87c915f058f81cf4d2e03c3406202879e58e87f78"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 82579429,
+      "last_byte": 82710500,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/82579429-82710500.bin",
+      "bytes": 131072,
+      "sha256": "a5b540541f32c1b18461a5ffa4f0534d0d2a80c1ea7d32829fa7d653e51c9e4f"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 82710501,
+      "last_byte": 82841572,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/82710501-82841572.bin",
+      "bytes": 131072,
+      "sha256": "34fe321bc2ec287eac0c7998bf4e4f8ae91198562015d0a0fa9f44c9a9566504"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 82841573,
+      "last_byte": 82972644,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/82841573-82972644.bin",
+      "bytes": 131072,
+      "sha256": "9ee4fd71141150ae89470320802f84d0b21fe8dc44834909b20bd933c6253fbf"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 82972645,
+      "last_byte": 83103716,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/82972645-83103716.bin",
+      "bytes": 131072,
+      "sha256": "77a8015921a6c5656373c904fcd57f522de49b80f3df52e4eed7998c5567442a"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 83103717,
+      "last_byte": 83234788,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/83103717-83234788.bin",
+      "bytes": 131072,
+      "sha256": "23a1c38e75612631cb6ae96b0658cfd581759ccf09a3a12b20b40f89271eac6c"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 83234789,
+      "last_byte": 83365860,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/83234789-83365860.bin",
+      "bytes": 131072,
+      "sha256": "7a8d02ab59c4324a6c59807f9caeca12e2e013a766e0dd728ae81b2c0ddc150c"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 83365861,
+      "last_byte": 83496932,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/83365861-83496932.bin",
+      "bytes": 131072,
+      "sha256": "6b15566ae7d8de85b41da12b0de11d2adc3b3c124ddf6e6386755407da757087"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 83496933,
+      "last_byte": 83628004,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/83496933-83628004.bin",
+      "bytes": 131072,
+      "sha256": "8b5356f0a26ce942d2b237aed563668cfb5bb4d9f25449d1e8440e813e1dc848"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 83628005,
+      "last_byte": 83759076,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/83628005-83759076.bin",
+      "bytes": 131072,
+      "sha256": "5d5fd6943d5a3ccd20205179e35d66b4e104a9026f7f7ce4f04660e4db41ccb6"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 83759077,
+      "last_byte": 83890148,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/83759077-83890148.bin",
+      "bytes": 131072,
+      "sha256": "f443f05093dc1ec19901c0a1204e76d3da4423aa4db29f7d062fbbda7455bb96"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 83890149,
+      "last_byte": 84021220,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/83890149-84021220.bin",
+      "bytes": 131072,
+      "sha256": "9ff7917dc548722da9653b7a991161f647a37656a559c4711b607fe5ea69ab60"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 84021221,
+      "last_byte": 84152292,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/84021221-84152292.bin",
+      "bytes": 131072,
+      "sha256": "a5d4d441cfd0cd3e6f2f59e462eaf432a7098fefa76b969f0086fddbe47b5c8f"
+    },
+    {
+      "band": "B08",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 84152293,
+      "last_byte": 84207458,
+      "etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/B08/84152293-84207458.bin",
+      "bytes": 55166,
+      "sha256": "87ce34ce5f1d0c6782b17a54415c7332a525e1753b272b1b3f13a2134674a981"
+    },
+    {
+      "band": "SCL",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/SCL.tif",
+      "block": "header-prefix",
+      "first_byte": 0,
+      "last_byte": 65535,
+      "etag": "\"08b318e61531bfb69865545e29cf75e8\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/SCL/0-65535.bin",
+      "bytes": 65536,
+      "sha256": "d28532f074911f9b01560793cebf181a74aef16d85c27963fc49aa53e2a72883"
+    },
+    {
+      "band": "SCL",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/SCL.tif",
+      "block": [
+        7,
+        7
+      ],
+      "first_byte": 1204706,
+      "last_byte": 1230118,
+      "etag": "\"08b318e61531bfb69865545e29cf75e8\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/SCL/1204706-1230118.bin",
+      "bytes": 25413,
+      "sha256": "cd7f80f2f5343a1ad5397140d8391d847c092b9865e7c14e40348fe54c7fd380"
+    },
+    {
+      "band": "SCL",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/SCL.tif",
+      "block": [
+        8,
+        7
+      ],
+      "first_byte": 1230127,
+      "last_byte": 1253390,
+      "etag": "\"08b318e61531bfb69865545e29cf75e8\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/SCL/1230127-1253390.bin",
+      "bytes": 23264,
+      "sha256": "e34b453ea1c60e50d30382272d598cbe9bf17e7d74f3c00d1ea92abc2e027e1b"
+    },
+    {
+      "band": "SCL",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/SCL.tif",
+      "block": [
+        7,
+        8
+      ],
+      "first_byte": 1325783,
+      "last_byte": 1352419,
+      "etag": "\"08b318e61531bfb69865545e29cf75e8\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/SCL/1325783-1352419.bin",
+      "bytes": 26637,
+      "sha256": "06902d7ababa51cda95142ce30aa89591bcfed413fcb55863e46dec5d7332f42"
+    },
+    {
+      "band": "SCL",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/SCL.tif",
+      "block": [
+        8,
+        8
+      ],
+      "first_byte": 1352428,
+      "last_byte": 1383936,
+      "etag": "\"08b318e61531bfb69865545e29cf75e8\"",
+      "path": "data/raw/sentinel/S2B_T49MFM_20261011T024748_L2A/cog-byte-ranges/SCL/1352428-1383936.bin",
+      "bytes": 31509,
+      "sha256": "10a1ea63f1bc75b0464e7b9e7b29326c399daa181e7b85e03cc60c6f65ad306b"
+    }
+  ],
+  "native_windows": {
+    "B02": {
+      "path": "data/processed/sentinel-native-windows/S2B_T49MFM_20261011T024748_L2A/B02_window_10m.tif",
+      "bytes": 1029733,
+      "sha256": "8631aa59637c2ee1ce229bd265c4397f27f9462fe1749ed0e2424702b0fef861",
+      "asset": "blue",
+      "source_url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B02.tif",
+      "source_full_bytes": 95316791,
+      "source_full_stac_checksum": "12203b92f983d6ff7d34e93c974aa4047eeca3bc8464ecff5923bf24b9b581f67eeb",
+      "source_etag": "\"69a870613278653ffdbdc80499bc2936-12\"",
+      "window_col_row_width_height": [
+        7522,
+        7746,
+        722,
+        890
+      ],
+      "shape": [
+        890,
+        722
+      ],
+      "resolution_m": 10,
+      "dtype": "uint16",
+      "scale": 0.0001,
+      "offset": -0.1,
+      "nodata": 0,
+      "nodata_pixels": 0,
+      "valid_min": 1122,
+      "valid_max": 16547
+    },
+    "B03": {
+      "path": "data/processed/sentinel-native-windows/S2B_T49MFM_20261011T024748_L2A/B03_window_10m.tif",
+      "bytes": 1026479,
+      "sha256": "8898083e0e2e37dd45c236b4dfac7b883fe082a90d96cd2be1d6f43430d00bcd",
+      "asset": "green",
+      "source_url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B03.tif",
+      "source_full_bytes": 96082614,
+      "source_full_stac_checksum": "1220aa5789b0703857c1417565c9eb50d8e2cf11d034f49e8b922739a5f84b800503",
+      "source_etag": "\"f268828e78b605e778ad2e72986c1789-12\"",
+      "window_col_row_width_height": [
+        7522,
+        7746,
+        722,
+        890
+      ],
+      "shape": [
+        890,
+        722
+      ],
+      "resolution_m": 10,
+      "dtype": "uint16",
+      "scale": 0.0001,
+      "offset": -0.1,
+      "nodata": 0,
+      "nodata_pixels": 0,
+      "valid_min": 1261,
+      "valid_max": 18441
+    },
+    "B04": {
+      "path": "data/processed/sentinel-native-windows/S2B_T49MFM_20261011T024748_L2A/B04_window_10m.tif",
+      "bytes": 1045259,
+      "sha256": "98f319c58a3e4c02ed7d4c6e338440086dfdfc92e1c585e5b9f893b81188faf7",
+      "asset": "red",
+      "source_url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B04.tif",
+      "source_full_bytes": 98861427,
+      "source_full_stac_checksum": "1220f5ccfce2ea269cb611320614e4a68b86eeba95bf538ea82a392f09d4a45f2a16",
+      "source_etag": "\"81bd986561c79f9a6424f1e86d401747-12\"",
+      "window_col_row_width_height": [
+        7522,
+        7746,
+        722,
+        890
+      ],
+      "shape": [
+        890,
+        722
+      ],
+      "resolution_m": 10,
+      "dtype": "uint16",
+      "scale": 0.0001,
+      "offset": -0.1,
+      "nodata": 0,
+      "nodata_pixels": 0,
+      "valid_min": 1118,
+      "valid_max": 18627
+    },
+    "B08": {
+      "path": "data/processed/sentinel-native-windows/S2B_T49MFM_20261011T024748_L2A/B08_window_10m.tif",
+      "bytes": 1045903,
+      "sha256": "d654a966dad3df76bdd81957d0240e749a1b80310d5c5dfa2f5fef31a398ed85",
+      "asset": "nir",
+      "source_url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/B08.tif",
+      "source_full_bytes": 102350132,
+      "source_full_stac_checksum": "1220986ea31c3400a9c9dae3e6ba4587673a74d9df97594c9d75467d39d906e0386a",
+      "source_etag": "\"8917f182519efbe9d65f5800dcb7ccec-13\"",
+      "window_col_row_width_height": [
+        7522,
+        7746,
+        722,
+        890
+      ],
+      "shape": [
+        890,
+        722
+      ],
+      "resolution_m": 10,
+      "dtype": "uint16",
+      "scale": 0.0001,
+      "offset": -0.1,
+      "nodata": 0,
+      "nodata_pixels": 0,
+      "valid_min": 1056,
+      "valid_max": 18676
+    },
+    "SCL": {
+      "path": "data/processed/sentinel-native-windows/S2B_T49MFM_20261011T024748_L2A/SCL_window_20m.tif",
+      "bytes": 13841,
+      "sha256": "b1b9126e1998d8d1f08b5264e9bdbf63ed2b6222d49b6cbc6859467e3ff53362",
+      "asset": "scl",
+      "source_url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/49/M/FM/2026/10/S2B_T49MFM_20261011T024748_L2A/SCL.tif",
+      "source_full_bytes": 1707524,
+      "source_full_stac_checksum": "12204821fc7f976b4131d661badb41e67ac20b02299cb5a5e865f72059594f4aecfc",
+      "source_etag": "\"08b318e61531bfb69865545e29cf75e8\"",
+      "window_col_row_width_height": [
+        3761,
+        3873,
+        361,
+        445
+      ],
+      "shape": [
+        445,
+        361
+      ],
+      "resolution_m": 20,
+      "dtype": "uint8",
+      "scale": 1,
+      "offset": 0,
+      "nodata": 0,
+      "nodata_pixels": 0,
+      "valid_min": 2,
+      "valid_max": 7
+    }
+  }
+}

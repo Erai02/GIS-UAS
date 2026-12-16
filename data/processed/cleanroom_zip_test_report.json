@@ -1,0 +1,15 @@
+{
+  "clean_room_dir": "C:\\Users\\Erai\\AppData\\Local\\Temp\\UAS GIS Clean Room Test",
+  "checks": {
+    "1_zip_extract_spaced_path": "PASS",
+    "2_extracted_survey_photos": "PASS (101/101 photos)",
+    "3_npm_ci_cleanroom": "PASS",
+    "4_public_dump_restore_isolated": "PASS (tables=24, masukan_masyarakat_rows=0)",
+    "5_webgis_api_test_on_public_db_spaced_path": "PASS (9/9 on restored public DB!)",
+    "6_python_venv_requirements_resolve": "PASS",
+    "7_demo_dosen_from_extracted_zip": "PASS",
+    "8_launcher_from_extracted_zip": "PASS",
+    "9_qgis_open_from_extracted_zip": "RC=1"
+  },
+  "overall": "PASS"
+}

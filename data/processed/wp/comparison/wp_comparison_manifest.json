@@ -1,0 +1,60 @@
+{
+  "stage": "tahap8_wp_ahp_vs_entropy_comparison",
+  "generated_utc": "2026-12-15T15:31:17.022143+00:00",
+  "valid_pixels": 87421,
+  "same_class_pixels": 67530,
+  "different_class_pixels": 19891,
+  "same_class_pct": 77.25,
+  "changed_class_pct": 22.75,
+  "upgraded_in_entropy_pixels": 9046,
+  "downgraded_in_entropy_pixels": 10845,
+  "changed_area_ha": 198.91,
+  "transition_matrix_ahp_rows_entropy_cols": [
+    [
+      4020,
+      1454,
+      0
+    ],
+    [
+      4930,
+      31364,
+      7592
+    ],
+    [
+      0,
+      5915,
+      32146
+    ]
+  ],
+  "area_change_by_class": {
+    "1": {
+      "ahp_ha": 54.74,
+      "entropy_ha": 89.5,
+      "delta_ha": 34.76
+    },
+    "2": {
+      "ahp_ha": 438.86,
+      "entropy_ha": 387.33,
+      "delta_ha": -51.53
+    },
+    "3": {
+      "ahp_ha": 380.61,
+      "entropy_ha": 397.38,
+      "delta_ha": 16.77
+    }
+  },
+  "v_correlation": {
+    "pearson_r": 0.8428,
+    "spearman_rho": 0.8569
+  },
+  "v_diff_entropy_minus_ahp": {
+    "min": -3.1441615737783934e-06,
+    "median": 1.7515829114556604e-07,
+    "mean": 1.508092840098344e-21,
+    "std": 1.4730756502846277e-06,
+    "max": 3.5750244283060294e-06
+  },
+  "change_raster": "data/processed/wp/comparison/wp-ahp-entropy-class-change.tif",
+  "change_raster_sha256": "fccf7d92d84cd70d60b9a7f5e3fb9621f2621124b3a1c7de53e8698c26e246fe",
+  "interpretation_note": "Perbedaan peta WP-AHP dan WP-Entropy mencerminkan perbedaan bobot (AHP menekankan akses jalan C3 & pusat aktivitas C1, sedangkan Entropy memberi bobot dominan pada kepadatan penduduk kelurahan C2 & tutupan lahan C4). Perbedaan ini bukan bukti bahwa satu metode lebih akurat sebelum evaluasi lapangan independen Tahap 10/12."
+}

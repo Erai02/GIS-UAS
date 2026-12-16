@@ -1,0 +1,161 @@
+{
+  "stage": "tahap8_wp_calculation",
+  "generated_utc": "2026-12-15T15:31:14.298992+00:00",
+  "valid_pixels": 87421,
+  "benefit_note": "Seluruh C1-C5 sudah direklasifikasi menjadi skor kesesuaian positif 1-5 pada Tahap 6; seluruh eksponen WP positif.",
+  "scenarios": {
+    "ahp": {
+      "label": "AHP Kelompok (Agregasi Geometrik 4 Narasumber)",
+      "weights": {
+        "C1": 0.2080030394991369,
+        "C2": 0.13577535109149685,
+        "C3": 0.29726934237433617,
+        "C4": 0.18641658729393934,
+        "C5": 0.17253567974109074
+      },
+      "weights_list": [
+        0.2080030394991369,
+        0.13577535109149685,
+        0.29726934237433617,
+        0.18641658729393934,
+        0.17253567974109074
+      ],
+      "S_raster": "data/processed/wp/ahp/wp-ahp-S.tif",
+      "S_sha256": "d7369e63677e7b7ae1582898d13cbeb938e53397accc8926de4f2c20854c6d83",
+      "V_raster": "data/processed/wp/ahp/wp-ahp-V.tif",
+      "V_sha256": "73b0a0b0708f699094586649e9f22bef1310d019e9297c0eaf795d72b3486cda",
+      "V_vis_index_raster": "data/processed/wp/ahp/wp-ahp-V-vis-index.tif",
+      "V_vis_index_sha256": "eb6cd757593e33f479aad49c7654df6c441adfcf5783c1f534f8b5c2837d8471",
+      "V_vis_index_note": "Indeks visualisasi V * N_valid (bukan nilai V asli; V asli tersimpan pada wp-*-V.tif float64).",
+      "max_rel_diff_log_vs_direct": 4.501821801819983e-16,
+      "S_stats": {
+        "min": 1.1550882181142772,
+        "p10": 2.5811492230460744,
+        "p25": 3.0427164755024476,
+        "median": 3.4711442492915805,
+        "mean": 3.421081139190907,
+        "std": 0.636753239348816,
+        "p75": 3.8547966482750393,
+        "p90": 4.18768882199318,
+        "max": 4.796278252597342,
+        "sum": 299074.33426920825
+      },
+      "V_stats": {
+        "min": 3.862211115295966e-06,
+        "p10": 8.630460481850252e-06,
+        "p25": 1.01737799832853e-05,
+        "median": 1.160629265554787e-05,
+        "mean": 1.1438899120348657e-05,
+        "std": 2.129080186384867e-06,
+        "p75": 1.2889092130537652e-05,
+        "p90": 1.400216716096969e-05,
+        "max": 1.6037077418619376e-05,
+        "sum": 1.0
+      }
+    },
+    "entropy": {
+      "label": "Shannon Entropy (87.421 sel raster valid)",
+      "weights": {
+        "C1": 0.14952402583240745,
+        "C2": 0.3653725078619279,
+        "C3": 0.11519374353568566,
+        "C4": 0.2112763180228614,
+        "C5": 0.1586334047471176
+      },
+      "weights_list": [
+        0.14952402583240745,
+        0.3653725078619279,
+        0.11519374353568566,
+        0.2112763180228614,
+        0.1586334047471176
+      ],
+      "S_raster": "data/processed/wp/entropy/wp-entropy-S.tif",
+      "S_sha256": "959e66feb50b9d9765d75459a236c30e09f9f0ba02d3d4767adf517f54b8607c",
+      "V_raster": "data/processed/wp/entropy/wp-entropy-V.tif",
+      "V_sha256": "de0cfd0298a7b4bcefc16fcc4917d6a7255b14f10c1a64fed405eb6b8e4475f2",
+      "V_vis_index_raster": "data/processed/wp/entropy/wp-entropy-V-vis-index.tif",
+      "V_vis_index_sha256": "15699e6466a988c5ba00cefe294685b10e726514d5f52203837f25881edfbb73",
+      "V_vis_index_note": "Indeks visualisasi V * N_valid (bukan nilai V asli; V asli tersimpan pada wp-*-V.tif float64).",
+      "max_rel_diff_log_vs_direct": 5.418542477832127e-16,
+      "S_stats": {
+        "min": 1.1092034631188323,
+        "p10": 2.139638038319411,
+        "p25": 2.4731317309325545,
+        "median": 3.1762493012294946,
+        "mean": 3.1096840888823025,
+        "std": 0.7393748084954519,
+        "p75": 3.7242042364116177,
+        "p90": 4.073007792205827,
+        "max": 4.769745573180887,
+        "sum": 271851.6927341798
+      },
+      "V_stats": {
+        "min": 4.080178614901715e-06,
+        "p10": 7.870607744979456e-06,
+        "p25": 9.097356378614922e-06,
+        "median": 1.1683757674208318e-05,
+        "mean": 1.1438899120348657e-05,
+        "std": 2.7197726858313973e-06,
+        "p75": 1.3699396898930456e-05,
+        "p90": 1.4982462500936009e-05,
+        "max": 1.7545395892917274e-05,
+        "sum": 1.0
+      }
+    }
+  },
+  "qgis_raster_calculator": {
+    "S_expression": "(\"c1_score@1\" ^ 0.208003039499) * (\"c2_score@1\" ^ 0.135775351091) * (\"c3_score@1\" ^ 0.297269342374) * (\"c4_score@1\" ^ 0.186416587294) * (\"c5_score@1\" ^ 0.172535679741)",
+    "V_expression": "(\"wp-ahp-S@1\") / 299074.334269208251"
+  },
+  "qgis_expression_file": "data/processed/wp/qgis_raster_calculator_expressions.txt",
+  "sample_three_cells_audit": [
+    {
+      "manual_row_1based": 100,
+      "manual_col_1based": 50,
+      "raster_row_0based": 110,
+      "raster_col_0based": 145,
+      "x_utm": 679085.0,
+      "y_utm": 9119905.0,
+      "in_valid_mask": true,
+      "C1": 4,
+      "C2": 3,
+      "C3": 4,
+      "C4": 4,
+      "C5": 5,
+      "wp_ahp_S": 3.997760986545472,
+      "wp_ahp_V": 1.3367114889059435e-05
+    },
+    {
+      "manual_row_1based": 100,
+      "manual_col_1based": 51,
+      "raster_row_0based": 110,
+      "raster_col_0based": 146,
+      "x_utm": 679095.0,
+      "y_utm": 9119905.0,
+      "in_valid_mask": true,
+      "C1": 5,
+      "C2": 3,
+      "C3": 3,
+      "C4": 4,
+      "C5": 5,
+      "wp_ahp_S": 3.8444476074076666,
+      "wp_ahp_V": 1.2854488556504257e-05
+    },
+    {
+      "manual_row_1based": 100,
+      "manual_col_1based": 52,
+      "raster_row_0based": 110,
+      "raster_col_0based": 147,
+      "x_utm": 679105.0,
+      "y_utm": 9119905.0,
+      "in_valid_mask": true,
+      "C1": 5,
+      "C2": 3,
+      "C3": 3,
+      "C4": 4,
+      "C5": 5,
+      "wp_ahp_S": 3.8444476074076666,
+      "wp_ahp_V": 1.2854488556504257e-05
+    }
+  ]
+}

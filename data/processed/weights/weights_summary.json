@@ -1,0 +1,340 @@
+{
+  "stage": "tahap7_pembobotan_ahp_entropy",
+  "generated_utc": "2026-12-15T15:31:13.752791+00:00",
+  "criteria_order": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5"
+  ],
+  "ahp": {
+    "source_run_dir": "data/processed/ahp/run-20261215T124421795878Z",
+    "source_csv": "data/raw/ahp/jawaban-ahp.csv",
+    "source_csv_sha256": "d1ac701e1f23cf565e3aadfd20c3de901da8d93e1d977f2a6da1f5893645c011",
+    "aggregation": "equal-weight elementwise geometric mean of four judgment matrices",
+    "criteria_order": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "criteria_names": {
+      "C1": "jarak pusat aktivitas",
+      "C2": "kepadatan penduduk",
+      "C3": "aksesibilitas jalan",
+      "C4": "kesesuaian tutupan lahan",
+      "C5": "jarak persimpangan jalan"
+    },
+    "group_matrix": [
+      [
+        1.0,
+        1.9679896712654303,
+        1.3160740129524926,
+        0.5885661912765424,
+        0.8633400213704504
+      ],
+      [
+        0.5081327481546147,
+        1.0,
+        0.33980884896942454,
+        1.4953487812212205,
+        0.6559965570884767
+      ],
+      [
+        0.7598356856515925,
+        2.9428309563827115,
+        1.0,
+        1.3160740129524926,
+        2.9428309563827115
+      ],
+      [
+        1.6990442448471226,
+        0.668740304976422,
+        0.7598356856515925,
+        1.0,
+        0.8801117367933934
+      ],
+      [
+        1.158292185288269,
+        1.5243982444638444,
+        0.33980884896942454,
+        1.1362193664674993,
+        1.0
+      ]
+    ],
+    "weights": {
+      "C1": 0.2080030394991369,
+      "C2": 0.13577535109149685,
+      "C3": 0.29726934237433617,
+      "C4": 0.18641658729393934,
+      "C5": 0.17253567974109074
+    },
+    "weights_list": [
+      0.2080030394991369,
+      0.13577535109149685,
+      0.29726934237433617,
+      0.18641658729393934,
+      0.17253567974109074
+    ],
+    "weights_sum": 1.0,
+    "lambda_max": 5.4091105847511205,
+    "ci": 0.10227764618778012,
+    "ri": 1.12,
+    "cr": 0.09131932695337511,
+    "group_passes_cr_0_1": true,
+    "individual_models": {
+      "N1": {
+        "lambda_max": 6.120292671400359,
+        "ci": 0.28007316785008984,
+        "cr": 0.25006532843758017,
+        "passes": false,
+        "weights": {
+          "C1": 0.0857974983442919,
+          "C2": 0.04694480679868544,
+          "C3": 0.4940568580718869,
+          "C4": 0.13970536904566255,
+          "C5": 0.2334954677394733
+        }
+      },
+      "N2": {
+        "lambda_max": 5.77581966152634,
+        "ci": 0.19395491538158494,
+        "cr": 0.17317403159070083,
+        "passes": false,
+        "weights": {
+          "C1": 0.22340774833064575,
+          "C2": 0.3983795735179152,
+          "C3": 0.2178736794100363,
+          "C4": 0.1170092074064693,
+          "C5": 0.043329791334933455
+        }
+      },
+      "N3": {
+        "lambda_max": 8.049084707216307,
+        "ci": 0.7622711768040769,
+        "cr": 0.68059926500364,
+        "passes": false,
+        "weights": {
+          "C1": 0.30178620808811424,
+          "C2": 0.1865936629393358,
+          "C3": 0.15210252552994272,
+          "C4": 0.22375266218619802,
+          "C5": 0.1357649412564093
+        }
+      },
+      "N4": {
+        "lambda_max": 6.227654965130532,
+        "ci": 0.30691374128263305,
+        "cr": 0.27403012614520805,
+        "passes": false,
+        "weights": {
+          "C1": 0.1440592828636488,
+          "C2": 0.07620305285641643,
+          "C3": 0.20951902742388323,
+          "C4": 0.20636208992013885,
+          "C5": 0.36385654693591263
+        }
+      }
+    },
+    "individual_all_fail_note": "Matriks gabungan geometrik memenuhi CR < 0,10 (CR = 0,091319), tetapi keempat matriks individual (N1–N4) belum memenuhi ambang 0,10. Digunakan sebagai baseline operasional sementara dan dicatat secara transparan sebagai keterbatasan metodologis.",
+    "status": "baseline_operasional_sementara_menunggu_konfirmasi_dosen"
+  },
+  "entropy": {
+    "n_alternatives": 87421,
+    "m_criteria": 5,
+    "k_constant": 0.08788511736119214,
+    "criteria_order": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "entropy_e": {
+      "C1": 0.9958319860264621,
+      "C2": 0.9898151637515297,
+      "C3": 0.9967889499359853,
+      "C4": 0.9941106277677144,
+      "C5": 0.9955780601547141
+    },
+    "diversification_d": {
+      "C1": 0.004168013973537943,
+      "C2": 0.01018483624847033,
+      "C3": 0.0032110500640146755,
+      "C4": 0.0058893722322855835,
+      "C5": 0.004421939845285938
+    },
+    "weights": {
+      "C1": 0.14952402583240745,
+      "C2": 0.3653725078619279,
+      "C3": 0.11519374353568566,
+      "C4": 0.2112763180228614,
+      "C5": 0.1586334047471176
+    },
+    "weights_list": [
+      0.14952402583240745,
+      0.3653725078619279,
+      0.11519374353568566,
+      0.2112763180228614,
+      0.1586334047471176
+    ],
+    "weights_sum": 1.0,
+    "constant_criteria": [],
+    "input_criteria_sha256": {
+      "C1": "078a89d126a06a530a6461ef47f369dce256ee88fefd7b5366c8f517d5eda99b",
+      "C2": "167d9f570f2bfabfa92250182214435ab7e7dd2481d48d46b5478b644904d953",
+      "C3": "dbf7a2a97a16670fb3e1a9e6cd8ea6b43faa160a6329e1244ead9e4f9ec58a7b",
+      "C4": "b9ef720648abbebf86297c8e7e297b3f4e08095293d555b0059bb5cf627c11af",
+      "C5": "511db70dbfc8eedfd295a5e81ac3ad692f4759138064b2b2c326e630011a847e"
+    },
+    "score_dispersion": {
+      "C1": {
+        "distinct_scores": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "mean": 3.7667,
+        "std": 1.0937,
+        "cv_coeff_variation": 0.2904
+      },
+      "C2": {
+        "distinct_scores": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "mean": 2.6786,
+        "std": 1.2478,
+        "cv_coeff_variation": 0.4659
+      },
+      "C3": {
+        "distinct_scores": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "mean": 3.8571,
+        "std": 0.9797,
+        "cv_coeff_variation": 0.254
+      },
+      "C4": {
+        "distinct_scores": [
+          1,
+          3,
+          4
+        ],
+        "mean": 3.4993,
+        "std": 1.114,
+        "cv_coeff_variation": 0.3183
+      },
+      "C5": {
+        "distinct_scores": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "mean": 3.9601,
+        "std": 1.1703,
+        "cv_coeff_variation": 0.2955
+      }
+    },
+    "c2_aggregation_note": "C2 berasal dari agregat 11 kelurahan yang dirasterisasi pada 87.421 sel. Karena C2 menyebar luas di 5 skor (1..5) antar-kelurahan dengan koefisien variasi relatif tinggi (CV=0.4659), Shannon Entropy dapat memberi bobot besar pada C2 bukan karena lebih penting secara fisik di lapangan, melainkan karena dispersi skornya lebih lebar dibanding kriteria lain yang lebih terkonsentrasi."
+  },
+  "comparison_table": [
+    {
+      "kode": "C1",
+      "kriteria": "jarak pusat aktivitas",
+      "bobot_ahp": 0.2080030394991369,
+      "bobot_entropy": 0.14952402583240745,
+      "selisih_ent_minus_ahp": -0.058479013666729446,
+      "selisih_absolut": 0.058479013666729446,
+      "selisih_persen_terhadap_ahp": -28.11,
+      "rank_ahp": 2,
+      "rank_entropy": 4,
+      "perubahan_rank": 2,
+      "entropy_ej": 0.9958319860264621,
+      "diversifikasi_dj": 0.004168013973537943
+    },
+    {
+      "kode": "C2",
+      "kriteria": "kepadatan penduduk",
+      "bobot_ahp": 0.13577535109149685,
+      "bobot_entropy": 0.3653725078619279,
+      "selisih_ent_minus_ahp": 0.22959715677043102,
+      "selisih_absolut": 0.22959715677043102,
+      "selisih_persen_terhadap_ahp": 169.1,
+      "rank_ahp": 5,
+      "rank_entropy": 1,
+      "perubahan_rank": -4,
+      "entropy_ej": 0.9898151637515297,
+      "diversifikasi_dj": 0.01018483624847033
+    },
+    {
+      "kode": "C3",
+      "kriteria": "aksesibilitas jalan",
+      "bobot_ahp": 0.29726934237433617,
+      "bobot_entropy": 0.11519374353568566,
+      "selisih_ent_minus_ahp": -0.1820755988386505,
+      "selisih_absolut": 0.1820755988386505,
+      "selisih_persen_terhadap_ahp": -61.25,
+      "rank_ahp": 1,
+      "rank_entropy": 5,
+      "perubahan_rank": 4,
+      "entropy_ej": 0.9967889499359853,
+      "diversifikasi_dj": 0.0032110500640146755
+    },
+    {
+      "kode": "C4",
+      "kriteria": "kesesuaian tutupan lahan",
+      "bobot_ahp": 0.18641658729393934,
+      "bobot_entropy": 0.2112763180228614,
+      "selisih_ent_minus_ahp": 0.024859730728922058,
+      "selisih_absolut": 0.024859730728922058,
+      "selisih_persen_terhadap_ahp": 13.34,
+      "rank_ahp": 3,
+      "rank_entropy": 2,
+      "perubahan_rank": -1,
+      "entropy_ej": 0.9941106277677144,
+      "diversifikasi_dj": 0.0058893722322855835
+    },
+    {
+      "kode": "C5",
+      "kriteria": "jarak persimpangan jalan",
+      "bobot_ahp": 0.17253567974109074,
+      "bobot_entropy": 0.1586334047471176,
+      "selisih_ent_minus_ahp": -0.013902274993973146,
+      "selisih_absolut": 0.013902274993973146,
+      "selisih_persen_terhadap_ahp": -8.06,
+      "rank_ahp": 4,
+      "rank_entropy": 3,
+      "perubahan_rank": -1,
+      "entropy_ej": 0.9955780601547141,
+      "diversifikasi_dj": 0.004421939845285938
+    }
+  ],
+  "rank_correlation": {
+    "spearman_rho": -0.9,
+    "spearman_p": 0.0374,
+    "kendall_tau": -0.8,
+    "kendall_p": 0.0833
+  },
+  "largest_difference": {
+    "kode": "C2",
+    "kriteria": "kepadatan penduduk",
+    "abs_diff": 0.229597
+  },
+  "baseline_config_path": "data/processed/weights/weights_baseline_config.json",
+  "comparison_csv": "data/processed/weights/weights_comparison.csv",
+  "comparison_xlsx": "data/processed/weights/weights_comparison.xlsx"
+}

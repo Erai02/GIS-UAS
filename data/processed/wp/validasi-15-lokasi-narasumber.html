@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pratinjau 15 Lokasi Kandidat Validasi Narasumber — Kecamatan Klojen</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  body { font-family: 'Segoe UI', sans-serif; margin: 24px; background: #f8fafc; color: #0f172a; }
+  h1 { font-size: 1.35rem; margin-bottom: 0.3rem; }
+  .note { background: #fff7ed; border-left: 4px solid #f97316; padding: 10px 14px; margin: 12px 0 16px; font-size: 0.9rem; }
+  #map { height: 380px; width: 100%; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 18px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,0.06); }
+  th, td { border: 1px solid #dce3ec; padding: 8px 10px; text-align: left; font-size: 0.86rem; }
+  th { background: #0f172a; color: #fff; }
+  a { color: #1d4ed8; font-weight: 600; }
+</style>
+</head>
+<body>
+  <h1>Daftar 15 Lokasi Kandidat Titik Jemput Transportasi Daring (Tahap 12)</h1>
+  <div class="note"><strong>Status:</strong> Instrumen validasi narasumber belum diisi (0 penilaian). Nilai model WP-AHP bersifat indikatif; narasumber dimohon menilai secara objektif dan independen tanpa diarahkan memberi skor tinggi.</div>
+  <div id="map"></div>
+  <table>
+    <thead>
+      <tr>
+        <th>Kode</th><th>Kelurahan</th><th>POI Terdekat</th><th>Jalan Terdekat</th>
+        <th>Koordinat (Lat, Lon WGS84)</th><th>Skor Model</th><th>Peta Eksternal</th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr>
+          <td><strong>KND_01</strong></td>
+          <td>Samaan</td>
+          <td>SD Katolik Cor Jesu (sekolah, 15.6 m)</td>
+          <td>Jalan J.A Suprapto 1B (residential, 8.0 m)</td>
+          <td><code>-7.968270, 112.631478</code></td>
+          <td>S=4.7963 (Stabil 0/10)</td>
+          <td><a href="https://www.google.com/maps?q=-7.968270,112.631478" target="_blank" rel="noopener noreferrer">Buka Google Maps</a></td>
+        </tr>
+        <tr>
+          <td><strong>KND_02</strong></td>
+          <td>Samaan</td>
+          <td>Ascent Hotel &amp; Café (wisata_akomodasi, 9.4 m)</td>
+          <td>Jalan Robert Wolter Mongisidi (residential, 2.7 m)</td>
+          <td><code>-7.965639, 112.633645</code></td>
+          <td>S=4.7963 (Stabil 0/10)</td>
+          <td><a href="https://www.google.com/maps?q=-7.965639,112.633645" target="_blank" rel="noopener noreferrer">Buka Google Maps</a></td>
+        </tr>
+        <tr>
+          <td><strong>KND_03</strong></td>
+          <td>Bareng</td>
+          <td>Toko Kopi Jaya (pertokoan, 24.8 m)</td>
+          <td>Jalan Kepundung (residential, 12.2 m)</td>
+          <td><code>-7.975751, 112.614456</code></td>
+          <td>S=4.6531 (Stabil 0/10)</td>
+          <td><a href="https://www.google.com/maps?q=-7.975751,112.614456" target="_blank" rel="noopener noreferrer">Buka Google Maps</a></td>
+        </tr>
+        <tr>
+          <td><strong>KND_04</strong></td>
+          <td>Bareng</td>
+          <td>SMP Kristen 1 YPK (sekolah, 37.0 m)</td>
+          <td>residential (residential, 8.8 m)</td>
+          <td><code>-7.980234, 112.624179</code></td>
+          <td>S=4.6531 (Stabil 0/10)</td>
+          <td><a href="https://www.google.com/maps?q=-7.980234,112.624179" target="_blank" rel="noopener noreferrer">Buka Google Maps</a></td>
+        </tr>
+        <tr>
+          <td><strong>KND_05</strong></td>
+          <td>Kiduldalem</td>
+          <td>layanan_lain (layanan_lain, 10.5 m)</td>
+          <td>Jalan Agus Salim (secondary, 5.3 m)</td>
+          <td><code>-7.983641, 112.631539</code></td>
+          <td>S=4.6531 (Stabil 0/10)</td>
+          <td><a href="https://www.google.com/maps?q=-7.983641,112.631539" target="_blank" rel="noopener noreferrer">Buka Google Maps</a></td>
+        </tr>
+        <tr>
+          <td><strong>KND_06</strong></td>
+          <td>Sukoharjo</td>
+          <td>sekolah (sekolah, 35.0 m)</td>
+          <td>residential (residential, 6.6 m)</td>
+          <td><code>-7.989434, 112.630020</code></td>
+          <td>S=4.6531 (Stabil 0/10)</td>
+          <td><a href="https://www.google.com/maps?q=-7.989434,112.630020" target="_blank" rel="noopener noreferrer">Buka Google Maps</a></td>
+        </tr>
+        <tr>
+          <td><strong>KND_07</strong></td>
+          <td>Sukoharjo</td>
+          <td>Toko Bunga Pasar Besar (pertokoan, 35.7 m)</td>
+          <td>Jalan Wiromargo (residential, 10.4 m)</td>
+          <td><code>-7.986802, 112.632368</code></td>
+          <td>S=4.6531 (Stabil 0/10)</td>
+          <td><a href="https://www.google.com/maps?q=-7.986802,112.632368" target="_blank" rel="noopener noreferrer">Buka Google Maps</a></td>
+        </tr>
+        <tr>
+          <td><strong>KND_08</strong></td>
+          <td>Kiduldalem</td>
+          <td>Pertamina (layanan_lain, 27.0 m)</td>
+          <td>residential (residential, 0.4 m)</td>
+          <td><code>-7.980904, 112.637606</code></td>
+          <td>S=4.6531 (Stabil 0/10)</td>
+          <td><a href="https://www.google.com/maps?q=-7.980904,112.637606" target="_blank" rel="noopener noreferrer">Buka Google Maps</a></td>
+        </tr>
+        <tr>
+          <td><strong>KND_09</strong></td>
+          <td>Penanggungan</td>
+          <td>Kantor RW 05, Kel Penanggungan, Kec Klojen, Kota Malang (kantor, 22.5 m)</td>
+          <td>Jalan Mayor Jenderal Panjaitan Gang 18C (residential, 8.9 m)</td>
+          <td><code>-7.951864, 112.618534</code></td>
+          <td>S=4.4749 (Stabil 0/10)</td>
+          <td><a href="https://www.google.com/maps?q=-7.951864,112.618534" target="_blank" rel="noopener noreferrer">Buka Google Maps</a></td>
+        </tr>
+        <tr>
+          <td><strong>KND_10</strong></td>
+          <td>Kasin</td>
+          <td>Bayuban (pertokoan, 17.6 m)</td>
+          <td>Jalan Nusa Kambangan (residential, 6.7 m)</td>
+          <td><code>-7.987912, 112.626205</code></td>
+          <td>S=4.4749 (Stabil 0/10)</td>
+          <td><a href="https://www.google.com/maps?q=-7.987912,112.626205" target="_blank" rel="noopener noreferrer">Buka Google Maps</a></td>
+        </tr>
+        <tr>
+          <td><strong>KND_11</strong></td>
+          <td>Penanggungan</td>
+          <td>FV UB Kantor Pusat (perguruan_tinggi, 29.8 m)</td>
+          <td>Jalan Cipayung (residential, 4.9 m)</td>
+          <td><code>-7.955852, 112.616010</code></td>
+          <td>S=4.4749 (Stabil 0/10)</td>
+          <td><a href="https://www.google.com/maps?q=-7.955852,112.616010" target="_blank" rel="noopener noreferrer">Buka Google Maps</a></td>
+        </tr>
+        <tr>
+          <td><strong>KND_12</strong></td>
+          <td>Rampal Celaket</td>
+          <td>Hotel Wilis Indah (wisata_akomodasi, 33.5 m)</td>
+          <td>Jalan Dokter Wahidin Sudirohusodo (tertiary, 0.8 m)</td>
+          <td><code>-7.968793, 112.636288</code></td>
+          <td>S=4.4749 (Stabil 0/10)</td>
+          <td><a href="https://www.google.com/maps?q=-7.968793,112.636288" target="_blank" rel="noopener noreferrer">Buka Google Maps</a></td>
+        </tr>
+        <tr>
+          <td><strong>KND_13</strong></td>
+          <td>Rampal Celaket</td>
+          <td>layanan_lain (layanan_lain, 25.5 m)</td>
+          <td>Jalan Batanghari (tertiary, 13.4 m)</td>
+          <td><code>-7.963185, 112.636719</code></td>
+          <td>S=4.4749 (Stabil 0/10)</td>
+          <td><a href="https://www.google.com/maps?q=-7.963185,112.636719" target="_blank" rel="noopener noreferrer">Buka Google Maps</a></td>
+        </tr>
+        <tr>
+          <td><strong>KND_14</strong></td>
+          <td>Kasin</td>
+          <td>rekreasi_olahraga (rekreasi_olahraga, 37.5 m)</td>
+          <td>Jalan Belitung (residential, 16.6 m)</td>
+          <td><code>-7.993792, 112.625412</code></td>
+          <td>S=4.4749 (Stabil 0/10)</td>
+          <td><a href="https://www.google.com/maps?q=-7.993792,112.625412" target="_blank" rel="noopener noreferrer">Buka Google Maps</a></td>
+        </tr>
+        <tr>
+          <td><strong>KND_15</strong></td>
+          <td>Gading Kasri</td>
+          <td>Listrik Mart (pertokoan, 19.5 m)</td>
+          <td>Jalan Terusan Surabaya (secondary, 8.7 m)</td>
+          <td><code>-7.964625, 112.615501</code></td>
+          <td>S=4.2352 (Stabil 0/10)</td>
+          <td><a href="https://www.google.com/maps?q=-7.964625,112.615501" target="_blank" rel="noopener noreferrer">Buka Google Maps</a></td>
+        </tr></tbody>
+  </table>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const pts = [{"kode": "KND_01", "kel": "Samaan", "lat": -7.96827, "lon": 112.631478, "poi": "SD Katolik Cor Jesu (sekolah, 15.6 m)", "jln": "Jalan J.A Suprapto 1B (residential, 8.0 m)", "url": "https://www.google.com/maps?q=-7.968270,112.631478"}, {"kode": "KND_02", "kel": "Samaan", "lat": -7.965639, "lon": 112.633645, "poi": "Ascent Hotel & Café (wisata_akomodasi, 9.4 m)", "jln": "Jalan Robert Wolter Mongisidi (residential, 2.7 m)", "url": "https://www.google.com/maps?q=-7.965639,112.633645"}, {"kode": "KND_03", "kel": "Bareng", "lat": -7.975751, "lon": 112.614456, "poi": "Toko Kopi Jaya (pertokoan, 24.8 m)", "jln": "Jalan Kepundung (residential, 12.2 m)", "url": "https://www.google.com/maps?q=-7.975751,112.614456"}, {"kode": "KND_04", "kel": "Bareng", "lat": -7.980234, "lon": 112.624179, "poi": "SMP Kristen 1 YPK (sekolah, 37.0 m)", "jln": "residential (residential, 8.8 m)", "url": "https://www.google.com/maps?q=-7.980234,112.624179"}, {"kode": "KND_05", "kel": "Kiduldalem", "lat": -7.983641, "lon": 112.631539, "poi": "layanan_lain (layanan_lain, 10.5 m)", "jln": "Jalan Agus Salim (secondary, 5.3 m)", "url": "https://www.google.com/maps?q=-7.983641,112.631539"}, {"kode": "KND_06", "kel": "Sukoharjo", "lat": -7.989434, "lon": 112.63002, "poi": "sekolah (sekolah, 35.0 m)", "jln": "residential (residential, 6.6 m)", "url": "https://www.google.com/maps?q=-7.989434,112.630020"}, {"kode": "KND_07", "kel": "Sukoharjo", "lat": -7.986802, "lon": 112.632368, "poi": "Toko Bunga Pasar Besar (pertokoan, 35.7 m)", "jln": "Jalan Wiromargo (residential, 10.4 m)", "url": "https://www.google.com/maps?q=-7.986802,112.632368"}, {"kode": "KND_08", "kel": "Kiduldalem", "lat": -7.980904, "lon": 112.637606, "poi": "Pertamina (layanan_lain, 27.0 m)", "jln": "residential (residential, 0.4 m)", "url": "https://www.google.com/maps?q=-7.980904,112.637606"}, {"kode": "KND_09", "kel": "Penanggungan", "lat": -7.951864, "lon": 112.618534, "poi": "Kantor RW 05, Kel Penanggungan, Kec Klojen, Kota Malang (kantor, 22.5 m)", "jln": "Jalan Mayor Jenderal Panjaitan Gang 18C (residential, 8.9 m)", "url": "https://www.google.com/maps?q=-7.951864,112.618534"}, {"kode": "KND_10", "kel": "Kasin", "lat": -7.987912, "lon": 112.626205, "poi": "Bayuban (pertokoan, 17.6 m)", "jln": "Jalan Nusa Kambangan (residential, 6.7 m)", "url": "https://www.google.com/maps?q=-7.987912,112.626205"}, {"kode": "KND_11", "kel": "Penanggungan", "lat": -7.955852, "lon": 112.61601, "poi": "FV UB Kantor Pusat (perguruan_tinggi, 29.8 m)", "jln": "Jalan Cipayung (residential, 4.9 m)", "url": "https://www.google.com/maps?q=-7.955852,112.616010"}, {"kode": "KND_12", "kel": "Rampal Celaket", "lat": -7.968793, "lon": 112.636288, "poi": "Hotel Wilis Indah (wisata_akomodasi, 33.5 m)", "jln": "Jalan Dokter Wahidin Sudirohusodo (tertiary, 0.8 m)", "url": "https://www.google.com/maps?q=-7.968793,112.636288"}, {"kode": "KND_13", "kel": "Rampal Celaket", "lat": -7.963185, "lon": 112.636719, "poi": "layanan_lain (layanan_lain, 25.5 m)", "jln": "Jalan Batanghari (tertiary, 13.4 m)", "url": "https://www.google.com/maps?q=-7.963185,112.636719"}, {"kode": "KND_14", "kel": "Kasin", "lat": -7.993792, "lon": 112.625412, "poi": "rekreasi_olahraga (rekreasi_olahraga, 37.5 m)", "jln": "Jalan Belitung (residential, 16.6 m)", "url": "https://www.google.com/maps?q=-7.993792,112.625412"}, {"kode": "KND_15", "kel": "Gading Kasri", "lat": -7.964625, "lon": 112.615501, "poi": "Listrik Mart (pertokoan, 19.5 m)", "jln": "Jalan Terusan Surabaya (secondary, 8.7 m)", "url": "https://www.google.com/maps?q=-7.964625,112.615501"}];
+    if (window.L) {
+      const map = L.map('map').setView([-7.9755, 112.6275], 14);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19, attribution: 'Tiles &copy; Esri'
+      }).addTo(map);
+      const grp = L.featureGroup();
+      pts.forEach(p => {
+        const m = L.circleMarker([p.lat, p.lon], { radius: 8, fillColor: '#2563eb', color: '#fff', weight: 2, fillOpacity: 0.95 })
+          .bindTooltip(p.kode, { permanent: false, direction: 'top' })
+          .bindPopup(`<strong>${p.kode} — ${p.kel}</strong><br>POI: ${p.poi}<br>Jalan: ${p.jln}<br><a href="${p.url}" target="_blank">Google Maps</a>`);
+        m.addTo(grp);
+      });
+      grp.addTo(map);
+      map.fitBounds(grp.getBounds(), { padding: [20, 20] });
+    }
+  </script>
+</body>
+</html>

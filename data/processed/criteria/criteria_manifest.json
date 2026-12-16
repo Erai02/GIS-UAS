@@ -1,0 +1,412 @@
+{
+  "stage": "tahap6_raster_kriteria",
+  "generated_utc": "2026-12-15T15:23:55.832540+00:00",
+  "config_version": "tahap6-criteria-v1.0",
+  "config_sha256": "10254317c6d6ac19833204447200940b23927cb248a8807fea881a3e4ca67543",
+  "input_signature": "85e305edaabe31680fadf8784b01c63758f74e20287a0dc764571b0da00f7a1e",
+  "criteria_order": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5"
+  ],
+  "grid": {
+    "crs": "EPSG:32749",
+    "resolution_m": 10.0,
+    "height": 569,
+    "width": 321,
+    "origin": [
+      677630.0,
+      9121010.0
+    ],
+    "extent": [
+      677630.0,
+      9115320.0,
+      680840.0,
+      9121010.0
+    ],
+    "transform": [
+      10.0,
+      0.0,
+      677630.0,
+      0.0,
+      -10.0,
+      9121010.0
+    ],
+    "nodata_float32": -9999.0,
+    "nodata_uint8": 0,
+    "valid_pixels": 87421,
+    "valid_area_ha": 874.21,
+    "reference_raster": "data/processed/sentinel/klojen_mask_10m.tif",
+    "reference_sha256": "14372f7776afdfe470fba4391f945653933b1e8625d1e4cd90c04005db80527e",
+    "indexing_note": "Indeks Python berbasis 0 (row_0=0..H-1, col_0=0..W-1); indeks tugas manual berbasis 1 (row_1=row_0+1, col_1=col_0+1)."
+  },
+  "validation": {
+    "all_aligned": true,
+    "all_valid_scores_in_1_to_5": true,
+    "zero_valid_scores_equals_0": true,
+    "valid_pixels": 87421
+  },
+  "criteria": {
+    "C1": {
+      "code": "C1",
+      "name": "Jarak pusat aktivitas",
+      "source_table": "gis.poi",
+      "pois_selected_before_dedup": 985,
+      "pois_deduplicated_removed": 14,
+      "pois_used": 971,
+      "category_counts": {
+        "kantor": 88,
+        "pertokoan": 297,
+        "wisata_akomodasi": 90,
+        "perguruan_tinggi": 33,
+        "sekolah": 232,
+        "mal": 8,
+        "kesehatan": 195,
+        "halte_peron": 15,
+        "stasiun_terminal": 4,
+        "pasar": 9
+      },
+      "external_pois_used": false,
+      "edge_effect_note": "Layer gis.poi Tahap 2 dipotong pada batas Kecamatan Klojen; pusat aktivitas di luar batas kecamatan tidak tercakup sehingga piksel tepi kecamatan dapat memiliki efek tepi (edge effect).",
+      "raw_raster": "data/processed/criteria/raw/c1_raw_dist_m.tif",
+      "raw_sha256": "813bd7ff18923250d2643d4911904fadb51aaa00dffc4a17c8d9aa7f5b50bee5",
+      "score_raster": "data/processed/criteria/scored/c1_score.tif",
+      "score_sha256": "078a89d126a06a530a6461ef47f369dce256ee88fefd7b5366c8f517d5eda99b",
+      "vector_layer": "data/processed/criteria/raw/c1_activity_pois.gpkg",
+      "raw_stats": {
+        "unit": "meter",
+        "min": 0.35,
+        "p25": 35.17,
+        "median": 61.36,
+        "mean": 74.55,
+        "std": 54.94,
+        "p75": 98.91,
+        "max": 402.23
+      },
+      "score_counts": {
+        "1": 3255,
+        "2": 8567,
+        "3": 19631,
+        "4": 29830,
+        "5": 26138
+      },
+      "score_mean": 3.7667
+    },
+    "C2": {
+      "code": "C2",
+      "name": "Kepadatan penduduk",
+      "source_table": "gis.kepadatan_penduduk",
+      "source_column": "kepadatan_jiwa_per_km2",
+      "kelurahan_count": 11,
+      "aggregation_note": "Data kepadatan penduduk BPS/Disdukcapil 2025 Semester I merupakan agregat tingkat kelurahan (11 poligon) yang dirasterisasi ke grid 10 m tanpa menciptakan variasi buatan di dalam kelurahan.",
+      "kelurahan_table_csv": "data/processed/criteria/raw/c2_kelurahan_density.csv",
+      "kelurahan_table": [
+        {
+          "kode_kel": "35.73.02.1003",
+          "kelurahan": "Samaan",
+          "tahun": 2025,
+          "semester": 1,
+          "penduduk_jiwa": 10382,
+          "luas_m2": 511834.85,
+          "luas_km2": 0.5118,
+          "kepadatan_jiwa_per_km2": 19700,
+          "skor_c2": 5
+        },
+        {
+          "kode_kel": "35.73.02.1005",
+          "kelurahan": "Sukoharjo",
+          "tahun": 2025,
+          "semester": 1,
+          "penduduk_jiwa": 8766,
+          "luas_m2": 600842.79,
+          "luas_km2": 0.6008,
+          "kepadatan_jiwa_per_km2": 14537,
+          "skor_c2": 4
+        },
+        {
+          "kode_kel": "35.73.02.1009",
+          "kelurahan": "Bareng",
+          "tahun": 2025,
+          "semester": 1,
+          "penduduk_jiwa": 14650,
+          "luas_m2": 1085261.28,
+          "luas_km2": 1.0853,
+          "kepadatan_jiwa_per_km2": 13540,
+          "skor_c2": 4
+        },
+        {
+          "kode_kel": "35.73.02.1004",
+          "kelurahan": "Kiduldalem",
+          "tahun": 2025,
+          "semester": 1,
+          "penduduk_jiwa": 6063,
+          "luas_m2": 474433.77,
+          "luas_km2": 0.4744,
+          "kepadatan_jiwa_per_km2": 13267,
+          "skor_c2": 4
+        },
+        {
+          "kode_kel": "35.73.02.1011",
+          "kelurahan": "Penanggungan",
+          "tahun": 2025,
+          "semester": 1,
+          "penduduk_jiwa": 9615,
+          "luas_m2": 767861.74,
+          "luas_km2": 0.7679,
+          "kepadatan_jiwa_per_km2": 12752,
+          "skor_c2": 3
+        },
+        {
+          "kode_kel": "35.73.02.1006",
+          "kelurahan": "Kasin",
+          "tahun": 2025,
+          "semester": 1,
+          "penduduk_jiwa": 12631,
+          "luas_m2": 959533.71,
+          "luas_km2": 0.9595,
+          "kepadatan_jiwa_per_km2": 12444,
+          "skor_c2": 3
+        },
+        {
+          "kode_kel": "35.73.02.1002",
+          "kelurahan": "Rampal Celaket",
+          "tahun": 2025,
+          "semester": 1,
+          "penduduk_jiwa": 5775,
+          "luas_m2": 495517.88,
+          "luas_km2": 0.4955,
+          "kepadatan_jiwa_per_km2": 11214,
+          "skor_c2": 3
+        },
+        {
+          "kode_kel": "35.73.02.1007",
+          "kelurahan": "Kauman",
+          "tahun": 2025,
+          "semester": 1,
+          "penduduk_jiwa": 8772,
+          "luas_m2": 829985.18,
+          "luas_km2": 0.83,
+          "kepadatan_jiwa_per_km2": 10531,
+          "skor_c2": 2
+        },
+        {
+          "kode_kel": "35.73.02.1010",
+          "kelurahan": "Gading Kasri",
+          "tahun": 2025,
+          "semester": 1,
+          "penduduk_jiwa": 8155,
+          "luas_m2": 864557.68,
+          "luas_km2": 0.8646,
+          "kepadatan_jiwa_per_km2": 9363,
+          "skor_c2": 2
+        },
+        {
+          "kode_kel": "35.73.02.1008",
+          "kelurahan": "Oro-Oro Dowo",
+          "tahun": 2025,
+          "semester": 1,
+          "penduduk_jiwa": 10013,
+          "luas_m2": 1348042.96,
+          "luas_km2": 1.348,
+          "kepadatan_jiwa_per_km2": 7423,
+          "skor_c2": 1
+        },
+        {
+          "kode_kel": "35.73.02.1001",
+          "kelurahan": "Klojen",
+          "tahun": 2025,
+          "semester": 1,
+          "penduduk_jiwa": 5883,
+          "luas_m2": 802962.34,
+          "luas_km2": 0.803,
+          "kepadatan_jiwa_per_km2": 7148,
+          "skor_c2": 1
+        }
+      ],
+      "raw_raster": "data/processed/criteria/raw/c2_raw_density_km2.tif",
+      "raw_sha256": "9847cce67e09c63ab2b5f66d395bd9596e57772af1b4d3b6da7d5248b36b7be9",
+      "score_raster": "data/processed/criteria/scored/c2_score.tif",
+      "score_sha256": "167d9f570f2bfabfa92250182214435ab7e7dd2481d48d46b5478b644904d953",
+      "raw_stats": {
+        "unit": "jiwa/km2",
+        "min": 7148.0,
+        "p25": 9363.0,
+        "median": 12444.0,
+        "mean": 11404.62,
+        "std": 3216.2,
+        "p75": 13540.0,
+        "max": 19700.0
+      },
+      "score_counts": {
+        "1": 21514,
+        "2": 16950,
+        "3": 22213,
+        "4": 21611,
+        "5": 5133
+      },
+      "score_mean": 2.6786
+    },
+    "C3": {
+      "code": "C3",
+      "name": "Aksesibilitas jalan",
+      "source_table": "gis.jaringan_jalan",
+      "roads_used": 2335,
+      "highway_counts": {
+        "residential": 526,
+        "primary": 252,
+        "service": 635,
+        "tertiary": 46,
+        "secondary": 85,
+        "living_street": 730,
+        "trunk": 34,
+        "primary_link": 18,
+        "trunk_link": 4,
+        "secondary_link": 2,
+        "unclassified": 3
+      },
+      "tier_pixel_counts": {
+        "optimal_koridor_1": 39917,
+        "arteri_gang_service_2": 47504
+      },
+      "safety_note": "Atribut OSM tidak memuat larangan berhenti atau marka parkir resmi; penalti hierarki pada arteri bervolume tinggi dan gang/service sempit merupakan adaptasi penelitian berbasis prinsip manajemen akses koridor, bukan klaim aturan lalu lintas resmi.",
+      "raw_raster": "data/processed/criteria/raw/c3_raw_dist_m.tif",
+      "raw_sha256": "337e2445b7eefcc05ed81161dc474a7353cf62267cfbcd15ccde27e677e628eb",
+      "tier_raster": "data/processed/criteria/raw/c3_nearest_hierarchy_tier.tif",
+      "tier_sha256": "66425576c8f824688c4e12714a530f7daa665842c9ab569ea73107300ffdcbc0",
+      "score_raster": "data/processed/criteria/scored/c3_score.tif",
+      "score_sha256": "dbf7a2a97a16670fb3e1a9e6cd8ea6b43faa160a6329e1244ead9e4f9ec58a7b",
+      "vector_layer": "data/processed/criteria/raw/c3_motor_roads.gpkg",
+      "raw_stats": {
+        "unit": "meter",
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 10.0,
+        "mean": 19.19,
+        "std": 24.07,
+        "p75": 22.36,
+        "max": 219.32
+      },
+      "score_counts": {
+        "1": 2668,
+        "2": 4598,
+        "3": 19290,
+        "4": 36869,
+        "5": 23996
+      },
+      "score_mean": 3.8571
+    },
+    "C4": {
+      "code": "C4",
+      "name": "Kesesuaian tutupan lahan",
+      "source_raster": "data/processed/landcover/landcover-kandidat-c4.tif",
+      "source_raster_sha256": "a54db772c0474733442e5d9f7253dc68e7b21bf6c84bbefef6889daa4b8bcc50",
+      "source_model": "Support Vector Machine (RBF)",
+      "source_model_version": "tahap5-svm-v1",
+      "source_model_status": "kandidat_menunggu_evaluasi_independen_tahap10",
+      "class_counts": {
+        "1": 72524,
+        "2": 14438,
+        "3": 459
+      },
+      "class_to_score": {
+        "1": {
+          "class_name": "area terbangun atau permukaan kedap air",
+          "score": 4,
+          "rationale": "Sesuai karena mencakup jalan, pelataran, dan akses bangunan; diberi skor 4 (bukan 5) karena piksel 10 m juga mencakup atap bangunan/lahan privat yang belum tentu ruang berhenti."
+        },
+        "2": {
+          "class_name": "vegetasi",
+          "score": 1,
+          "rationale": "Sangat tidak sesuai sebagai titik berhenti kendaraan bermotor karena merupakan kanopi vegetasi, taman, atau ruang terbuka hijau."
+        },
+        "3": {
+          "class_name": "lahan terbuka",
+          "score": 3,
+          "rationale": "Cukup sesuai karena berupa ruang terbuka tanpa bangunan, namun permukaan tidak selalu beraspal atau tertata untuk penjemputan aman."
+        }
+      },
+      "raw_raster": "data/processed/criteria/raw/c4_raw_landcover_class.tif",
+      "raw_sha256": "1e921c1faae964dd602b7f16fb161d2cf01167390b6547c3c44e194397e73ba7",
+      "score_raster": "data/processed/criteria/scored/c4_score.tif",
+      "score_sha256": "b9ef720648abbebf86297c8e7e297b3f4e08095293d555b0059bb5cf627c11af",
+      "score_counts": {
+        "1": 14438,
+        "2": 0,
+        "3": 459,
+        "4": 72524,
+        "5": 0
+      },
+      "score_mean": 3.4993
+    },
+    "C5": {
+      "code": "C5",
+      "name": "Jarak persimpangan jalan",
+      "source_table": "gis.persimpangan_jalan",
+      "intersections_used": 2244,
+      "safety_note": "Ambang jarak < 15 m sebagai zona konflik persimpangan merupakan adaptasi keselamatan fungsional area persimpangan (functional area of intersection), bukan klaim batas legal baku rambu berhenti setempat.",
+      "raw_raster": "data/processed/criteria/raw/c5_raw_dist_m.tif",
+      "raw_sha256": "25de4cda1b6611714cc8cdeb74f24340758ad7c07eccc99258dff22940d4401e",
+      "score_raster": "data/processed/criteria/scored/c5_score.tif",
+      "score_sha256": "511db70dbfc8eedfd295a5e81ac3ad692f4759138064b2b2c326e630011a847e",
+      "vector_layer": "data/processed/criteria/raw/c5_motor_intersections.gpkg",
+      "raw_stats": {
+        "unit": "meter",
+        "min": 0.16,
+        "p25": 21.34,
+        "median": 35.31,
+        "mean": 41.66,
+        "std": 29.76,
+        "p75": 54.17,
+        "max": 286.65
+      },
+      "score_counts": {
+        "1": 2664,
+        "2": 12285,
+        "3": 8841,
+        "4": 25719,
+        "5": 37912
+      },
+      "score_mean": 3.9601
+    }
+  },
+  "spearman_correlation": {
+    "C1": {
+      "C1": 1.0,
+      "C2": -0.121,
+      "C3": -0.0426,
+      "C4": 0.0499,
+      "C5": 0.0306
+    },
+    "C2": {
+      "C1": -0.121,
+      "C2": 1.0,
+      "C3": 0.0276,
+      "C4": 0.0412,
+      "C5": 0.016
+    },
+    "C3": {
+      "C1": -0.0426,
+      "C2": 0.0276,
+      "C3": 1.0,
+      "C4": 0.0329,
+      "C5": 0.1809
+    },
+    "C4": {
+      "C1": 0.0499,
+      "C2": 0.0412,
+      "C3": 0.0329,
+      "C4": 1.0,
+      "C5": 0.1188
+    },
+    "C5": {
+      "C1": 0.0306,
+      "C2": 0.016,
+      "C3": 0.1809,
+      "C4": 0.1188,
+      "C5": 1.0
+    }
+  },
+  "spearman_csv": "data/processed/criteria/criteria_spearman_corr.csv"
+}

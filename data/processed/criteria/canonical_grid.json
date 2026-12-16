@@ -1,0 +1,32 @@
+{
+  "generated_utc": "2026-12-15T15:31:12.539438+00:00",
+  "crs": "EPSG:32749",
+  "resolution_m": 10.0,
+  "height": 569,
+  "width": 321,
+  "origin": [
+    677630.0,
+    9121010.0
+  ],
+  "extent": [
+    677630.0,
+    9115320.0,
+    680840.0,
+    9121010.0
+  ],
+  "transform": [
+    10.0,
+    0.0,
+    677630.0,
+    0.0,
+    -10.0,
+    9121010.0
+  ],
+  "nodata_float32": -9999.0,
+  "nodata_uint8": 0,
+  "valid_pixels": 87421,
+  "valid_area_ha": 874.21,
+  "reference_raster": "data/processed/sentinel/klojen_mask_10m.tif",
+  "reference_sha256": "14372f7776afdfe470fba4391f945653933b1e8625d1e4cd90c04005db80527e",
+  "indexing_note": "Indeks Python berbasis 0 (row_0=0..H-1, col_0=0..W-1); indeks tugas manual berbasis 1 (row_1=row_0+1, col_1=col_0+1)."
+}

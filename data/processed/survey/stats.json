@@ -1,0 +1,62 @@
+{
+  "rows": 101,
+  "form_fields": 14,
+  "auxiliary_columns": 17,
+  "missing_form_cells": 0,
+  "encoding": "utf-8",
+  "delimiter": ";",
+  "raw_by_surveyor": {
+    "B": 25,
+    "C": 25,
+    "A": 25,
+    "D": 26
+  },
+  "pass_by_surveyor": {
+    "B": 25,
+    "C": 25,
+    "A": 24,
+    "D": 23
+  },
+  "nonblocking_rows": 97,
+  "blocked_rows": 4,
+  "blockers": {
+    "identity_unconfirmed": 3,
+    "code_format": 1
+  },
+  "warnings": {
+    "accuracy_over_10m": 85,
+    "label_mismatch": 30,
+    "unknown_landcover": 26,
+    "identity_matches_other_group_mode": 1
+  },
+  "spatial": {
+    "match": 71,
+    "label_mismatch": 30
+  },
+  "accuracy_m": {
+    "n": 101,
+    "over_10m": 85,
+    "min": 4.337961520735179,
+    "mean": 31.21184881542651,
+    "median": 30.42650913513915,
+    "max": 100.0
+  },
+  "photos": 101,
+  "linked_once": 101,
+  "orphans": 0,
+  "distinct_photo_sha256": 101,
+  "decoded": 101,
+  "with_exif": 26,
+  "with_exif_gps": 0,
+  "dimensions": {
+    "1536x2048": 99,
+    "2048x1536": 2
+  },
+  "ocr": {
+    "no_match": 101
+  },
+  "manual_pending": 101,
+  "survey_track_candidates": 0,
+  "geotrace_columns": 0,
+  "corrections_applied": 0
+}

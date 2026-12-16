@@ -1,0 +1,147 @@
+uuid,source_row,issue,disposition,field_change,original,proposal,after,basis
+d8577a35-068c-438a-b24c-c47e207897bc,2,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+36bcf9e7-ad33-426a-9b15-1d3c8c9e0772,3,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+9ecac925-6cac-42c7-b80b-64bdfdaa7174,4,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+3380b989-35e6-4972-9ba8-1d481077b6dd,5,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+a815e533-4d76-442c-97f9-e3f48777b32a,6,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+f116be8a-f7a5-439e-9efc-4ff2290fc76b,7,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+bc47f379-0da2-41e5-87f5-c506f5e2ccdb,8,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+bf656d33-6f6b-45ab-99fd-b229eb161311,9,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+ec38428f-5abe-4ca3-9a17-3fef01ff000b,11,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+4ebb8e00-1493-40ec-b677-ab1287309778,12,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+a9044c76-ba50-4270-a166-f20b0902f702,13,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+304aa6ae-61db-4331-ad39-f144826f38a6,14,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+ddc1fabd-fde0-4a0a-b194-f767f6f7c179,15,label_mismatch,flag_only,,Klojen,Kiduldalem,Klojen,Hasil join BIG berbeda; cek foto dan radius GPS
+ddc1fabd-fde0-4a0a-b194-f767f6f7c179,15,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+1c4fc39c-a04a-4ec9-b23f-23c9418fa561,16,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+f182f9b4-6513-47c9-a7a3-d5c9dc18ddff,17,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+ad9244c9-6a4b-43b8-8b23-514dd3af4bf8,20,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+f0691709-48bc-450f-ac60-e0f33df4a48a,21,label_mismatch,flag_only,,Oro-Oro Dowo,Gading Kasri,Oro-Oro Dowo,Hasil join BIG berbeda; cek foto dan radius GPS
+395f8a26-3f82-4dd6-bf6d-498463e6ecf0,22,label_mismatch,flag_only,,Oro-Oro Dowo,Gading Kasri,Oro-Oro Dowo,Hasil join BIG berbeda; cek foto dan radius GPS
+91e67617-d239-4a91-8e8e-094d8c91c347,23,label_mismatch,flag_only,,Oro-Oro Dowo,Gading Kasri,Oro-Oro Dowo,Hasil join BIG berbeda; cek foto dan radius GPS
+91e67617-d239-4a91-8e8e-094d8c91c347,23,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+1279b0bf-b7d9-4ac1-b67f-c201f5948e30,24,label_mismatch,flag_only,,Oro-Oro Dowo,Gading Kasri,Oro-Oro Dowo,Hasil join BIG berbeda; cek foto dan radius GPS
+1279b0bf-b7d9-4ac1-b67f-c201f5948e30,24,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+f2d73b6b-5127-48fa-aa64-a45f77bddeba,25,label_mismatch,flag_only,,Klojen,Kiduldalem,Klojen,Hasil join BIG berbeda; cek foto dan radius GPS
+f2d73b6b-5127-48fa-aa64-a45f77bddeba,25,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+345fe094-73c0-46dc-822b-87062fe89d2f,26,label_mismatch,flag_only,,Oro-Oro Dowo,Gading Kasri,Oro-Oro Dowo,Hasil join BIG berbeda; cek foto dan radius GPS
+6fcf1c5f-8fb1-46f1-b63f-697dfd48224f,27,label_mismatch,flag_only,,Klojen,Kiduldalem,Klojen,Hasil join BIG berbeda; cek foto dan radius GPS
+6fcf1c5f-8fb1-46f1-b63f-697dfd48224f,27,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+7cd761eb-b264-46d8-b349-19f341cd9ca4,28,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+01aaab0f-d9fc-44f0-9139-33c540935878,29,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+e6bea556-d309-4c9e-8485-d72a1d66a030,30,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+e6bea556-d309-4c9e-8485-d72a1d66a030,30,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+b44955bb-8f1c-4ab9-a0ad-735dd515f114,31,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+b44955bb-8f1c-4ab9-a0ad-735dd515f114,31,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+f4795279-9d94-4d56-a011-34ea7b766ff2,32,label_mismatch,flag_only,,Oro-Oro Dowo,Penanggungan,Oro-Oro Dowo,Hasil join BIG berbeda; cek foto dan radius GPS
+f4795279-9d94-4d56-a011-34ea7b766ff2,32,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+f4795279-9d94-4d56-a011-34ea7b766ff2,32,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+5bffe7c1-2ca7-4d58-8611-23f76ca2399f,34,label_mismatch,flag_only,,Oro-Oro Dowo,Penanggungan,Oro-Oro Dowo,Hasil join BIG berbeda; cek foto dan radius GPS
+5bffe7c1-2ca7-4d58-8611-23f76ca2399f,34,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+a1f1ee82-443d-4a53-8f1a-73379963ef33,35,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+ae57f430-af99-428b-afeb-3f10957cdc2a,36,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+f958f0f3-2a0e-4659-b2b7-f24e7e1ef35b,37,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+f958f0f3-2a0e-4659-b2b7-f24e7e1ef35b,37,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+309aa390-b83e-4a7f-9926-2d0d3e050ab1,38,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+9c28ad2d-a720-4e37-a8da-102b47ff99f7,39,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+9c28ad2d-a720-4e37-a8da-102b47ff99f7,39,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+fa4491a2-45f1-4111-b3ea-10ed3b805220,40,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+a6c2b58f-5a96-4139-839f-7a6b2033b5f1,41,identity_unconfirmed,flag_only,,240605110083,240605110088,240605110083,NIM mayoritas kelompok; bukan bukti identitas
+a6c2b58f-5a96-4139-839f-7a6b2033b5f1,41,identity_matches_other_group_mode,flag_only,,,,,Pertahankan sumber; tinjau privat
+a6c2b58f-5a96-4139-839f-7a6b2033b5f1,41,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+a6c2b58f-5a96-4139-839f-7a6b2033b5f1,41,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+a9a0a19f-b54c-484e-9b56-d1942da6686b,42,label_mismatch,flag_only,,Klojen,Oro-Oro Dowo,Klojen,Hasil join BIG berbeda; cek foto dan radius GPS
+a9a0a19f-b54c-484e-9b56-d1942da6686b,42,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+68be0724-15e0-4f05-bba1-c056dbca548a,43,label_mismatch,flag_only,,Klojen,Kauman,Klojen,Hasil join BIG berbeda; cek foto dan radius GPS
+68be0724-15e0-4f05-bba1-c056dbca548a,43,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+68be0724-15e0-4f05-bba1-c056dbca548a,43,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+67662c2b-0ca0-4ad9-8304-8cebed5ee202,44,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+67662c2b-0ca0-4ad9-8304-8cebed5ee202,44,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+edd175bd-cfc3-47c8-b3b6-8816470a19ee,45,label_mismatch,flag_only,,Klojen,Kiduldalem,Klojen,Hasil join BIG berbeda; cek foto dan radius GPS
+edd175bd-cfc3-47c8-b3b6-8816470a19ee,45,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+edd175bd-cfc3-47c8-b3b6-8816470a19ee,45,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+1e4c86a2-fb62-4dd4-bb86-45c57e81d46c,46,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+1e4c86a2-fb62-4dd4-bb86-45c57e81d46c,46,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+47ec0f44-e00e-4330-b2be-4131ad18e465,47,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+47ec0f44-e00e-4330-b2be-4131ad18e465,47,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+a950a471-3848-49e3-8d23-49b27fb71d6c,49,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+a950a471-3848-49e3-8d23-49b27fb71d6c,49,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+2fc77b8c-12bf-46f9-8403-99fc52acf796,50,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+2fc77b8c-12bf-46f9-8403-99fc52acf796,50,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+e5aa3091-85c9-4f96-a709-d21b9e2d1160,52,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+e5aa3091-85c9-4f96-a709-d21b9e2d1160,52,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+33a2ddd5-4f78-48a8-a3f8-91f60b6cae3e,53,label_mismatch,flag_only,,Klojen,Kiduldalem,Klojen,Hasil join BIG berbeda; cek foto dan radius GPS
+33a2ddd5-4f78-48a8-a3f8-91f60b6cae3e,53,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+33a2ddd5-4f78-48a8-a3f8-91f60b6cae3e,53,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+04443f58-31ef-4f39-962e-cab106186687,54,label_mismatch,flag_only,,Klojen,Kiduldalem,Klojen,Hasil join BIG berbeda; cek foto dan radius GPS
+04443f58-31ef-4f39-962e-cab106186687,54,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+04443f58-31ef-4f39-962e-cab106186687,54,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+03da0b8c-88bf-4512-8942-43ba70ddaca4,55,label_mismatch,flag_only,,Klojen,Samaan,Klojen,Hasil join BIG berbeda; cek foto dan radius GPS
+b5094a3c-5ece-427e-bb67-675153d6a26a,56,label_mismatch,flag_only,,Klojen,Kiduldalem,Klojen,Hasil join BIG berbeda; cek foto dan radius GPS
+b5094a3c-5ece-427e-bb67-675153d6a26a,56,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+b5094a3c-5ece-427e-bb67-675153d6a26a,56,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+7ae79763-5aab-4338-a17f-6100cb4dc782,57,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+0b56d429-7dbf-4e14-ac44-e81551393c4d,58,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+0b56d429-7dbf-4e14-ac44-e81551393c4d,58,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+6bb779f7-11a2-40c2-bb7d-365187680547,59,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+6bb779f7-11a2-40c2-bb7d-365187680547,59,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+8c05c22e-f0dc-4d57-a93c-d3784d39825a,60,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+8c05c22e-f0dc-4d57-a93c-d3784d39825a,60,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+bd8a5f96-ed6f-45e6-91e6-e3f80ce7b8dc,61,label_mismatch,flag_only,,Klojen,Samaan,Klojen,Hasil join BIG berbeda; cek foto dan radius GPS
+a061a03b-cf7b-4d2d-a9f7-f6b8cf3f4ded,62,label_mismatch,flag_only,,Klojen,Kiduldalem,Klojen,Hasil join BIG berbeda; cek foto dan radius GPS
+a061a03b-cf7b-4d2d-a9f7-f6b8cf3f4ded,62,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+af8d3b90-550f-44b8-8443-b38b8de01278,63,label_mismatch,flag_only,,Klojen,Kiduldalem,Klojen,Hasil join BIG berbeda; cek foto dan radius GPS
+af8d3b90-550f-44b8-8443-b38b8de01278,63,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+af8d3b90-550f-44b8-8443-b38b8de01278,63,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+99f2b3be-725a-4097-bf8f-dd981d372b34,64,label_mismatch,flag_only,,Klojen,Kiduldalem,Klojen,Hasil join BIG berbeda; cek foto dan radius GPS
+99f2b3be-725a-4097-bf8f-dd981d372b34,64,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+99f2b3be-725a-4097-bf8f-dd981d372b34,64,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+23de78a2-40a2-4ad9-a717-d9a1db147e8a,65,label_mismatch,flag_only,,Klojen,Rampal Celaket,Klojen,Hasil join BIG berbeda; cek foto dan radius GPS
+06ef1021-9ecc-4c18-ad56-01289109b35e,66,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+1271ed9c-12de-401e-9ec1-3dd67e005fc4,67,label_mismatch,flag_only,,Klojen,Kauman,Klojen,Hasil join BIG berbeda; cek foto dan radius GPS
+1271ed9c-12de-401e-9ec1-3dd67e005fc4,67,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+1271ed9c-12de-401e-9ec1-3dd67e005fc4,67,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+103120de-fc7b-4e40-8c42-799c9d9773e4,68,label_mismatch,flag_only,,Klojen,Kauman,Klojen,Hasil join BIG berbeda; cek foto dan radius GPS
+103120de-fc7b-4e40-8c42-799c9d9773e4,68,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+103120de-fc7b-4e40-8c42-799c9d9773e4,68,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+c0384130-7371-402c-859c-315d0c6841f9,70,label_mismatch,flag_only,,Klojen,Kauman,Klojen,Hasil join BIG berbeda; cek foto dan radius GPS
+c0384130-7371-402c-859c-315d0c6841f9,70,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+c0384130-7371-402c-859c-315d0c6841f9,70,unknown_landcover,flag_only,,,,,Pertahankan sumber; tinjau privat
+ec389404-c59f-41f5-af4a-1bdae68605c9,71,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+ff698e9e-8057-4db5-857f-53ba892daf0b,72,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+cf7ddaf2-ce10-4982-b913-617bfb26e692,73,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+498bfb99-0c00-44d5-a6bc-c19183d00d7f,74,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+e84ced2c-bf90-4fe9-b099-2c1745cba83d,75,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+0b17d282-a512-48c2-8568-6058a7444943,76,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+6b3012cb-8647-4e51-9c75-44041a543f27,77,code_format,flag_only,,D001-D025,D001,D001-D025,Satu celah urutan kelompok jika ada; bukan bukti kode asli
+6b3012cb-8647-4e51-9c75-44041a543f27,77,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+9f9c59f9-749a-4898-92a3-beaba7ed172c,78,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+c18d1f33-af8a-49cd-b8e5-ad2ffe5e242d,79,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+7cb38794-1295-4410-8749-f2f3397da7bd,80,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+94103116-e647-450f-98d3-2cf4a0060e1e,81,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+075c9378-121f-4e8b-b478-993531a75911,82,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+938151ca-6d1d-41a7-9091-2ecb7554f41e,83,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+d8f5f727-a643-4e2a-bbf3-2fb17087c0cb,84,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+859b2dbb-82fc-4045-9e2d-d7c12af9a6d7,86,label_mismatch,flag_only,,Kiduldalem,Klojen,Kiduldalem,Hasil join BIG berbeda; cek foto dan radius GPS
+859b2dbb-82fc-4045-9e2d-d7c12af9a6d7,86,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+bd386178-e290-450d-9084-0cf12dc3640a,87,identity_unconfirmed,flag_only,,240605119197,240605110197,240605119197,NIM mayoritas kelompok; bukan bukti identitas
+bd386178-e290-450d-9084-0cf12dc3640a,87,label_mismatch,flag_only,,Kiduldalem,Klojen,Kiduldalem,Hasil join BIG berbeda; cek foto dan radius GPS
+bd386178-e290-450d-9084-0cf12dc3640a,87,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+ea1cc53c-be85-448e-ac43-ade7ba511d5c,88,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+98e1131d-54b6-4505-872e-d21184040be9,89,label_mismatch,flag_only,,Kiduldalem,Kauman,Kiduldalem,Hasil join BIG berbeda; cek foto dan radius GPS
+98e1131d-54b6-4505-872e-d21184040be9,89,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+eeac1e1a-194c-426b-82bd-717c227c0d15,90,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+471a4c96-9b76-41b6-8a88-ef3d028b5b90,91,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+b790757f-9aa1-447f-932f-df304fce8f67,92,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+4db28e40-9035-46c5-9c75-35444267ba79,93,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+f92d0b41-ca49-46dd-823f-83e22c675c30,94,identity_unconfirmed,flag_only,,240605120197,240605110197,240605120197,NIM mayoritas kelompok; bukan bukti identitas
+f92d0b41-ca49-46dd-823f-83e22c675c30,94,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+801d69a8-ff31-40fd-a0a8-1a5cc6c9525f,95,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+40e98645-21f0-478f-bf48-55aa7e99cb01,96,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+69ab0aec-b130-494a-a2d2-05bf255336fb,98,label_mismatch,flag_only,,Kiduldalem,Kauman,Kiduldalem,Hasil join BIG berbeda; cek foto dan radius GPS
+69ab0aec-b130-494a-a2d2-05bf255336fb,98,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+7bb2292d-e13c-4c35-b7d4-868f0b4285d2,99,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+9274eab5-249e-47bb-a158-c456397b078a,100,label_mismatch,flag_only,,Kiduldalem,Kauman,Kiduldalem,Hasil join BIG berbeda; cek foto dan radius GPS
+9274eab5-249e-47bb-a158-c456397b078a,100,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+4b39d087-8f57-42ab-9602-23ba9ecc2250,101,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat
+4df8e8d6-68e7-4bcd-9b07-0065cf532b83,102,accuracy_over_10m,flag_only,,,,,Pertahankan sumber; tinjau privat

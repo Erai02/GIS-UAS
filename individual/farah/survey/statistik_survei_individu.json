@@ -1,0 +1,30 @@
+{
+  "nama": "Farah Aufa Huwaidah",
+  "slug": "farah",
+  "surveyor_code": "D",
+  "jumlah_pengiriman_asli": 26,
+  "jumlah_foto_cocok": 26,
+  "lolos_struktur": 26,
+  "kandidat_wp_inklusif_t41": 23,
+  "kandidat_wp_ketat_t41": 12,
+  "kandidat_uji_citra_tier1": 2,
+  "kandidat_uji_citra_tier2": 2,
+  "perlu_pemeriksaan_t41": 26,
+  "konfirmasi_foto_manusia": 0,
+  "gps_track_asli_tersedia": 0,
+  "waktu_mulai": "2026-12-15T12:46:09.857000+07:00",
+  "waktu_selesai": "2026-12-15T14:07:41.057000+07:00",
+  "akurasi_gps_median_m": 35.97,
+  "akurasi_gps_max_m": 45.75,
+  "target_25_valid_terpenuhi": false,
+  "status_bukti": "MENUNGGU_KONFIRMASI_FOTO_DAN_GPS_TRACK",
+  "daftar_kekurangan": [
+    "Konfirmasi manual foto kertas NIM & tanggal masih 0/26 (target minimal 25 terverifikasi).",
+    "File GPS track perjalanan asli (.gpx/.kml) belum tersedia di data/raw/survey/gps-tracks/.",
+    "Terdapat 26 titik dengan catatan pemeriksaan atribut/GPS/identitas pada Tahap 4.1."
+  ],
+  "outputs": {
+    "csv": "individual/farah/survey/survei_individu_farah.csv",
+    "gpkg": "individual/farah/survey/survei_individu_farah.gpkg"
+  }
+}
